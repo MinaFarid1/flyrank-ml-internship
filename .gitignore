@@ -26,6 +26,9 @@ outputs/*.csv
 # --- Intern work area ------------------------------------------------------
 # your experiments live in work/; datasets never enter git
 work/**/*.csv
+# Regenerated paper-input copies; commit the figures in work/figures/ instead.
+work/outputs/w07_ranking_precision.png
+work/outputs/w07_momentum_decline.png
 
 # --- Python / notebooks ----------------------------------------------------
 __pycache__/

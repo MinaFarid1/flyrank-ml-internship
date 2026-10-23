@@ -1,0 +1,212 @@
+{
+  "feature_window": [
+    "2026-03-02",
+    "2026-03-31"
+  ],
+  "outcome_window": [
+    "2026-04-01",
+    "2026-04-30"
+  ],
+  "label": "Target impressions strictly below 0.8 times feature-window impressions",
+  "sources": {
+    "playbook_notebook": "w07_action_playbook.ipynb",
+    "page_summaries": [
+      "w04_audit_2026-03_v1.parquet",
+      "w04_audit_2026-04_v1.parquet"
+    ],
+    "signal_metrics": "w04_signal_audit_metrics.json",
+    "model_notebook": "w05_model.ipynb",
+    "validation_notebook": "w06_validation_audit.ipynb"
+  },
+  "model": {
+    "name": "Random Forest",
+    "features": [
+      "impressions_feature_30d",
+      "clicks_feature_30d",
+      "ctr_feature_30d_pct",
+      "weighted_position_feature_30d",
+      "momentum_pct"
+    ],
+    "preprocessing": "log1p counts; momentum gains capped at 200%",
+    "n_estimators": 200,
+    "max_depth": 8,
+    "min_samples_leaf": 50,
+    "random_state": 7
+  },
+  "split": {
+    "method": "Client GroupShuffleSplit",
+    "test_size": 0.25,
+    "random_state": 7
+  },
+  "cohorts": {
+    "march_usable_pages": 62397,
+    "labeled_pages": 50641,
+    "train_pages": 37081,
+    "test_pages": 13560,
+    "train_clients": 24,
+    "test_clients": 8,
+    "queue_pages": 15854
+  },
+  "review_policy": {
+    "batch_size": 50,
+    "primary_review": "First matching rule sets one primary review",
+    "additional_checks": "Visible loss, below-reference CTR, limited volume, position verification, and CTR reference availability",
+    "visible_loss": "At least 500 impressions and momentum at most -20%",
+    "ctr_reference": "March training-page median in the same position tier; review rule uses position 1-10",
+    "low_volume": "Below 500 impressions; CTR observations are provisional",
+    "position_below_1": "Verify the source definition; withhold position tier and CTR reference",
+    "reason_codes": "Primary reason once, followed by relevant independent observations or cautions",
+    "reason_counts_overlap": true,
+    "limits": "Rule observations do not explain individual forest scores or establish useful edits"
+  },
+  "benchmark": [
+    {
+      "method": "Week 4 rule",
+      "test_pages": 13560,
+      "decline_base_rate": 0.4127581120943953,
+      "observed_declines_at_50": 43,
+      "precision_at_50": 0.86,
+      "average_precision": 0.5999064128253301
+    },
+    {
+      "method": "Random Forest",
+      "test_pages": 13560,
+      "decline_base_rate": 0.4127581120943953,
+      "observed_declines_at_50": 45,
+      "precision_at_50": 0.9,
+      "average_precision": 0.6976149718464131
+    }
+  ],
+  "feature_only_batch_evaluation": {
+    "batch_pages": 50,
+    "observed_outcomes": 41,
+    "unobserved_outcomes": 9,
+    "observed_declines": 36,
+    "precision_among_observed": 0.8780487804878049,
+    "precision_at_50": null
+  },
+  "action_summary": [
+    {
+      "archetype": "evidence_check",
+      "suggested_action": "verify_and_monitor",
+      "candidate_pages": 3936,
+      "batch_pages": 1
+    },
+    {
+      "archetype": "low_ctr_in_tier",
+      "suggested_action": "review_title_and_snippet",
+      "candidate_pages": 1234,
+      "batch_pages": 0
+    },
+    {
+      "archetype": "other_recent_loss",
+      "suggested_action": "diagnose_and_monitor",
+      "candidate_pages": 1831,
+      "batch_pages": 0
+    },
+    {
+      "archetype": "stable_mid_position",
+      "suggested_action": "review_for_expansion",
+      "candidate_pages": 1289,
+      "batch_pages": 0
+    },
+    {
+      "archetype": "stable_or_rising",
+      "suggested_action": "protect_and_monitor",
+      "candidate_pages": 3378,
+      "batch_pages": 0
+    },
+    {
+      "archetype": "visible_recent_loss",
+      "suggested_action": "review_for_refresh",
+      "candidate_pages": 4186,
+      "batch_pages": 49
+    }
+  ],
+  "reason_summary": [
+    {
+      "reason_code": "ctr_below_position_tier_median",
+      "candidate_pages": 2164,
+      "batch_pages": 22
+    },
+    {
+      "reason_code": "limited_impressions",
+      "candidate_pages": 3911,
+      "batch_pages": 0
+    },
+    {
+      "reason_code": "negative_momentum_needs_context",
+      "candidate_pages": 1831,
+      "batch_pages": 0
+    },
+    {
+      "reason_code": "position_measurement_check",
+      "candidate_pages": 33,
+      "batch_pages": 1
+    },
+    {
+      "reason_code": "stable_mid_position",
+      "candidate_pages": 1289,
+      "batch_pages": 0
+    },
+    {
+      "reason_code": "stable_or_rising_momentum",
+      "candidate_pages": 3378,
+      "batch_pages": 0
+    },
+    {
+      "reason_code": "visible_recent_momentum_loss",
+      "candidate_pages": 4193,
+      "batch_pages": 50
+    }
+  ],
+  "batch_review_context": {
+    "pages_with_multiple_reasons": 23,
+    "refresh_reviews_with_below_reference_ctr": 22,
+    "pages_with_cautions": 1
+  },
+  "starter_freshness_association": [
+    {
+      "update_group": "Updated within 90 days",
+      "pages": 13887,
+      "decline_rate": 0.582847267228343
+    },
+    {
+      "update_group": "Updated >90 days ago",
+      "pages": 8119,
+      "decline_rate": 0.622983126000739
+    }
+  ],
+  "march_momentum_association": [
+    {
+      "bucket": "<= -50%",
+      "n": 4171,
+      "declining_n": 3375,
+      "decline_rate_pct": 80.9158475186
+    },
+    {
+      "bucket": "(-50%, -20%]",
+      "n": 11439,
+      "declining_n": 6948,
+      "decline_rate_pct": 60.7395751377
+    },
+    {
+      "bucket": "(-20%, 0%]",
+      "n": 9976,
+      "declining_n": 4921,
+      "decline_rate_pct": 49.3283881315
+    },
+    {
+      "bucket": "(0%, 20%]",
+      "n": 8398,
+      "declining_n": 3428,
+      "decline_rate_pct": 40.8192426768
+    },
+    {
+      "bucket": "> 20%",
+      "n": 16657,
+      "declining_n": 5304,
+      "decline_rate_pct": 31.8424686318
+    }
+  ]
+}
