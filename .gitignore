@@ -29,6 +29,9 @@ work/**/*.csv
 # Regenerated paper-input copies; commit the figures in work/figures/ instead.
 work/outputs/w07_ranking_precision.png
 work/outputs/w07_momentum_decline.png
+# Local data summaries and score caches.
+work/outputs/cache/
+work/outputs/private/
 
 # --- Python / notebooks ----------------------------------------------------
 __pycache__/

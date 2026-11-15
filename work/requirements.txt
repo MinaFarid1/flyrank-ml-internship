@@ -1,0 +1,5 @@
+-r ../requirements.txt
+pyarrow>=25.0
+ipykernel>=6.0
+xgboost==3.4.1
+fsspec>=2025.9
