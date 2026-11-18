@@ -1,6 +1,8 @@
 {
-  "training_policy": "Every model uses all training rows in each fit",
+  "training_policy": "All three final models fit once on the same four earlier pairs; frozen across all four tests",
   "selection_rule": "Mean per-period grouped training-fold Precision@50; AP then model name break ties",
+  "selection_training_set": "Combined four pairs",
+  "selected_name": "XGBoost",
   "candidate_settings": {
     "Random Forest": {
       "n_estimators": 200,
@@ -37,669 +39,527 @@
     "duckdb": "1.5.4",
     "pyarrow": "25.0.0"
   },
-  "original_study": {
-    "selected_name": "Random Forest",
-    "feature_window": [
-      "2026-03-02",
-      "2026-03-31"
-    ],
-    "outcome_window": [
-      "2026-04-01",
-      "2026-04-30"
-    ],
-    "fold_results": [
-      {
-        "model": "Logistic Regression",
-        "fold": 1,
-        "period": "March to April",
-        "precision_at_50": 0.88,
-        "average_precision": 0.5666680672942421,
-        "decline_base_rate": 0.3737518807276706,
-        "training_rows_used": 22459,
-        "validation_rows": 14622,
-        "training_clients": 23,
-        "validation_clients": 1
-      },
-      {
-        "model": "Random Forest",
-        "fold": 1,
-        "period": "March to April",
-        "precision_at_50": 1.0,
-        "average_precision": 0.6133113367654769,
-        "decline_base_rate": 0.3737518807276706,
-        "training_rows_used": 22459,
-        "validation_rows": 14622,
-        "training_clients": 23,
-        "validation_clients": 1
-      },
-      {
-        "model": "XGBoost",
-        "fold": 1,
-        "period": "March to April",
-        "precision_at_50": 0.94,
-        "average_precision": 0.6188346662233554,
-        "decline_base_rate": 0.3737518807276706,
-        "training_rows_used": 22459,
-        "validation_rows": 14622,
-        "training_clients": 23,
-        "validation_clients": 1
-      },
-      {
-        "model": "Logistic Regression",
-        "fold": 2,
-        "period": "March to April",
-        "precision_at_50": 0.92,
-        "average_precision": 0.7825045084567396,
-        "decline_base_rate": 0.611487088156723,
-        "training_rows_used": 25851,
-        "validation_rows": 11230,
-        "training_clients": 11,
-        "validation_clients": 13
-      },
-      {
-        "model": "Random Forest",
-        "fold": 2,
-        "period": "March to April",
-        "precision_at_50": 0.92,
-        "average_precision": 0.7905642104407063,
-        "decline_base_rate": 0.611487088156723,
-        "training_rows_used": 25851,
-        "validation_rows": 11230,
-        "training_clients": 11,
-        "validation_clients": 13
-      },
-      {
-        "model": "XGBoost",
-        "fold": 2,
-        "period": "March to April",
-        "precision_at_50": 0.9,
-        "average_precision": 0.7879221155130645,
-        "decline_base_rate": 0.611487088156723,
-        "training_rows_used": 25851,
-        "validation_rows": 11230,
-        "training_clients": 11,
-        "validation_clients": 13
-      },
-      {
-        "model": "Logistic Regression",
-        "fold": 3,
-        "period": "March to April",
-        "precision_at_50": 0.84,
-        "average_precision": 0.6764647669602684,
-        "decline_base_rate": 0.5385163416154599,
-        "training_rows_used": 25852,
-        "validation_rows": 11229,
-        "training_clients": 14,
-        "validation_clients": 10
-      },
-      {
-        "model": "Random Forest",
-        "fold": 3,
-        "period": "March to April",
-        "precision_at_50": 0.92,
-        "average_precision": 0.6899494845799239,
-        "decline_base_rate": 0.5385163416154599,
-        "training_rows_used": 25852,
-        "validation_rows": 11229,
-        "training_clients": 14,
-        "validation_clients": 10
-      },
-      {
-        "model": "XGBoost",
-        "fold": 3,
-        "period": "March to April",
-        "precision_at_50": 0.84,
-        "average_precision": 0.685099041984389,
-        "decline_base_rate": 0.5385163416154599,
-        "training_rows_used": 25852,
-        "validation_rows": 11229,
-        "training_clients": 14,
-        "validation_clients": 10
-      }
-    ],
-    "training_budgets": {
-      "Logistic Regression": 37081,
-      "Random Forest": 37081,
-      "XGBoost": 37081
-    },
-    "holdout": [
-      {
-        "method": "Week 4 rule",
-        "eligible_pages": 13560,
-        "labeled_pages": 13560,
-        "missing_outcomes": 0,
-        "decline_base_rate": 0.4127581120943953,
-        "average_precision": 0.5999064128253301,
-        "precision_at_10": 0.9,
-        "precision_at_20": 0.85,
-        "precision_at_50": 0.86
-      },
-      {
-        "method": "Momentum only",
-        "eligible_pages": 13560,
-        "labeled_pages": 13560,
-        "missing_outcomes": 0,
-        "decline_base_rate": 0.4127581120943953,
-        "average_precision": 0.6719801215154482,
-        "precision_at_10": 0.9,
-        "precision_at_20": 0.85,
-        "precision_at_50": 0.86
-      },
-      {
-        "method": "Logistic Regression",
-        "eligible_pages": 13560,
-        "labeled_pages": 13560,
-        "missing_outcomes": 0,
-        "decline_base_rate": 0.4127581120943953,
-        "average_precision": 0.6406241402342209,
-        "precision_at_10": 0.9,
-        "precision_at_20": 0.95,
-        "precision_at_50": 0.88
-      },
-      {
-        "method": "Random Forest",
-        "eligible_pages": 13560,
-        "labeled_pages": 13560,
-        "missing_outcomes": 0,
-        "decline_base_rate": 0.4127581120943953,
-        "average_precision": 0.6976149718464131,
-        "precision_at_10": 1.0,
-        "precision_at_20": 0.95,
-        "precision_at_50": 0.9
-      },
-      {
-        "method": "XGBoost",
-        "eligible_pages": 13560,
-        "labeled_pages": 13560,
-        "missing_outcomes": 0,
-        "decline_base_rate": 0.4127581120943953,
-        "average_precision": 0.6960140836442982,
-        "precision_at_10": 0.9,
-        "precision_at_20": 0.95,
-        "precision_at_50": 0.96
-      }
-    ]
-  },
-  "selected_name": "XGBoost",
-  "selection_training_set": "Combined four pairs",
   "validation": [
     {
       "model": "XGBoost",
-      "mean_precision_at_50": 0.8016666666666666,
-      "mean_average_precision": 0.5180301348468349,
-      "mean_decline_base_rate": 0.337634773144423
+      "mean_precision_at_50": 0.6749999999999999,
+      "mean_average_precision": 0.3412176161892763,
+      "mean_decline_base_rate": 0.12752209566401185
     },
     {
       "model": "Random Forest",
-      "mean_precision_at_50": 0.7883333333333334,
-      "mean_average_precision": 0.5187967288225163,
-      "mean_decline_base_rate": 0.337634773144423
+      "mean_precision_at_50": 0.6699999999999999,
+      "mean_average_precision": 0.34249873305179235,
+      "mean_decline_base_rate": 0.12752209566401185
     },
     {
       "model": "Logistic Regression",
-      "mean_precision_at_50": 0.71,
-      "mean_average_precision": 0.4834539369686958,
-      "mean_decline_base_rate": 0.337634773144423
+      "mean_precision_at_50": 0.5716666666666667,
+      "mean_average_precision": 0.29203066189324695,
+      "mean_decline_base_rate": 0.12752209566401185
     }
   ],
   "fold_results": [
     {
       "model": "Logistic Regression",
       "fold": 1,
-      "period": "April to May",
-      "precision_at_50": 0.8,
-      "average_precision": 0.5671547553399185,
-      "decline_base_rate": 0.3701626817845699,
-      "training_rows_used": 79383,
-      "validation_rows": 16228,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 1,
-      "period": "March to April",
-      "precision_at_50": 0.7,
-      "average_precision": 0.5393915801526183,
-      "decline_base_rate": 0.3737518807276706,
-      "training_rows_used": 79383,
-      "validation_rows": 14622,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 1,
-      "period": "January to February",
-      "precision_at_50": 0.46,
-      "average_precision": 0.22977549285805637,
-      "decline_base_rate": 0.08018102638544958,
-      "training_rows_used": 79383,
-      "validation_rows": 11711,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 1,
-      "period": "February to March",
-      "precision_at_50": 0.64,
-      "average_precision": 0.33527581334846546,
-      "decline_base_rate": 0.24367312314435177,
-      "training_rows_used": 79383,
-      "validation_rows": 14146,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Random Forest",
-      "fold": 1,
-      "period": "April to May",
-      "precision_at_50": 0.94,
-      "average_precision": 0.6880023211921711,
-      "decline_base_rate": 0.3701626817845699,
-      "training_rows_used": 79383,
-      "validation_rows": 16228,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Random Forest",
-      "fold": 1,
-      "period": "March to April",
-      "precision_at_50": 0.94,
-      "average_precision": 0.5939134719898054,
-      "decline_base_rate": 0.3737518807276706,
-      "training_rows_used": 79383,
-      "validation_rows": 14622,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Random Forest",
-      "fold": 1,
-      "period": "February to March",
-      "precision_at_50": 0.9,
-      "average_precision": 0.3763533737798364,
-      "decline_base_rate": 0.24367312314435177,
-      "training_rows_used": 79383,
-      "validation_rows": 14146,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Random Forest",
-      "fold": 1,
-      "period": "January to February",
-      "precision_at_50": 0.62,
-      "average_precision": 0.26557308821851494,
-      "decline_base_rate": 0.08018102638544958,
-      "training_rows_used": 79383,
-      "validation_rows": 11711,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "XGBoost",
-      "fold": 1,
-      "period": "April to May",
-      "precision_at_50": 0.98,
-      "average_precision": 0.6843292701652617,
-      "decline_base_rate": 0.3701626817845699,
-      "training_rows_used": 79383,
-      "validation_rows": 16228,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "XGBoost",
-      "fold": 1,
-      "period": "March to April",
-      "precision_at_50": 0.94,
-      "average_precision": 0.5913055858293086,
-      "decline_base_rate": 0.3737518807276706,
-      "training_rows_used": 79383,
-      "validation_rows": 14622,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "XGBoost",
-      "fold": 1,
-      "period": "February to March",
-      "precision_at_50": 0.92,
-      "average_precision": 0.37723289508899327,
-      "decline_base_rate": 0.24367312314435177,
-      "training_rows_used": 79383,
-      "validation_rows": 14146,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "XGBoost",
-      "fold": 1,
-      "period": "January to February",
-      "precision_at_50": 0.64,
-      "average_precision": 0.26404004957893373,
-      "decline_base_rate": 0.08018102638544958,
-      "training_rows_used": 79383,
-      "validation_rows": 11711,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 2,
-      "period": "March to April",
-      "precision_at_50": 0.94,
-      "average_precision": 0.7968094894376256,
-      "decline_base_rate": 0.6479967293540474,
-      "training_rows_used": 95839,
-      "validation_rows": 9784,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 2,
-      "period": "April to May",
-      "precision_at_50": 0.96,
-      "average_precision": 0.7766556106099886,
-      "decline_base_rate": 0.561822125813449,
-      "training_rows_used": 95839,
-      "validation_rows": 9681,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 2,
-      "period": "January to February",
-      "precision_at_50": 0.68,
-      "average_precision": 0.301390509857704,
-      "decline_base_rate": 0.16284030881755385,
-      "training_rows_used": 95839,
-      "validation_rows": 9844,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 2,
-      "period": "February to March",
-      "precision_at_50": 0.7,
-      "average_precision": 0.371765828744768,
-      "decline_base_rate": 0.2335039298117346,
-      "training_rows_used": 95839,
-      "validation_rows": 10942,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Random Forest",
-      "fold": 2,
-      "period": "April to May",
-      "precision_at_50": 1.0,
-      "average_precision": 0.8494595777982463,
-      "decline_base_rate": 0.561822125813449,
-      "training_rows_used": 95839,
-      "validation_rows": 9681,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Random Forest",
-      "fold": 2,
-      "period": "February to March",
-      "precision_at_50": 0.74,
-      "average_precision": 0.3759415725345917,
-      "decline_base_rate": 0.2335039298117346,
-      "training_rows_used": 95839,
-      "validation_rows": 10942,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Random Forest",
-      "fold": 2,
-      "period": "March to April",
-      "precision_at_50": 0.92,
-      "average_precision": 0.8046309079455879,
-      "decline_base_rate": 0.6479967293540474,
-      "training_rows_used": 95839,
-      "validation_rows": 9784,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Random Forest",
-      "fold": 2,
-      "period": "January to February",
-      "precision_at_50": 0.62,
-      "average_precision": 0.3000165990234632,
-      "decline_base_rate": 0.16284030881755385,
-      "training_rows_used": 95839,
-      "validation_rows": 9844,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "XGBoost",
-      "fold": 2,
-      "period": "March to April",
-      "precision_at_50": 0.92,
-      "average_precision": 0.8048968045169792,
-      "decline_base_rate": 0.6479967293540474,
-      "training_rows_used": 95839,
-      "validation_rows": 9784,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "XGBoost",
-      "fold": 2,
-      "period": "April to May",
-      "precision_at_50": 1.0,
-      "average_precision": 0.8489043460391326,
-      "decline_base_rate": 0.561822125813449,
-      "training_rows_used": 95839,
-      "validation_rows": 9681,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "XGBoost",
-      "fold": 2,
-      "period": "February to March",
-      "precision_at_50": 0.78,
-      "average_precision": 0.3731624055193633,
-      "decline_base_rate": 0.2335039298117346,
-      "training_rows_used": 95839,
-      "validation_rows": 10942,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "XGBoost",
-      "fold": 2,
-      "period": "January to February",
-      "precision_at_50": 0.72,
-      "average_precision": 0.3000099986225563,
-      "decline_base_rate": 0.16284030881755385,
-      "training_rows_used": 95839,
-      "validation_rows": 9844,
-      "training_clients": 23,
-      "validation_clients": 1
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 3,
-      "period": "April to May",
-      "precision_at_50": 0.94,
-      "average_precision": 0.8036599280441346,
-      "decline_base_rate": 0.6445795071678668,
-      "training_rows_used": 96958,
-      "validation_rows": 15137,
-      "training_clients": 2,
-      "validation_clients": 20
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 3,
-      "period": "March to April",
-      "precision_at_50": 0.8,
-      "average_precision": 0.6738758868322325,
-      "decline_base_rate": 0.5186587771203156,
-      "training_rows_used": 96958,
-      "validation_rows": 12675,
-      "training_clients": 2,
-      "validation_clients": 22
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 3,
-      "period": "February to March",
-      "precision_at_50": 0.46,
-      "average_precision": 0.20524839219450716,
-      "decline_base_rate": 0.117495451788963,
-      "training_rows_used": 96958,
-      "validation_rows": 6596,
-      "training_clients": 2,
-      "validation_clients": 14
-    },
-    {
-      "model": "Logistic Regression",
-      "fold": 3,
-      "period": "January to February",
-      "precision_at_50": 0.44,
-      "average_precision": 0.20044395620433036,
-      "decline_base_rate": 0.09695173581710415,
-      "training_rows_used": 96958,
-      "validation_rows": 4724,
-      "training_clients": 2,
-      "validation_clients": 13
-    },
-    {
-      "model": "Random Forest",
-      "fold": 3,
-      "period": "April to May",
-      "precision_at_50": 1.0,
-      "average_precision": 0.8270350728642156,
-      "decline_base_rate": 0.6445795071678668,
-      "training_rows_used": 96958,
-      "validation_rows": 15137,
-      "training_clients": 2,
-      "validation_clients": 20
-    },
-    {
-      "model": "Random Forest",
-      "fold": 3,
-      "period": "March to April",
-      "precision_at_50": 0.82,
-      "average_precision": 0.6739169088908454,
-      "decline_base_rate": 0.5186587771203156,
-      "training_rows_used": 96958,
-      "validation_rows": 12675,
-      "training_clients": 2,
-      "validation_clients": 22
-    },
-    {
-      "model": "Random Forest",
-      "fold": 3,
-      "period": "February to March",
-      "precision_at_50": 0.44,
-      "average_precision": 0.23674316825632818,
-      "decline_base_rate": 0.117495451788963,
-      "training_rows_used": 96958,
-      "validation_rows": 6596,
-      "training_clients": 2,
-      "validation_clients": 14
-    },
-    {
-      "model": "Random Forest",
-      "fold": 3,
-      "period": "January to February",
-      "precision_at_50": 0.52,
-      "average_precision": 0.23397468337658966,
-      "decline_base_rate": 0.09695173581710415,
-      "training_rows_used": 96958,
-      "validation_rows": 4724,
-      "training_clients": 2,
-      "validation_clients": 13
-    },
-    {
-      "model": "XGBoost",
-      "fold": 3,
-      "period": "April to May",
-      "precision_at_50": 0.96,
-      "average_precision": 0.8266075032552376,
-      "decline_base_rate": 0.6445795071678668,
-      "training_rows_used": 96958,
-      "validation_rows": 15137,
-      "training_clients": 2,
-      "validation_clients": 20
-    },
-    {
-      "model": "XGBoost",
-      "fold": 3,
-      "period": "March to April",
-      "precision_at_50": 0.82,
-      "average_precision": 0.6727505362135298,
-      "decline_base_rate": 0.5186587771203156,
-      "training_rows_used": 96958,
-      "validation_rows": 12675,
-      "training_clients": 2,
-      "validation_clients": 22
-    },
-    {
-      "model": "XGBoost",
-      "fold": 3,
-      "period": "January to February",
-      "precision_at_50": 0.52,
-      "average_precision": 0.23281949375323926,
-      "decline_base_rate": 0.09695173581710415,
-      "training_rows_used": 96958,
-      "validation_rows": 4724,
-      "training_clients": 2,
-      "validation_clients": 13
-    },
-    {
-      "model": "XGBoost",
-      "fold": 3,
-      "period": "February to March",
+      "period": "December to January",
       "precision_at_50": 0.42,
-      "average_precision": 0.2403027295794841,
-      "decline_base_rate": 0.117495451788963,
-      "training_rows_used": 96958,
-      "validation_rows": 6596,
+      "average_precision": 0.15598332523606837,
+      "decline_base_rate": 0.059447983014861996,
+      "training_rows_used": 41913,
+      "validation_rows": 10362,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 1,
+      "period": "January to February",
+      "precision_at_50": 0.44,
+      "average_precision": 0.2084920139749782,
+      "decline_base_rate": 0.08018102638544958,
+      "training_rows_used": 41913,
+      "validation_rows": 11711,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 1,
+      "period": "November to December",
+      "precision_at_50": 0.38,
+      "average_precision": 0.2068579253695873,
+      "decline_base_rate": 0.10001089443294477,
+      "training_rows_used": 41913,
+      "validation_rows": 9179,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 1,
+      "period": "October to November",
+      "precision_at_50": 0.62,
+      "average_precision": 0.30229030622209335,
+      "decline_base_rate": 0.12697220135236664,
+      "training_rows_used": 41913,
+      "validation_rows": 6655,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Random Forest",
+      "fold": 1,
+      "period": "October to November",
+      "precision_at_50": 0.82,
+      "average_precision": 0.3824810336124766,
+      "decline_base_rate": 0.12697220135236664,
+      "training_rows_used": 41913,
+      "validation_rows": 6655,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Random Forest",
+      "fold": 1,
+      "period": "December to January",
+      "precision_at_50": 0.42,
+      "average_precision": 0.17799806717772973,
+      "decline_base_rate": 0.059447983014861996,
+      "training_rows_used": 41913,
+      "validation_rows": 10362,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Random Forest",
+      "fold": 1,
+      "period": "January to February",
+      "precision_at_50": 0.64,
+      "average_precision": 0.27563615798998153,
+      "decline_base_rate": 0.08018102638544958,
+      "training_rows_used": 41913,
+      "validation_rows": 11711,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Random Forest",
+      "fold": 1,
+      "period": "November to December",
+      "precision_at_50": 0.64,
+      "average_precision": 0.28098802119932315,
+      "decline_base_rate": 0.10001089443294477,
+      "training_rows_used": 41913,
+      "validation_rows": 9179,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "XGBoost",
+      "fold": 1,
+      "period": "December to January",
+      "precision_at_50": 0.48,
+      "average_precision": 0.1808832981569413,
+      "decline_base_rate": 0.059447983014861996,
+      "training_rows_used": 41913,
+      "validation_rows": 10362,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "XGBoost",
+      "fold": 1,
+      "period": "October to November",
+      "precision_at_50": 0.86,
+      "average_precision": 0.38316620575467036,
+      "decline_base_rate": 0.12697220135236664,
+      "training_rows_used": 41913,
+      "validation_rows": 6655,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "XGBoost",
+      "fold": 1,
+      "period": "January to February",
+      "precision_at_50": 0.64,
+      "average_precision": 0.27748657096459434,
+      "decline_base_rate": 0.08018102638544958,
+      "training_rows_used": 41913,
+      "validation_rows": 11711,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "XGBoost",
+      "fold": 1,
+      "period": "November to December",
+      "precision_at_50": 0.66,
+      "average_precision": 0.27574539286235283,
+      "decline_base_rate": 0.10001089443294477,
+      "training_rows_used": 41913,
+      "validation_rows": 9179,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 2,
+      "period": "January to February",
+      "precision_at_50": 0.7,
+      "average_precision": 0.3046154919490967,
+      "decline_base_rate": 0.16284030881755385,
+      "training_rows_used": 51923,
+      "validation_rows": 9844,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 2,
+      "period": "October to November",
+      "precision_at_50": 0.72,
+      "average_precision": 0.3617106045514744,
+      "decline_base_rate": 0.09511037755312564,
+      "training_rows_used": 51923,
+      "validation_rows": 4847,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 2,
+      "period": "December to January",
+      "precision_at_50": 0.58,
+      "average_precision": 0.2153342261371291,
+      "decline_base_rate": 0.09559331399364553,
+      "training_rows_used": 51923,
+      "validation_rows": 7239,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 2,
+      "period": "November to December",
+      "precision_at_50": 0.62,
+      "average_precision": 0.3122674032580751,
+      "decline_base_rate": 0.15049438578850344,
+      "training_rows_used": 51923,
+      "validation_rows": 5967,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Random Forest",
+      "fold": 2,
+      "period": "January to February",
+      "precision_at_50": 0.62,
+      "average_precision": 0.3102674029987884,
+      "decline_base_rate": 0.16284030881755385,
+      "training_rows_used": 51923,
+      "validation_rows": 9844,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Random Forest",
+      "fold": 2,
+      "period": "December to January",
+      "precision_at_50": 0.56,
+      "average_precision": 0.2299520181637197,
+      "decline_base_rate": 0.09559331399364553,
+      "training_rows_used": 51923,
+      "validation_rows": 7239,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Random Forest",
+      "fold": 2,
+      "period": "November to December",
+      "precision_at_50": 0.66,
+      "average_precision": 0.3780335714140015,
+      "decline_base_rate": 0.15049438578850344,
+      "training_rows_used": 51923,
+      "validation_rows": 5967,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Random Forest",
+      "fold": 2,
+      "period": "October to November",
+      "precision_at_50": 0.74,
+      "average_precision": 0.40755577206319676,
+      "decline_base_rate": 0.09511037755312564,
+      "training_rows_used": 51923,
+      "validation_rows": 4847,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "XGBoost",
+      "fold": 2,
+      "period": "October to November",
+      "precision_at_50": 0.82,
+      "average_precision": 0.40259750323842036,
+      "decline_base_rate": 0.09511037755312564,
+      "training_rows_used": 51923,
+      "validation_rows": 4847,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "XGBoost",
+      "fold": 2,
+      "period": "January to February",
+      "precision_at_50": 0.6,
+      "average_precision": 0.31031978728489207,
+      "decline_base_rate": 0.16284030881755385,
+      "training_rows_used": 51923,
+      "validation_rows": 9844,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "XGBoost",
+      "fold": 2,
+      "period": "December to January",
+      "precision_at_50": 0.58,
+      "average_precision": 0.2319329969342197,
+      "decline_base_rate": 0.09559331399364553,
+      "training_rows_used": 51923,
+      "validation_rows": 7239,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "XGBoost",
+      "fold": 2,
+      "period": "November to December",
+      "precision_at_50": 0.62,
+      "average_precision": 0.37334125904322163,
+      "decline_base_rate": 0.15049438578850344,
+      "training_rows_used": 51923,
+      "validation_rows": 5967,
+      "training_clients": 14,
+      "validation_clients": 1
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 3,
+      "period": "December to January",
+      "precision_at_50": 0.84,
+      "average_precision": 0.4395009521056221,
+      "decline_base_rate": 0.17104882981797168,
+      "training_rows_used": 65804,
+      "validation_rows": 3461,
       "training_clients": 2,
-      "validation_clients": 14
+      "validation_clients": 11
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 3,
+      "period": "January to February",
+      "precision_at_50": 0.44,
+      "average_precision": 0.2349615230813651,
+      "decline_base_rate": 0.09695173581710415,
+      "training_rows_used": 65804,
+      "validation_rows": 4724,
+      "training_clients": 2,
+      "validation_clients": 13
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 3,
+      "period": "November to December",
+      "precision_at_50": 0.68,
+      "average_precision": 0.5264323060948217,
+      "decline_base_rate": 0.3288009888751545,
+      "training_rows_used": 65804,
+      "validation_rows": 3236,
+      "training_clients": 2,
+      "validation_clients": 9
+    },
+    {
+      "model": "Logistic Regression",
+      "fold": 3,
+      "period": "October to November",
+      "precision_at_50": 0.42,
+      "average_precision": 0.2359218647386516,
+      "decline_base_rate": 0.0628131021194605,
+      "training_rows_used": 65804,
+      "validation_rows": 2595,
+      "training_clients": 2,
+      "validation_clients": 7
+    },
+    {
+      "model": "Random Forest",
+      "fold": 3,
+      "period": "December to January",
+      "precision_at_50": 0.92,
+      "average_precision": 0.5298431404318257,
+      "decline_base_rate": 0.17104882981797168,
+      "training_rows_used": 65804,
+      "validation_rows": 3461,
+      "training_clients": 2,
+      "validation_clients": 11
+    },
+    {
+      "model": "Random Forest",
+      "fold": 3,
+      "period": "January to February",
+      "precision_at_50": 0.64,
+      "average_precision": 0.2668264245435881,
+      "decline_base_rate": 0.09695173581710415,
+      "training_rows_used": 65804,
+      "validation_rows": 4724,
+      "training_clients": 2,
+      "validation_clients": 13
+    },
+    {
+      "model": "Random Forest",
+      "fold": 3,
+      "period": "November to December",
+      "precision_at_50": 0.82,
+      "average_precision": 0.5504931220298201,
+      "decline_base_rate": 0.3288009888751545,
+      "training_rows_used": 65804,
+      "validation_rows": 3236,
+      "training_clients": 2,
+      "validation_clients": 9
+    },
+    {
+      "model": "Random Forest",
+      "fold": 3,
+      "period": "October to November",
+      "precision_at_50": 0.56,
+      "average_precision": 0.3199100649970565,
+      "decline_base_rate": 0.0628131021194605,
+      "training_rows_used": 65804,
+      "validation_rows": 2595,
+      "training_clients": 2,
+      "validation_clients": 7
+    },
+    {
+      "model": "XGBoost",
+      "fold": 3,
+      "period": "December to January",
+      "precision_at_50": 0.86,
+      "average_precision": 0.5277109676191506,
+      "decline_base_rate": 0.17104882981797168,
+      "training_rows_used": 65804,
+      "validation_rows": 3461,
+      "training_clients": 2,
+      "validation_clients": 11
+    },
+    {
+      "model": "XGBoost",
+      "fold": 3,
+      "period": "November to December",
+      "precision_at_50": 0.82,
+      "average_precision": 0.5506952226303302,
+      "decline_base_rate": 0.3288009888751545,
+      "training_rows_used": 65804,
+      "validation_rows": 3236,
+      "training_clients": 2,
+      "validation_clients": 9
+    },
+    {
+      "model": "XGBoost",
+      "fold": 3,
+      "period": "January to February",
+      "precision_at_50": 0.64,
+      "average_precision": 0.26652390605764004,
+      "decline_base_rate": 0.09695173581710415,
+      "training_rows_used": 65804,
+      "validation_rows": 4724,
+      "training_clients": 2,
+      "validation_clients": 13
+    },
+    {
+      "model": "XGBoost",
+      "fold": 3,
+      "period": "October to November",
+      "precision_at_50": 0.52,
+      "average_precision": 0.314208283724882,
+      "decline_base_rate": 0.0628131021194605,
+      "training_rows_used": 65804,
+      "validation_rows": 2595,
+      "training_clients": 2,
+      "validation_clients": 7
     }
   ],
   "training_budgets": {
-    "Logistic Regression": 136090,
-    "Random Forest": 136090,
-    "XGBoost": 136090
+    "Logistic Regression": 79820,
+    "Random Forest": 79820,
+    "XGBoost": 79820
   },
-  "training_clients": 24,
+  "training_clients": 15,
+  "test_clients": 8,
   "review_ctr_reference": {
-    "1-3": 0.23501762632197415,
-    "above_3_to_10": 0.19238646107651552,
-    "above_10_to_20": 0.10718113612004287,
+    "1-3": 0.24380337223355986,
+    "above_3_to_10": 0.22662889518413598,
+    "above_10_to_20": 0.09647873558403842,
     "above_20": 0.0
   },
   "selected_feature_importance": {
-    "impressions_feature_30d": 0.1742464303970337,
-    "clicks_feature_30d": 0.0195695161819458,
-    "ctr_feature_30d_pct": 0.10103537142276764,
-    "weighted_position_feature_30d": 0.08810391277074814,
-    "momentum_pct": 0.6170448064804077
+    "impressions_feature_30d": 0.1818200647830963,
+    "clicks_feature_30d": 0.028118884190917015,
+    "ctr_feature_30d_pct": 0.22173093259334564,
+    "weighted_position_feature_30d": 0.06336157768964767,
+    "momentum_pct": 0.5049684643745422
   },
+  "feature_importance_kind": "Tree feature importance",
   "combined_history": {
     "training_pairs": [
       {
+        "period": "October to November",
+        "feature_dates": [
+          "2025-10-02",
+          "2025-10-31"
+        ],
+        "outcome_dates": [
+          "2025-11-01",
+          "2025-11-30"
+        ],
+        "training_rows": 14097,
+        "training_clients": 9,
+        "decline_base_rate": 0.1042065687734979
+      },
+      {
+        "period": "November to December",
+        "feature_dates": [
+          "2025-11-02",
+          "2025-12-01"
+        ],
+        "outcome_dates": [
+          "2025-12-02",
+          "2025-12-31"
+        ],
+        "training_rows": 18382,
+        "training_clients": 11,
+        "decline_base_rate": 0.15667500816015667
+      },
+      {
+        "period": "December to January",
+        "feature_dates": [
+          "2025-12-02",
+          "2025-12-31"
+        ],
+        "outcome_dates": [
+          "2026-01-01",
+          "2026-01-30"
+        ],
+        "training_rows": 21062,
+        "training_clients": 13,
+        "decline_base_rate": 0.09020985661380686
+      },
+      {
         "period": "January to February",
-        "training_rows": 26279,
         "feature_dates": [
           "2025-12-31",
           "2026-01-29"
@@ -707,72 +567,27 @@
         "outcome_dates": [
           "2026-01-30",
           "2026-02-28"
-        ]
-      },
-      {
-        "period": "February to March",
-        "training_rows": 31684,
-        "feature_dates": [
-          "2026-01-31",
-          "2026-03-01"
         ],
-        "outcome_dates": [
-          "2026-03-02",
-          "2026-03-31"
-        ]
-      },
-      {
-        "period": "March to April",
-        "training_rows": 37081,
-        "feature_dates": [
-          "2026-03-02",
-          "2026-03-31"
-        ],
-        "outcome_dates": [
-          "2026-04-01",
-          "2026-04-30"
-        ]
-      },
-      {
-        "period": "April to May",
-        "training_rows": 41046,
-        "feature_dates": [
-          "2026-04-02",
-          "2026-05-01"
-        ],
-        "outcome_dates": [
-          "2026-05-02",
-          "2026-05-31"
-        ]
+        "training_rows": 26279,
+        "training_clients": 15,
+        "decline_base_rate": 0.11415959511396932
       }
     ],
     "training_summary": [
       {
-        "training_set": "Original single pair",
-        "pairs": 1,
-        "training_rows": 37081,
-        "distinct_pages": 37081
-      },
-      {
-        "training_set": "Recent single pair",
-        "pairs": 1,
-        "training_rows": 41046,
-        "distinct_pages": 41046
-      },
-      {
         "training_set": "Combined four pairs",
         "pairs": 4,
-        "training_rows": 136090,
-        "distinct_pages": 52313
+        "training_rows": 79820,
+        "distinct_pages": 27501
       }
     ],
     "comparison": [
       {
-        "training_set": "Original single pair",
+        "period": "May to June",
         "method": "Week 4 rule",
-        "eligible_pages": 17277,
+        "training_pairs": 0,
+        "training_rows": 0,
         "labeled_pages": 12773,
-        "missing_outcomes": 4504,
         "decline_base_rate": 0.7007750724183825,
         "average_precision": 0.7504357581769896,
         "precision_at_10": 1.0,
@@ -780,11 +595,11 @@
         "precision_at_50": 1.0
       },
       {
-        "training_set": "Original single pair",
+        "period": "May to June",
         "method": "Momentum only",
-        "eligible_pages": 17277,
+        "training_pairs": 0,
+        "training_rows": 0,
         "labeled_pages": 12773,
-        "missing_outcomes": 4504,
         "decline_base_rate": 0.7007750724183825,
         "average_precision": 0.798476034826532,
         "precision_at_10": 1.0,
@@ -792,449 +607,40 @@
         "precision_at_50": 1.0
       },
       {
-        "training_set": "Original single pair",
+        "period": "May to June",
         "method": "Logistic Regression",
-        "eligible_pages": 17277,
+        "training_pairs": 4,
+        "training_rows": 79820,
         "labeled_pages": 12773,
-        "missing_outcomes": 4504,
         "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.8022240914221174,
-        "precision_at_10": 0.8,
-        "precision_at_20": 0.85,
-        "precision_at_50": 0.9
+        "average_precision": 0.8579312645238475,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 1.0
       },
       {
-        "training_set": "Original single pair",
+        "period": "May to June",
         "method": "Random Forest",
-        "eligible_pages": 17277,
+        "training_pairs": 4,
+        "training_rows": 79820,
         "labeled_pages": 12773,
-        "missing_outcomes": 4504,
         "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.8242032212346662,
-        "precision_at_10": 0.8,
-        "precision_at_20": 0.9,
-        "precision_at_50": 0.94
-      },
-      {
-        "training_set": "Original single pair",
-        "method": "XGBoost",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.8279317256395472,
+        "average_precision": 0.8372857581037807,
         "precision_at_10": 1.0,
         "precision_at_20": 0.95,
         "precision_at_50": 0.96
       },
       {
-        "training_set": "Recent single pair",
-        "method": "Week 4 rule",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.7504357581769896,
-        "precision_at_10": 1.0,
-        "precision_at_20": 1.0,
-        "precision_at_50": 1.0
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Momentum only",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.798476034826532,
-        "precision_at_10": 1.0,
-        "precision_at_20": 1.0,
-        "precision_at_50": 1.0
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Logistic Regression",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.8427383924638931,
-        "precision_at_10": 0.9,
-        "precision_at_20": 0.9,
-        "precision_at_50": 0.92
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Random Forest",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.8815060447402137,
-        "precision_at_10": 1.0,
-        "precision_at_20": 0.95,
-        "precision_at_50": 0.94
-      },
-      {
-        "training_set": "Recent single pair",
+        "period": "May to June",
         "method": "XGBoost",
-        "eligible_pages": 17277,
+        "training_pairs": 4,
+        "training_rows": 79820,
         "labeled_pages": 12773,
-        "missing_outcomes": 4504,
         "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.884543698564635,
+        "average_precision": 0.8379474309676115,
         "precision_at_10": 1.0,
         "precision_at_20": 0.95,
         "precision_at_50": 0.98
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Week 4 rule",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.7504357581769896,
-        "precision_at_10": 1.0,
-        "precision_at_20": 1.0,
-        "precision_at_50": 1.0
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Momentum only",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.798476034826532,
-        "precision_at_10": 1.0,
-        "precision_at_20": 1.0,
-        "precision_at_50": 1.0
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Logistic Regression",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.8524690244789757,
-        "precision_at_10": 0.9,
-        "precision_at_20": 0.95,
-        "precision_at_50": 0.94
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Random Forest",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.8851328306248352,
-        "precision_at_10": 1.0,
-        "precision_at_20": 0.95,
-        "precision_at_50": 0.96
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "XGBoost",
-        "eligible_pages": 17277,
-        "labeled_pages": 12773,
-        "missing_outcomes": 4504,
-        "decline_base_rate": 0.7007750724183825,
-        "average_precision": 0.8897309814846768,
-        "precision_at_10": 1.0,
-        "precision_at_20": 0.95,
-        "precision_at_50": 0.96
-      }
-    ],
-    "feature_only_top50": [
-      {
-        "training_set": "Original single pair",
-        "method": "Week 4 rule",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 7,
-        "missing_outcomes": 43,
-        "observed_declines": 7,
-        "precision_among_observed": 1.0,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.14,
-        "precision_upper_bound": 1.0
-      },
-      {
-        "training_set": "Original single pair",
-        "method": "Momentum only",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 7,
-        "missing_outcomes": 43,
-        "observed_declines": 7,
-        "precision_among_observed": 1.0,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.14,
-        "precision_upper_bound": 1.0
-      },
-      {
-        "training_set": "Original single pair",
-        "method": "Logistic Regression",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 36,
-        "missing_outcomes": 14,
-        "observed_declines": 32,
-        "precision_among_observed": 0.8888888888888888,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.64,
-        "precision_upper_bound": 0.92
-      },
-      {
-        "training_set": "Original single pair",
-        "method": "Random Forest",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 40,
-        "missing_outcomes": 10,
-        "observed_declines": 37,
-        "precision_among_observed": 0.925,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.74,
-        "precision_upper_bound": 0.94
-      },
-      {
-        "training_set": "Original single pair",
-        "method": "XGBoost",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 35,
-        "missing_outcomes": 15,
-        "observed_declines": 34,
-        "precision_among_observed": 0.9714285714285714,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.68,
-        "precision_upper_bound": 0.98
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Week 4 rule",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 7,
-        "missing_outcomes": 43,
-        "observed_declines": 7,
-        "precision_among_observed": 1.0,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.14,
-        "precision_upper_bound": 1.0
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Momentum only",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 7,
-        "missing_outcomes": 43,
-        "observed_declines": 7,
-        "precision_among_observed": 1.0,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.14,
-        "precision_upper_bound": 1.0
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Logistic Regression",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 40,
-        "missing_outcomes": 10,
-        "observed_declines": 37,
-        "precision_among_observed": 0.925,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.74,
-        "precision_upper_bound": 0.94
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Random Forest",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 39,
-        "missing_outcomes": 11,
-        "observed_declines": 36,
-        "precision_among_observed": 0.9230769230769231,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.72,
-        "precision_upper_bound": 0.94
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "XGBoost",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 45,
-        "missing_outcomes": 5,
-        "observed_declines": 44,
-        "precision_among_observed": 0.9777777777777777,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.88,
-        "precision_upper_bound": 0.98
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Week 4 rule",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 7,
-        "missing_outcomes": 43,
-        "observed_declines": 7,
-        "precision_among_observed": 1.0,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.14,
-        "precision_upper_bound": 1.0
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Momentum only",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 7,
-        "missing_outcomes": 43,
-        "observed_declines": 7,
-        "precision_among_observed": 1.0,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.14,
-        "precision_upper_bound": 1.0
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Logistic Regression",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 44,
-        "missing_outcomes": 6,
-        "observed_declines": 41,
-        "precision_among_observed": 0.9318181818181818,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.82,
-        "precision_upper_bound": 0.94
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Random Forest",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 41,
-        "missing_outcomes": 9,
-        "observed_declines": 40,
-        "precision_among_observed": 0.975609756097561,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.8,
-        "precision_upper_bound": 0.98
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "XGBoost",
-        "requested_queue_size": 50,
-        "queue_pages": 50,
-        "observed_outcomes": 44,
-        "missing_outcomes": 6,
-        "observed_declines": 42,
-        "precision_among_observed": 0.9545454545454546,
-        "precision_at_50": null,
-        "precision_lower_bound": 0.84,
-        "precision_upper_bound": 0.96
-      }
-    ],
-    "client_summary": [
-      {
-        "training_set": "Original single pair",
-        "method": "Week 4 rule",
-        "macro_client_average_precision": 0.5545878215118303,
-        "largest_top50_client_share": 0.98
-      },
-      {
-        "training_set": "Original single pair",
-        "method": "Momentum only",
-        "macro_client_average_precision": 0.60058140216487,
-        "largest_top50_client_share": 0.98
-      },
-      {
-        "training_set": "Original single pair",
-        "method": "Logistic Regression",
-        "macro_client_average_precision": 0.625475228464278,
-        "largest_top50_client_share": 0.44
-      },
-      {
-        "training_set": "Original single pair",
-        "method": "Random Forest",
-        "macro_client_average_precision": 0.6090557022141418,
-        "largest_top50_client_share": 0.4
-      },
-      {
-        "training_set": "Original single pair",
-        "method": "XGBoost",
-        "macro_client_average_precision": 0.6149731728614821,
-        "largest_top50_client_share": 0.46
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Week 4 rule",
-        "macro_client_average_precision": 0.5545878215118303,
-        "largest_top50_client_share": 0.98
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Momentum only",
-        "macro_client_average_precision": 0.60058140216487,
-        "largest_top50_client_share": 0.98
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Logistic Regression",
-        "macro_client_average_precision": 0.6348543929973349,
-        "largest_top50_client_share": 0.7
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "Random Forest",
-        "macro_client_average_precision": 0.5915551442837227,
-        "largest_top50_client_share": 0.4
-      },
-      {
-        "training_set": "Recent single pair",
-        "method": "XGBoost",
-        "macro_client_average_precision": 0.5833417071964029,
-        "largest_top50_client_share": 0.9
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Week 4 rule",
-        "macro_client_average_precision": 0.5545878215118303,
-        "largest_top50_client_share": 0.98
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Momentum only",
-        "macro_client_average_precision": 0.60058140216487,
-        "largest_top50_client_share": 0.98
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Logistic Regression",
-        "macro_client_average_precision": 0.631283574026697,
-        "largest_top50_client_share": 0.84
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "Random Forest",
-        "macro_client_average_precision": 0.6020876413117957,
-        "largest_top50_client_share": 0.5
-      },
-      {
-        "training_set": "Combined four pairs",
-        "method": "XGBoost",
-        "macro_client_average_precision": 0.5975148644973476,
-        "largest_top50_client_share": 0.6
       }
     ],
     "evaluation_feature_dates": [
@@ -1244,7 +650,355 @@
     "evaluation_outcome_dates": [
       "2026-06-01",
       "2026-06-30"
+    ]
+  },
+  "fixed_holdouts": {
+    "design": "Fixed October/November through January/February training; all models frozen for four later tests",
+    "interpretation": "Retrospective evaluation on recurring held-out clients; periods are correlated",
+    "cohort_policy": "Exclude incomplete outcomes once per period before every method ranks the identical labeled cohort",
+    "periods": [
+      {
+        "period": "February to March",
+        "feature_dates": [
+          "2026-01-31",
+          "2026-03-01"
+        ],
+        "outcome_dates": [
+          "2026-03-02",
+          "2026-03-31"
+        ],
+        "training_outcomes_end": "2026-02-28",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "feature_eligible_pages": 12656,
+        "excluded_incomplete_outcomes": 1010,
+        "labeled_pages": 11646
+      },
+      {
+        "period": "March to April",
+        "feature_dates": [
+          "2026-03-02",
+          "2026-03-31"
+        ],
+        "outcome_dates": [
+          "2026-04-01",
+          "2026-04-30"
+        ],
+        "training_outcomes_end": "2026-02-28",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "feature_eligible_pages": 15854,
+        "excluded_incomplete_outcomes": 2294,
+        "labeled_pages": 13560
+      },
+      {
+        "period": "April to May",
+        "feature_dates": [
+          "2026-04-02",
+          "2026-05-01"
+        ],
+        "outcome_dates": [
+          "2026-05-02",
+          "2026-05-31"
+        ],
+        "training_outcomes_end": "2026-02-28",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "feature_eligible_pages": 18135,
+        "excluded_incomplete_outcomes": 3541,
+        "labeled_pages": 14594
+      },
+      {
+        "period": "May to June",
+        "feature_dates": [
+          "2026-05-02",
+          "2026-05-31"
+        ],
+        "outcome_dates": [
+          "2026-06-01",
+          "2026-06-30"
+        ],
+        "training_outcomes_end": "2026-02-28",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "feature_eligible_pages": 17277,
+        "excluded_incomplete_outcomes": 4504,
+        "labeled_pages": 12773
+      }
     ],
-    "interpretation": "Fixed-settings training-history comparison; June was already inspected"
+    "benchmark": [
+      {
+        "period": "February to March",
+        "method": "Week 4 rule",
+        "training_pairs": 0,
+        "training_rows": 0,
+        "labeled_pages": 11646,
+        "decline_base_rate": 0.20856946591104242,
+        "average_precision": 0.3309305774696202,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 0.98
+      },
+      {
+        "period": "February to March",
+        "method": "Momentum only",
+        "training_pairs": 0,
+        "training_rows": 0,
+        "labeled_pages": 11646,
+        "decline_base_rate": 0.20856946591104242,
+        "average_precision": 0.39244623193897543,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 0.98
+      },
+      {
+        "period": "February to March",
+        "method": "Logistic Regression",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 11646,
+        "decline_base_rate": 0.20856946591104242,
+        "average_precision": 0.2694826522902583,
+        "precision_at_10": 0.6,
+        "precision_at_20": 0.45,
+        "precision_at_50": 0.42
+      },
+      {
+        "period": "February to March",
+        "method": "Random Forest",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 11646,
+        "decline_base_rate": 0.20856946591104242,
+        "average_precision": 0.37286843046888934,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 0.94
+      },
+      {
+        "period": "February to March",
+        "method": "XGBoost",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 11646,
+        "decline_base_rate": 0.20856946591104242,
+        "average_precision": 0.3794404459566139,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 1.0
+      },
+      {
+        "period": "March to April",
+        "method": "Week 4 rule",
+        "training_pairs": 0,
+        "training_rows": 0,
+        "labeled_pages": 13560,
+        "decline_base_rate": 0.4127581120943953,
+        "average_precision": 0.5999064128253301,
+        "precision_at_10": 0.9,
+        "precision_at_20": 0.85,
+        "precision_at_50": 0.86
+      },
+      {
+        "period": "March to April",
+        "method": "Momentum only",
+        "training_pairs": 0,
+        "training_rows": 0,
+        "labeled_pages": 13560,
+        "decline_base_rate": 0.4127581120943953,
+        "average_precision": 0.6719801215154482,
+        "precision_at_10": 0.9,
+        "precision_at_20": 0.85,
+        "precision_at_50": 0.86
+      },
+      {
+        "period": "March to April",
+        "method": "Logistic Regression",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 13560,
+        "decline_base_rate": 0.4127581120943953,
+        "average_precision": 0.6331910466574495,
+        "precision_at_10": 1.0,
+        "precision_at_20": 0.95,
+        "precision_at_50": 0.84
+      },
+      {
+        "period": "March to April",
+        "method": "Random Forest",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 13560,
+        "decline_base_rate": 0.4127581120943953,
+        "average_precision": 0.6808537513342906,
+        "precision_at_10": 0.9,
+        "precision_at_20": 0.9,
+        "precision_at_50": 0.94
+      },
+      {
+        "period": "March to April",
+        "method": "XGBoost",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 13560,
+        "decline_base_rate": 0.4127581120943953,
+        "average_precision": 0.6729779792682062,
+        "precision_at_10": 1.0,
+        "precision_at_20": 0.95,
+        "precision_at_50": 0.92
+      },
+      {
+        "period": "April to May",
+        "method": "Week 4 rule",
+        "training_pairs": 0,
+        "training_rows": 0,
+        "labeled_pages": 14594,
+        "decline_base_rate": 0.5235028093737152,
+        "average_precision": 0.642660528713725,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 1.0
+      },
+      {
+        "period": "April to May",
+        "method": "Momentum only",
+        "training_pairs": 0,
+        "training_rows": 0,
+        "labeled_pages": 14594,
+        "decline_base_rate": 0.5235028093737152,
+        "average_precision": 0.6702186224062361,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 1.0
+      },
+      {
+        "period": "April to May",
+        "method": "Logistic Regression",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 14594,
+        "decline_base_rate": 0.5235028093737152,
+        "average_precision": 0.7627946707170377,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 0.96
+      },
+      {
+        "period": "April to May",
+        "method": "Random Forest",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 14594,
+        "decline_base_rate": 0.5235028093737152,
+        "average_precision": 0.7493101130983462,
+        "precision_at_10": 0.9,
+        "precision_at_20": 0.95,
+        "precision_at_50": 0.96
+      },
+      {
+        "period": "April to May",
+        "method": "XGBoost",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 14594,
+        "decline_base_rate": 0.5235028093737152,
+        "average_precision": 0.7535264065143319,
+        "precision_at_10": 0.9,
+        "precision_at_20": 0.95,
+        "precision_at_50": 0.92
+      },
+      {
+        "period": "May to June",
+        "method": "Week 4 rule",
+        "training_pairs": 0,
+        "training_rows": 0,
+        "labeled_pages": 12773,
+        "decline_base_rate": 0.7007750724183825,
+        "average_precision": 0.7504357581769896,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 1.0
+      },
+      {
+        "period": "May to June",
+        "method": "Momentum only",
+        "training_pairs": 0,
+        "training_rows": 0,
+        "labeled_pages": 12773,
+        "decline_base_rate": 0.7007750724183825,
+        "average_precision": 0.798476034826532,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 1.0
+      },
+      {
+        "period": "May to June",
+        "method": "Logistic Regression",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 12773,
+        "decline_base_rate": 0.7007750724183825,
+        "average_precision": 0.8579312645238475,
+        "precision_at_10": 1.0,
+        "precision_at_20": 1.0,
+        "precision_at_50": 1.0
+      },
+      {
+        "period": "May to June",
+        "method": "Random Forest",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 12773,
+        "decline_base_rate": 0.7007750724183825,
+        "average_precision": 0.8372857581037807,
+        "precision_at_10": 1.0,
+        "precision_at_20": 0.95,
+        "precision_at_50": 0.96
+      },
+      {
+        "period": "May to June",
+        "method": "XGBoost",
+        "training_pairs": 4,
+        "training_rows": 79820,
+        "labeled_pages": 12773,
+        "decline_base_rate": 0.7007750724183825,
+        "average_precision": 0.8379474309676115,
+        "precision_at_10": 1.0,
+        "precision_at_20": 0.95,
+        "precision_at_50": 0.98
+      }
+    ],
+    "mean_metrics": [
+      {
+        "method": "Week 4 rule",
+        "mean_precision_at_50": 0.96,
+        "mean_average_precision": 0.5809833192964162,
+        "mean_decline_base_rate": 0.4614013649493839
+      },
+      {
+        "method": "Momentum only",
+        "mean_precision_at_50": 0.96,
+        "mean_average_precision": 0.6332802526717979,
+        "mean_decline_base_rate": 0.4614013649493839
+      },
+      {
+        "method": "Logistic Regression",
+        "mean_precision_at_50": 0.8049999999999999,
+        "mean_average_precision": 0.6308499085471482,
+        "mean_decline_base_rate": 0.4614013649493839
+      },
+      {
+        "method": "Random Forest",
+        "mean_precision_at_50": 0.95,
+        "mean_average_precision": 0.6600795132513267,
+        "mean_decline_base_rate": 0.4614013649493839
+      },
+      {
+        "method": "XGBoost",
+        "mean_precision_at_50": 0.9550000000000001,
+        "mean_average_precision": 0.6609730656766909,
+        "mean_decline_base_rate": 0.4614013649493839
+      }
+    ]
   }
 }

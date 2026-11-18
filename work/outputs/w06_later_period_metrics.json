@@ -1,30 +1,72 @@
 {
+  "fixed_holdout_metrics_source": "w05_model_comparison_metrics.json#fixed_holdouts",
   "selected_model": "XGBoost",
   "selection_training_set": "Combined four pairs",
   "validation": [
     {
       "model": "XGBoost",
-      "mean_precision_at_50": 0.8016666666666666,
-      "mean_average_precision": 0.5180301348468349,
-      "mean_decline_base_rate": 0.337634773144423
+      "mean_precision_at_50": 0.6749999999999999,
+      "mean_average_precision": 0.3412176161892763,
+      "mean_decline_base_rate": 0.12752209566401185
     },
     {
       "model": "Random Forest",
-      "mean_precision_at_50": 0.7883333333333334,
-      "mean_average_precision": 0.5187967288225163,
-      "mean_decline_base_rate": 0.337634773144423
+      "mean_precision_at_50": 0.6699999999999999,
+      "mean_average_precision": 0.34249873305179235,
+      "mean_decline_base_rate": 0.12752209566401185
     },
     {
       "model": "Logistic Regression",
-      "mean_precision_at_50": 0.71,
-      "mean_average_precision": 0.4834539369686958,
-      "mean_decline_base_rate": 0.337634773144423
+      "mean_precision_at_50": 0.5716666666666667,
+      "mean_average_precision": 0.29203066189324695,
+      "mean_decline_base_rate": 0.12752209566401185
     }
   ],
   "training_pairs": [
     {
+      "period": "October to November",
+      "feature_dates": [
+        "2025-10-02",
+        "2025-10-31"
+      ],
+      "outcome_dates": [
+        "2025-11-01",
+        "2025-11-30"
+      ],
+      "training_rows": 14097,
+      "training_clients": 9,
+      "decline_base_rate": 0.1042065687734979
+    },
+    {
+      "period": "November to December",
+      "feature_dates": [
+        "2025-11-02",
+        "2025-12-01"
+      ],
+      "outcome_dates": [
+        "2025-12-02",
+        "2025-12-31"
+      ],
+      "training_rows": 18382,
+      "training_clients": 11,
+      "decline_base_rate": 0.15667500816015667
+    },
+    {
+      "period": "December to January",
+      "feature_dates": [
+        "2025-12-02",
+        "2025-12-31"
+      ],
+      "outcome_dates": [
+        "2026-01-01",
+        "2026-01-30"
+      ],
+      "training_rows": 21062,
+      "training_clients": 13,
+      "decline_base_rate": 0.09020985661380686
+    },
+    {
       "period": "January to February",
-      "training_rows": 26279,
       "feature_dates": [
         "2025-12-31",
         "2026-01-29"
@@ -32,47 +74,14 @@
       "outcome_dates": [
         "2026-01-30",
         "2026-02-28"
-      ]
-    },
-    {
-      "period": "February to March",
-      "training_rows": 31684,
-      "feature_dates": [
-        "2026-01-31",
-        "2026-03-01"
       ],
-      "outcome_dates": [
-        "2026-03-02",
-        "2026-03-31"
-      ]
-    },
-    {
-      "period": "March to April",
-      "training_rows": 37081,
-      "feature_dates": [
-        "2026-03-02",
-        "2026-03-31"
-      ],
-      "outcome_dates": [
-        "2026-04-01",
-        "2026-04-30"
-      ]
-    },
-    {
-      "period": "April to May",
-      "training_rows": 41046,
-      "feature_dates": [
-        "2026-04-02",
-        "2026-05-01"
-      ],
-      "outcome_dates": [
-        "2026-05-02",
-        "2026-05-31"
-      ]
+      "training_rows": 26279,
+      "training_clients": 15,
+      "decline_base_rate": 0.11415959511396932
     }
   ],
-  "training_rows": 136090,
-  "train_clients": 24,
+  "training_rows": 79820,
+  "train_clients": 15,
   "test_clients": 8,
   "feature_window": [
     "2026-05-02",
@@ -85,134 +94,104 @@
   "split_comparison": [
     {
       "split": "Page random (before)",
-      "training_rows": 136090,
-      "test_rows": 48968,
-      "clients_in_both": 29,
-      "mean_monthly_base_rate": 0.332726108072,
-      "mean_monthly_precision_at_50": 0.955,
-      "mean_monthly_average_precision": 0.587985421986
+      "training_rows": 79820,
+      "test_rows": 29940,
+      "clients_in_both": 22,
+      "mean_monthly_base_rate": 0.167566745881,
+      "mean_monthly_precision_at_50": 0.885,
+      "mean_monthly_average_precision": 0.510110344367
     },
     {
       "split": "Client holdout (after)",
-      "training_rows": 136090,
-      "test_rows": 48968,
+      "training_rows": 79820,
+      "test_rows": 29940,
       "clients_in_both": 0,
-      "mean_monthly_base_rate": 0.326647169271,
-      "mean_monthly_precision_at_50": 0.95,
-      "mean_monthly_average_precision": 0.627794953331
+      "mean_monthly_base_rate": 0.310184874417,
+      "mean_monthly_precision_at_50": 0.94,
+      "mean_monthly_average_precision": 0.651734039413
     }
   ],
   "benchmark": [
     {
       "method": "Week 4 rule",
-      "eligible_pages": 17277,
       "labeled_pages": 12773,
-      "missing_outcomes": 4504,
       "decline_base_rate": 0.700775072418,
       "precision_at_50": 1.0,
       "average_precision": 0.750435758177
     },
     {
       "method": "Momentum only",
-      "eligible_pages": 17277,
       "labeled_pages": 12773,
-      "missing_outcomes": 4504,
       "decline_base_rate": 0.700775072418,
       "precision_at_50": 1.0,
       "average_precision": 0.798476034827
     },
     {
-      "method": "XGBoost",
-      "eligible_pages": 17277,
+      "method": "Logistic Regression",
       "labeled_pages": 12773,
-      "missing_outcomes": 4504,
+      "decline_base_rate": 0.700775072418,
+      "precision_at_50": 1.0,
+      "average_precision": 0.857931264524
+    },
+    {
+      "method": "Random Forest",
+      "labeled_pages": 12773,
       "decline_base_rate": 0.700775072418,
       "precision_at_50": 0.96,
-      "average_precision": 0.889730981485
-    }
-  ],
-  "feature_only_top50": [
-    {
-      "method": "Week 4 rule",
-      "queue_pages": 50,
-      "observed_outcomes": 7,
-      "missing_outcomes": 43,
-      "observed_declines": 7,
-      "precision_lower_bound": 0.14,
-      "precision_upper_bound": 1.0
-    },
-    {
-      "method": "Momentum only",
-      "queue_pages": 50,
-      "observed_outcomes": 7,
-      "missing_outcomes": 43,
-      "observed_declines": 7,
-      "precision_lower_bound": 0.14,
-      "precision_upper_bound": 1.0
+      "average_precision": 0.837285758104
     },
     {
       "method": "XGBoost",
-      "queue_pages": 50,
-      "observed_outcomes": 44,
-      "missing_outcomes": 6,
-      "observed_declines": 42,
-      "precision_lower_bound": 0.84,
-      "precision_upper_bound": 0.96
+      "labeled_pages": 12773,
+      "decline_base_rate": 0.700775072418,
+      "precision_at_50": 0.98,
+      "average_precision": 0.837947430968
     }
   ],
   "ablation": [
     {
       "inputs": "All five features",
-      "eligible_pages": 17277,
       "labeled_pages": 12773,
-      "missing_outcomes": 4504,
       "decline_base_rate": 0.700775072418,
-      "precision_at_50": 0.96,
-      "average_precision": 0.889730981485
+      "precision_at_50": 0.98,
+      "average_precision": 0.837947430968
     },
     {
       "inputs": "Without momentum",
-      "eligible_pages": 17277,
       "labeled_pages": 12773,
-      "missing_outcomes": 4504,
       "decline_base_rate": 0.700775072418,
-      "precision_at_50": 0.98,
-      "average_precision": 0.86286252957
+      "precision_at_50": 0.96,
+      "average_precision": 0.813536907793
     }
   ],
   "deliberately_leaky_score": {
-    "eligible_pages": 17277,
     "labeled_pages": 12773,
-    "missing_outcomes": 4504,
     "decline_base_rate": 0.7007750724183825,
     "precision_at_50": 1.0,
     "average_precision": 1.0
   },
   "feature_importance": {
-    "impressions_feature_30d": 0.1742464303970337,
-    "clicks_feature_30d": 0.0195695161819458,
-    "ctr_feature_30d_pct": 0.10103537142276764,
-    "weighted_position_feature_30d": 0.08810391277074814,
-    "momentum_pct": 0.6170448064804077
+    "impressions_feature_30d": 0.1818200647830963,
+    "clicks_feature_30d": 0.028118884190917015,
+    "ctr_feature_30d_pct": 0.22173093259334564,
+    "weighted_position_feature_30d": 0.06336157768964767,
+    "momentum_pct": 0.5049684643745422
   },
+  "feature_importance_kind": "Tree feature importance",
   "client_level": [
     {
       "method": "Week 4 rule",
       "client": "Client 01",
-      "eligible_pages": 4508,
       "labeled_pages": 2129,
-      "missing_outcomes": 2379,
       "decline_base_rate": 0.647721935181,
       "precision_at_50": 1.0,
       "average_precision": 0.753377041421,
-      "global_top50_share": 0.98
+      "global_top50_share": 0.94
     },
     {
       "method": "Week 4 rule",
       "client": "Client 02",
-      "eligible_pages": 14,
       "labeled_pages": 10,
-      "missing_outcomes": 4,
       "decline_base_rate": 0.0,
       "precision_at_50": null,
       "average_precision": null,
@@ -221,9 +200,7 @@
     {
       "method": "Week 4 rule",
       "client": "Client 03",
-      "eligible_pages": 432,
       "labeled_pages": 270,
-      "missing_outcomes": 162,
       "decline_base_rate": 0.414814814815,
       "precision_at_50": 0.76,
       "average_precision": 0.565108599232,
@@ -232,20 +209,16 @@
     {
       "method": "Week 4 rule",
       "client": "Client 04",
-      "eligible_pages": 11546,
       "labeled_pages": 9828,
-      "missing_outcomes": 1718,
       "decline_base_rate": 0.742775742776,
       "precision_at_50": 1.0,
       "average_precision": 0.781838600021,
-      "global_top50_share": 0.02
+      "global_top50_share": 0.06
     },
     {
       "method": "Week 4 rule",
       "client": "Client 05",
-      "eligible_pages": 27,
       "labeled_pages": 14,
-      "missing_outcomes": 13,
       "decline_base_rate": 0.357142857143,
       "precision_at_50": null,
       "average_precision": 0.357142857143,
@@ -254,9 +227,7 @@
     {
       "method": "Week 4 rule",
       "client": "Client 06",
-      "eligible_pages": 296,
       "labeled_pages": 207,
-      "missing_outcomes": 89,
       "decline_base_rate": 0.391304347826,
       "precision_at_50": 0.68,
       "average_precision": 0.531825925926,
@@ -265,9 +236,7 @@
     {
       "method": "Week 4 rule",
       "client": "Client 07",
-      "eligible_pages": 439,
       "labeled_pages": 303,
-      "missing_outcomes": 136,
       "decline_base_rate": 0.234323432343,
       "precision_at_50": 0.22,
       "average_precision": 0.253932837952,
@@ -276,9 +245,7 @@
     {
       "method": "Week 4 rule",
       "client": "Client 08",
-      "eligible_pages": 15,
       "labeled_pages": 12,
-      "missing_outcomes": 3,
       "decline_base_rate": 0.25,
       "precision_at_50": null,
       "average_precision": 0.638888888889,
@@ -287,20 +254,16 @@
     {
       "method": "Momentum only",
       "client": "Client 01",
-      "eligible_pages": 4508,
       "labeled_pages": 2129,
-      "missing_outcomes": 2379,
       "decline_base_rate": 0.647721935181,
       "precision_at_50": 1.0,
       "average_precision": 0.812349154055,
-      "global_top50_share": 0.98
+      "global_top50_share": 0.94
     },
     {
       "method": "Momentum only",
       "client": "Client 02",
-      "eligible_pages": 14,
       "labeled_pages": 10,
-      "missing_outcomes": 4,
       "decline_base_rate": 0.0,
       "precision_at_50": null,
       "average_precision": null,
@@ -309,9 +272,7 @@
     {
       "method": "Momentum only",
       "client": "Client 03",
-      "eligible_pages": 432,
       "labeled_pages": 270,
-      "missing_outcomes": 162,
       "decline_base_rate": 0.414814814815,
       "precision_at_50": 0.76,
       "average_precision": 0.625031696654,
@@ -320,20 +281,16 @@
     {
       "method": "Momentum only",
       "client": "Client 04",
-      "eligible_pages": 11546,
       "labeled_pages": 9828,
-      "missing_outcomes": 1718,
       "decline_base_rate": 0.742775742776,
       "precision_at_50": 1.0,
       "average_precision": 0.831582725734,
-      "global_top50_share": 0.02
+      "global_top50_share": 0.06
     },
     {
       "method": "Momentum only",
       "client": "Client 05",
-      "eligible_pages": 27,
       "labeled_pages": 14,
-      "missing_outcomes": 13,
       "decline_base_rate": 0.357142857143,
       "precision_at_50": null,
       "average_precision": 0.31358974359,
@@ -342,9 +299,7 @@
     {
       "method": "Momentum only",
       "client": "Client 06",
-      "eligible_pages": 296,
       "labeled_pages": 207,
-      "missing_outcomes": 89,
       "decline_base_rate": 0.391304347826,
       "precision_at_50": 0.6,
       "average_precision": 0.600005369319,
@@ -353,9 +308,7 @@
     {
       "method": "Momentum only",
       "client": "Client 07",
-      "eligible_pages": 439,
       "labeled_pages": 303,
-      "missing_outcomes": 136,
       "decline_base_rate": 0.234323432343,
       "precision_at_50": 0.36,
       "average_precision": 0.32309842739,
@@ -364,31 +317,169 @@
     {
       "method": "Momentum only",
       "client": "Client 08",
-      "eligible_pages": 15,
       "labeled_pages": 12,
-      "missing_outcomes": 3,
       "decline_base_rate": 0.25,
       "precision_at_50": null,
       "average_precision": 0.698412698413,
       "global_top50_share": 0.0
     },
     {
+      "method": "Logistic Regression",
+      "client": "Client 01",
+      "labeled_pages": 2129,
+      "decline_base_rate": 0.647721935181,
+      "precision_at_50": 0.9,
+      "average_precision": 0.77964594532,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 02",
+      "labeled_pages": 10,
+      "decline_base_rate": 0.0,
+      "precision_at_50": null,
+      "average_precision": null,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 03",
+      "labeled_pages": 270,
+      "decline_base_rate": 0.414814814815,
+      "precision_at_50": 0.74,
+      "average_precision": 0.663153346276,
+      "global_top50_share": 0.02
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 04",
+      "labeled_pages": 9828,
+      "decline_base_rate": 0.742775742776,
+      "precision_at_50": 1.0,
+      "average_precision": 0.892894534041,
+      "global_top50_share": 0.98
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 05",
+      "labeled_pages": 14,
+      "decline_base_rate": 0.357142857143,
+      "precision_at_50": null,
+      "average_precision": 0.292967032967,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 06",
+      "labeled_pages": 207,
+      "decline_base_rate": 0.391304347826,
+      "precision_at_50": 0.56,
+      "average_precision": 0.507548882967,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 07",
+      "labeled_pages": 303,
+      "decline_base_rate": 0.234323432343,
+      "precision_at_50": 0.28,
+      "average_precision": 0.270067266153,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 08",
+      "labeled_pages": 12,
+      "decline_base_rate": 0.25,
+      "precision_at_50": null,
+      "average_precision": 0.809523809524,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Random Forest",
+      "client": "Client 01",
+      "labeled_pages": 2129,
+      "decline_base_rate": 0.647721935181,
+      "precision_at_50": 0.96,
+      "average_precision": 0.807428400115,
+      "global_top50_share": 0.34
+    },
+    {
+      "method": "Random Forest",
+      "client": "Client 02",
+      "labeled_pages": 10,
+      "decline_base_rate": 0.0,
+      "precision_at_50": null,
+      "average_precision": null,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Random Forest",
+      "client": "Client 03",
+      "labeled_pages": 270,
+      "decline_base_rate": 0.414814814815,
+      "precision_at_50": 0.74,
+      "average_precision": 0.683174190403,
+      "global_top50_share": 0.04
+    },
+    {
+      "method": "Random Forest",
+      "client": "Client 04",
+      "labeled_pages": 9828,
+      "decline_base_rate": 0.742775742776,
+      "precision_at_50": 1.0,
+      "average_precision": 0.876837408162,
+      "global_top50_share": 0.6
+    },
+    {
+      "method": "Random Forest",
+      "client": "Client 05",
+      "labeled_pages": 14,
+      "decline_base_rate": 0.357142857143,
+      "precision_at_50": null,
+      "average_precision": 0.2886002886,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Random Forest",
+      "client": "Client 06",
+      "labeled_pages": 207,
+      "decline_base_rate": 0.391304347826,
+      "precision_at_50": 0.6,
+      "average_precision": 0.591718415173,
+      "global_top50_share": 0.02
+    },
+    {
+      "method": "Random Forest",
+      "client": "Client 07",
+      "labeled_pages": 303,
+      "decline_base_rate": 0.234323432343,
+      "precision_at_50": 0.24,
+      "average_precision": 0.251808698191,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Random Forest",
+      "client": "Client 08",
+      "labeled_pages": 12,
+      "decline_base_rate": 0.25,
+      "precision_at_50": null,
+      "average_precision": 0.777777777778,
+      "global_top50_share": 0.0
+    },
+    {
       "method": "XGBoost",
       "client": "Client 01",
-      "eligible_pages": 4508,
       "labeled_pages": 2129,
-      "missing_outcomes": 2379,
       "decline_base_rate": 0.647721935181,
-      "precision_at_50": 0.94,
-      "average_precision": 0.818284185811,
-      "global_top50_share": 0.32
+      "precision_at_50": 1.0,
+      "average_precision": 0.808888307804,
+      "global_top50_share": 0.46
     },
     {
       "method": "XGBoost",
       "client": "Client 02",
-      "eligible_pages": 14,
       "labeled_pages": 10,
-      "missing_outcomes": 4,
       "decline_base_rate": 0.0,
       "precision_at_50": null,
       "average_precision": null,
@@ -397,67 +488,55 @@
     {
       "method": "XGBoost",
       "client": "Client 03",
-      "eligible_pages": 432,
       "labeled_pages": 270,
-      "missing_outcomes": 162,
       "decline_base_rate": 0.414814814815,
-      "precision_at_50": 0.68,
-      "average_precision": 0.669285801306,
-      "global_top50_share": 0.06
+      "precision_at_50": 0.74,
+      "average_precision": 0.689075646408,
+      "global_top50_share": 0.02
     },
     {
       "method": "XGBoost",
       "client": "Client 04",
-      "eligible_pages": 11546,
       "labeled_pages": 9828,
-      "missing_outcomes": 1718,
       "decline_base_rate": 0.742775742776,
       "precision_at_50": 1.0,
-      "average_precision": 0.916328379944,
-      "global_top50_share": 0.6
+      "average_precision": 0.876287787663,
+      "global_top50_share": 0.5
     },
     {
       "method": "XGBoost",
       "client": "Client 05",
-      "eligible_pages": 27,
       "labeled_pages": 14,
-      "missing_outcomes": 13,
       "decline_base_rate": 0.357142857143,
       "precision_at_50": null,
-      "average_precision": 0.288034188034,
+      "average_precision": 0.2986002886,
       "global_top50_share": 0.0
     },
     {
       "method": "XGBoost",
       "client": "Client 06",
-      "eligible_pages": 296,
       "labeled_pages": 207,
-      "missing_outcomes": 89,
       "decline_base_rate": 0.391304347826,
-      "precision_at_50": 0.56,
-      "average_precision": 0.553465904935,
+      "precision_at_50": 0.64,
+      "average_precision": 0.587855543506,
       "global_top50_share": 0.02
     },
     {
       "method": "XGBoost",
       "client": "Client 07",
-      "eligible_pages": 439,
       "labeled_pages": 303,
-      "missing_outcomes": 136,
       "decline_base_rate": 0.234323432343,
-      "precision_at_50": 0.26,
-      "average_precision": 0.281650035896,
+      "precision_at_50": 0.22,
+      "average_precision": 0.252561582126,
       "global_top50_share": 0.0
     },
     {
       "method": "XGBoost",
       "client": "Client 08",
-      "eligible_pages": 15,
       "labeled_pages": 12,
-      "missing_outcomes": 3,
       "decline_base_rate": 0.25,
       "precision_at_50": null,
-      "average_precision": 0.655555555556,
+      "average_precision": 0.777777777778,
       "global_top50_share": 0.0
     }
   ],
@@ -466,19 +545,31 @@
       "method": "Week 4 rule",
       "macro_client_average_precision": 0.554587821512,
       "clients_with_average_precision": 7,
-      "largest_top50_client_share": 0.98
+      "largest_top50_client_share": 0.94
     },
     {
       "method": "Momentum only",
       "macro_client_average_precision": 0.600581402165,
       "clients_with_average_precision": 7,
+      "largest_top50_client_share": 0.94
+    },
+    {
+      "method": "Logistic Regression",
+      "macro_client_average_precision": 0.602257259607,
+      "clients_with_average_precision": 7,
       "largest_top50_client_share": 0.98
     },
     {
-      "method": "XGBoost",
-      "macro_client_average_precision": 0.597514864497,
+      "method": "Random Forest",
+      "macro_client_average_precision": 0.611049311203,
       "clients_with_average_precision": 7,
       "largest_top50_client_share": 0.6
+    },
+    {
+      "method": "XGBoost",
+      "macro_client_average_precision": 0.613006704841,
+      "clients_with_average_precision": 7,
+      "largest_top50_client_share": 0.5
     }
   ],
   "source_checks": [
@@ -495,5 +586,5 @@
       "conflicting_gsc_days": 0
     }
   ],
-  "interpretation": "Combined-data decline ranking; June is an inspected exploratory follow-up"
+  "interpretation": "Fixed earlier training; four retrospective later-period decline-ranking tests on held-out clients"
 }
