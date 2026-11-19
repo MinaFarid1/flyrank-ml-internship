@@ -5,21 +5,21 @@
   "validation": [
     {
       "model": "XGBoost",
-      "mean_precision_at_50": 0.6749999999999999,
-      "mean_average_precision": 0.3412176161892763,
-      "mean_decline_base_rate": 0.12752209566401185
+      "mean_precision_at_50": 0.7166666666666667,
+      "mean_average_precision": 0.4342608799371175,
+      "mean_decline_base_rate": 0.2384137159115248
     },
     {
       "model": "Random Forest",
-      "mean_precision_at_50": 0.6699999999999999,
-      "mean_average_precision": 0.34249873305179235,
-      "mean_decline_base_rate": 0.12752209566401185
+      "mean_precision_at_50": 0.6816666666666666,
+      "mean_average_precision": 0.42991521032763985,
+      "mean_decline_base_rate": 0.2384137159115248
     },
     {
       "model": "Logistic Regression",
-      "mean_precision_at_50": 0.5716666666666667,
-      "mean_average_precision": 0.29203066189324695,
-      "mean_decline_base_rate": 0.12752209566401185
+      "mean_precision_at_50": 0.595,
+      "mean_average_precision": 0.37709762867972524,
+      "mean_decline_base_rate": 0.2384137159115248
     }
   ],
   "training_pairs": [
@@ -33,9 +33,9 @@
         "2025-11-01",
         "2025-11-30"
       ],
-      "training_rows": 14097,
-      "training_clients": 9,
-      "decline_base_rate": 0.1042065687734979
+      "training_rows": 9977,
+      "training_clients": 10,
+      "decline_base_rate": 0.13491029367545354
     },
     {
       "period": "November to December",
@@ -47,9 +47,9 @@
         "2025-12-02",
         "2025-12-31"
       ],
-      "training_rows": 18382,
-      "training_clients": 11,
-      "decline_base_rate": 0.15667500816015667
+      "training_rows": 16248,
+      "training_clients": 13,
+      "decline_base_rate": 0.22088872476612506
     },
     {
       "period": "December to January",
@@ -61,9 +61,9 @@
         "2026-01-01",
         "2026-01-30"
       ],
-      "training_rows": 21062,
-      "training_clients": 13,
-      "decline_base_rate": 0.09020985661380686
+      "training_rows": 18889,
+      "training_clients": 16,
+      "decline_base_rate": 0.15617555190851817
     },
     {
       "period": "January to February",
@@ -75,14 +75,14 @@
         "2026-01-30",
         "2026-02-28"
       ],
-      "training_rows": 26279,
-      "training_clients": 15,
-      "decline_base_rate": 0.11415959511396932
+      "training_rows": 23033,
+      "training_clients": 17,
+      "decline_base_rate": 0.14318586376069117
     }
   ],
-  "training_rows": 79820,
-  "train_clients": 15,
-  "test_clients": 8,
+  "training_rows": 68147,
+  "train_clients": 17,
+  "test_clients": 9,
   "feature_window": [
     "2026-05-02",
     "2026-05-31"
@@ -94,496 +94,628 @@
   "split_comparison": [
     {
       "split": "Page random (before)",
-      "training_rows": 79820,
-      "test_rows": 29940,
-      "clients_in_both": 22,
-      "mean_monthly_base_rate": 0.167566745881,
-      "mean_monthly_precision_at_50": 0.885,
-      "mean_monthly_average_precision": 0.510110344367
+      "training_rows": 68147,
+      "test_rows": 69047,
+      "clients_in_both": 24,
+      "mean_monthly_base_rate": 0.209835434382,
+      "mean_monthly_precision_at_50": 0.925,
+      "mean_monthly_average_precision": 0.532613931377
     },
     {
       "split": "Client holdout (after)",
-      "training_rows": 79820,
-      "test_rows": 29940,
+      "training_rows": 68147,
+      "test_rows": 69047,
       "clients_in_both": 0,
-      "mean_monthly_base_rate": 0.310184874417,
-      "mean_monthly_precision_at_50": 0.94,
-      "mean_monthly_average_precision": 0.651734039413
+      "mean_monthly_base_rate": 0.259283740994,
+      "mean_monthly_precision_at_50": 0.9,
+      "mean_monthly_average_precision": 0.5583591436
     }
   ],
   "benchmark": [
     {
       "method": "Week 4 rule",
-      "labeled_pages": 12773,
-      "decline_base_rate": 0.700775072418,
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "decline_base_rate": 0.713316908384,
       "precision_at_50": 1.0,
-      "average_precision": 0.750435758177
+      "average_precision": 0.756463968608
     },
     {
       "method": "Momentum only",
-      "labeled_pages": 12773,
-      "decline_base_rate": 0.700775072418,
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "decline_base_rate": 0.713316908384,
       "precision_at_50": 1.0,
-      "average_precision": 0.798476034827
+      "average_precision": 0.8349942323
     },
     {
       "method": "Logistic Regression",
-      "labeled_pages": 12773,
-      "decline_base_rate": 0.700775072418,
-      "precision_at_50": 1.0,
-      "average_precision": 0.857931264524
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "decline_base_rate": 0.713316908384,
+      "precision_at_50": 0.98,
+      "average_precision": 0.823657947215
     },
     {
       "method": "Random Forest",
-      "labeled_pages": 12773,
-      "decline_base_rate": 0.700775072418,
-      "precision_at_50": 0.96,
-      "average_precision": 0.837285758104
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "decline_base_rate": 0.713316908384,
+      "precision_at_50": 0.92,
+      "average_precision": 0.828040663453
     },
     {
       "method": "XGBoost",
-      "labeled_pages": 12773,
-      "decline_base_rate": 0.700775072418,
-      "precision_at_50": 0.98,
-      "average_precision": 0.837947430968
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "decline_base_rate": 0.713316908384,
+      "precision_at_50": 0.96,
+      "average_precision": 0.829622358177
     }
   ],
   "ablation": [
     {
       "inputs": "All five features",
-      "labeled_pages": 12773,
-      "decline_base_rate": 0.700775072418,
-      "precision_at_50": 0.98,
-      "average_precision": 0.837947430968
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "decline_base_rate": 0.713316908384,
+      "precision_at_50": 0.96,
+      "average_precision": 0.829622358177
     },
     {
       "inputs": "Without momentum",
-      "labeled_pages": 12773,
-      "decline_base_rate": 0.700775072418,
-      "precision_at_50": 0.96,
-      "average_precision": 0.813536907793
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "decline_base_rate": 0.713316908384,
+      "precision_at_50": 0.7,
+      "average_precision": 0.725222225424
     }
   ],
   "deliberately_leaky_score": {
-    "labeled_pages": 12773,
-    "decline_base_rate": 0.7007750724183825,
+    "ranked_pages": 39371,
+    "labeled_pages": 39371,
+    "decline_base_rate": 0.7133169083843438,
     "precision_at_50": 1.0,
     "average_precision": 1.0
   },
   "feature_importance": {
-    "impressions_feature_30d": 0.1818200647830963,
-    "clicks_feature_30d": 0.028118884190917015,
-    "ctr_feature_30d_pct": 0.22173093259334564,
-    "weighted_position_feature_30d": 0.06336157768964767,
-    "momentum_pct": 0.5049684643745422
+    "impressions_feature_30d": 0.05295834317803383,
+    "clicks_feature_30d": 0.03027450479567051,
+    "ctr_feature_30d_pct": 0.14979514479637146,
+    "weighted_position_feature_30d": 0.1116962730884552,
+    "momentum_pct": 0.6552757620811462
   },
   "feature_importance_kind": "Tree feature importance",
   "client_level": [
     {
       "method": "Week 4 rule",
       "client": "Client 01",
-      "labeled_pages": 2129,
-      "decline_base_rate": 0.647721935181,
+      "ranked_pages": 8626,
+      "labeled_pages": 8626,
+      "decline_base_rate": 0.819035474148,
       "precision_at_50": 1.0,
-      "average_precision": 0.753377041421,
-      "global_top50_share": 0.94
+      "average_precision": 0.857162782547,
+      "global_top50_share": 1.0
     },
     {
       "method": "Week 4 rule",
       "client": "Client 02",
-      "labeled_pages": 10,
-      "decline_base_rate": 0.0,
+      "ranked_pages": 19,
+      "labeled_pages": 19,
+      "decline_base_rate": 0.105263157895,
       "precision_at_50": null,
-      "average_precision": null,
+      "average_precision": 0.105263157895,
       "global_top50_share": 0.0
     },
     {
       "method": "Week 4 rule",
       "client": "Client 03",
-      "labeled_pages": 270,
-      "decline_base_rate": 0.414814814815,
-      "precision_at_50": 0.76,
-      "average_precision": 0.565108599232,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Week 4 rule",
-      "client": "Client 04",
-      "labeled_pages": 9828,
-      "decline_base_rate": 0.742775742776,
-      "precision_at_50": 1.0,
-      "average_precision": 0.781838600021,
-      "global_top50_share": 0.06
-    },
-    {
-      "method": "Week 4 rule",
-      "client": "Client 05",
-      "labeled_pages": 14,
-      "decline_base_rate": 0.357142857143,
-      "precision_at_50": null,
-      "average_precision": 0.357142857143,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Week 4 rule",
-      "client": "Client 06",
-      "labeled_pages": 207,
-      "decline_base_rate": 0.391304347826,
-      "precision_at_50": 0.68,
-      "average_precision": 0.531825925926,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Week 4 rule",
-      "client": "Client 07",
-      "labeled_pages": 303,
-      "decline_base_rate": 0.234323432343,
-      "precision_at_50": 0.22,
-      "average_precision": 0.253932837952,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Week 4 rule",
-      "client": "Client 08",
-      "labeled_pages": 12,
-      "decline_base_rate": 0.25,
-      "precision_at_50": null,
-      "average_precision": 0.638888888889,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Momentum only",
-      "client": "Client 01",
-      "labeled_pages": 2129,
-      "decline_base_rate": 0.647721935181,
-      "precision_at_50": 1.0,
-      "average_precision": 0.812349154055,
-      "global_top50_share": 0.94
-    },
-    {
-      "method": "Momentum only",
-      "client": "Client 02",
-      "labeled_pages": 10,
-      "decline_base_rate": 0.0,
-      "precision_at_50": null,
-      "average_precision": null,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Momentum only",
-      "client": "Client 03",
-      "labeled_pages": 270,
-      "decline_base_rate": 0.414814814815,
-      "precision_at_50": 0.76,
-      "average_precision": 0.625031696654,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Momentum only",
-      "client": "Client 04",
-      "labeled_pages": 9828,
-      "decline_base_rate": 0.742775742776,
-      "precision_at_50": 1.0,
-      "average_precision": 0.831582725734,
-      "global_top50_share": 0.06
-    },
-    {
-      "method": "Momentum only",
-      "client": "Client 05",
-      "labeled_pages": 14,
-      "decline_base_rate": 0.357142857143,
-      "precision_at_50": null,
-      "average_precision": 0.31358974359,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Momentum only",
-      "client": "Client 06",
-      "labeled_pages": 207,
-      "decline_base_rate": 0.391304347826,
-      "precision_at_50": 0.6,
-      "average_precision": 0.600005369319,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Momentum only",
-      "client": "Client 07",
-      "labeled_pages": 303,
-      "decline_base_rate": 0.234323432343,
-      "precision_at_50": 0.36,
-      "average_precision": 0.32309842739,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Momentum only",
-      "client": "Client 08",
-      "labeled_pages": 12,
-      "decline_base_rate": 0.25,
-      "precision_at_50": null,
-      "average_precision": 0.698412698413,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Logistic Regression",
-      "client": "Client 01",
-      "labeled_pages": 2129,
-      "decline_base_rate": 0.647721935181,
+      "ranked_pages": 979,
+      "labeled_pages": 979,
+      "decline_base_rate": 0.635342185904,
       "precision_at_50": 0.9,
-      "average_precision": 0.77964594532,
+      "average_precision": 0.671225785024,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Week 4 rule",
+      "client": "Client 04",
+      "ranked_pages": 13566,
+      "labeled_pages": 13566,
+      "decline_base_rate": 0.761904761905,
+      "precision_at_50": 1.0,
+      "average_precision": 0.793411214546,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Week 4 rule",
+      "client": "Client 05",
+      "ranked_pages": 61,
+      "labeled_pages": 61,
+      "decline_base_rate": 0.573770491803,
+      "precision_at_50": 0.58,
+      "average_precision": 0.573770491803,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Week 4 rule",
+      "client": "Client 06",
+      "ranked_pages": 15016,
+      "labeled_pages": 15016,
+      "decline_base_rate": 0.634722962174,
+      "precision_at_50": 0.92,
+      "average_precision": 0.677772425542,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Week 4 rule",
+      "client": "Client 07",
+      "ranked_pages": 7,
+      "labeled_pages": 0,
+      "decline_base_rate": null,
+      "precision_at_50": null,
+      "average_precision": null,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Week 4 rule",
+      "client": "Client 08",
+      "ranked_pages": 952,
+      "labeled_pages": 952,
+      "decline_base_rate": 0.367647058824,
+      "precision_at_50": 0.26,
+      "average_precision": 0.370701613979,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Week 4 rule",
+      "client": "Client 09",
+      "ranked_pages": 152,
+      "labeled_pages": 152,
+      "decline_base_rate": 0.940789473684,
+      "precision_at_50": 0.98,
+      "average_precision": 0.954039381671,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Momentum only",
+      "client": "Client 01",
+      "ranked_pages": 8626,
+      "labeled_pages": 8626,
+      "decline_base_rate": 0.819035474148,
+      "precision_at_50": 1.0,
+      "average_precision": 0.918947422239,
+      "global_top50_share": 1.0
+    },
+    {
+      "method": "Momentum only",
+      "client": "Client 02",
+      "ranked_pages": 19,
+      "labeled_pages": 19,
+      "decline_base_rate": 0.105263157895,
+      "precision_at_50": null,
+      "average_precision": 0.3125,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Momentum only",
+      "client": "Client 03",
+      "ranked_pages": 979,
+      "labeled_pages": 979,
+      "decline_base_rate": 0.635342185904,
+      "precision_at_50": 0.9,
+      "average_precision": 0.816327013733,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Momentum only",
+      "client": "Client 04",
+      "ranked_pages": 13566,
+      "labeled_pages": 13566,
+      "decline_base_rate": 0.761904761905,
+      "precision_at_50": 0.96,
+      "average_precision": 0.865015725607,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Momentum only",
+      "client": "Client 05",
+      "ranked_pages": 61,
+      "labeled_pages": 61,
+      "decline_base_rate": 0.573770491803,
+      "precision_at_50": 0.54,
+      "average_precision": 0.622584176793,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Momentum only",
+      "client": "Client 06",
+      "ranked_pages": 15016,
+      "labeled_pages": 15016,
+      "decline_base_rate": 0.634722962174,
+      "precision_at_50": 0.96,
+      "average_precision": 0.750322750614,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Momentum only",
+      "client": "Client 07",
+      "ranked_pages": 7,
+      "labeled_pages": 0,
+      "decline_base_rate": null,
+      "precision_at_50": null,
+      "average_precision": null,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Momentum only",
+      "client": "Client 08",
+      "ranked_pages": 952,
+      "labeled_pages": 952,
+      "decline_base_rate": 0.367647058824,
+      "precision_at_50": 0.58,
+      "average_precision": 0.4449623935,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Momentum only",
+      "client": "Client 09",
+      "ranked_pages": 152,
+      "labeled_pages": 152,
+      "decline_base_rate": 0.940789473684,
+      "precision_at_50": 1.0,
+      "average_precision": 0.995027641664,
       "global_top50_share": 0.0
     },
     {
       "method": "Logistic Regression",
+      "client": "Client 01",
+      "ranked_pages": 8626,
+      "labeled_pages": 8626,
+      "decline_base_rate": 0.819035474148,
+      "precision_at_50": 1.0,
+      "average_precision": 0.880991780442,
+      "global_top50_share": 0.54
+    },
+    {
+      "method": "Logistic Regression",
       "client": "Client 02",
-      "labeled_pages": 10,
-      "decline_base_rate": 0.0,
+      "ranked_pages": 19,
+      "labeled_pages": 19,
+      "decline_base_rate": 0.105263157895,
+      "precision_at_50": null,
+      "average_precision": 0.154761904762,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 03",
+      "ranked_pages": 979,
+      "labeled_pages": 979,
+      "decline_base_rate": 0.635342185904,
+      "precision_at_50": 0.9,
+      "average_precision": 0.816436016675,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 04",
+      "ranked_pages": 13566,
+      "labeled_pages": 13566,
+      "decline_base_rate": 0.761904761905,
+      "precision_at_50": 1.0,
+      "average_precision": 0.862732872028,
+      "global_top50_share": 0.34
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 05",
+      "ranked_pages": 61,
+      "labeled_pages": 61,
+      "decline_base_rate": 0.573770491803,
+      "precision_at_50": 0.56,
+      "average_precision": 0.628603403429,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 06",
+      "ranked_pages": 15016,
+      "labeled_pages": 15016,
+      "decline_base_rate": 0.634722962174,
+      "precision_at_50": 0.88,
+      "average_precision": 0.75392757388,
+      "global_top50_share": 0.12
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 07",
+      "ranked_pages": 7,
+      "labeled_pages": 0,
+      "decline_base_rate": null,
       "precision_at_50": null,
       "average_precision": null,
       "global_top50_share": 0.0
     },
     {
       "method": "Logistic Regression",
-      "client": "Client 03",
-      "labeled_pages": 270,
-      "decline_base_rate": 0.414814814815,
-      "precision_at_50": 0.74,
-      "average_precision": 0.663153346276,
-      "global_top50_share": 0.02
-    },
-    {
-      "method": "Logistic Regression",
-      "client": "Client 04",
-      "labeled_pages": 9828,
-      "decline_base_rate": 0.742775742776,
-      "precision_at_50": 1.0,
-      "average_precision": 0.892894534041,
-      "global_top50_share": 0.98
-    },
-    {
-      "method": "Logistic Regression",
-      "client": "Client 05",
-      "labeled_pages": 14,
-      "decline_base_rate": 0.357142857143,
-      "precision_at_50": null,
-      "average_precision": 0.292967032967,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Logistic Regression",
-      "client": "Client 06",
-      "labeled_pages": 207,
-      "decline_base_rate": 0.391304347826,
-      "precision_at_50": 0.56,
-      "average_precision": 0.507548882967,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Logistic Regression",
-      "client": "Client 07",
-      "labeled_pages": 303,
-      "decline_base_rate": 0.234323432343,
-      "precision_at_50": 0.28,
-      "average_precision": 0.270067266153,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "Logistic Regression",
       "client": "Client 08",
-      "labeled_pages": 12,
-      "decline_base_rate": 0.25,
-      "precision_at_50": null,
-      "average_precision": 0.809523809524,
+      "ranked_pages": 952,
+      "labeled_pages": 952,
+      "decline_base_rate": 0.367647058824,
+      "precision_at_50": 0.58,
+      "average_precision": 0.459152940035,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "client": "Client 09",
+      "ranked_pages": 152,
+      "labeled_pages": 152,
+      "decline_base_rate": 0.940789473684,
+      "precision_at_50": 1.0,
+      "average_precision": 0.994545170035,
       "global_top50_share": 0.0
     },
     {
       "method": "Random Forest",
       "client": "Client 01",
-      "labeled_pages": 2129,
-      "decline_base_rate": 0.647721935181,
+      "ranked_pages": 8626,
+      "labeled_pages": 8626,
+      "decline_base_rate": 0.819035474148,
       "precision_at_50": 0.96,
-      "average_precision": 0.807428400115,
+      "average_precision": 0.901467068994,
       "global_top50_share": 0.34
     },
     {
       "method": "Random Forest",
       "client": "Client 02",
-      "labeled_pages": 10,
-      "decline_base_rate": 0.0,
+      "ranked_pages": 19,
+      "labeled_pages": 19,
+      "decline_base_rate": 0.105263157895,
       "precision_at_50": null,
-      "average_precision": null,
+      "average_precision": 0.191666666667,
       "global_top50_share": 0.0
     },
     {
       "method": "Random Forest",
       "client": "Client 03",
-      "labeled_pages": 270,
-      "decline_base_rate": 0.414814814815,
-      "precision_at_50": 0.74,
-      "average_precision": 0.683174190403,
-      "global_top50_share": 0.04
+      "ranked_pages": 979,
+      "labeled_pages": 979,
+      "decline_base_rate": 0.635342185904,
+      "precision_at_50": 0.9,
+      "average_precision": 0.822355345738,
+      "global_top50_share": 0.08
     },
     {
       "method": "Random Forest",
       "client": "Client 04",
-      "labeled_pages": 9828,
-      "decline_base_rate": 0.742775742776,
-      "precision_at_50": 1.0,
-      "average_precision": 0.876837408162,
-      "global_top50_share": 0.6
+      "ranked_pages": 13566,
+      "labeled_pages": 13566,
+      "decline_base_rate": 0.761904761905,
+      "precision_at_50": 0.94,
+      "average_precision": 0.862945085121,
+      "global_top50_share": 0.34
     },
     {
       "method": "Random Forest",
       "client": "Client 05",
-      "labeled_pages": 14,
-      "decline_base_rate": 0.357142857143,
-      "precision_at_50": null,
-      "average_precision": 0.2886002886,
+      "ranked_pages": 61,
+      "labeled_pages": 61,
+      "decline_base_rate": 0.573770491803,
+      "precision_at_50": 0.54,
+      "average_precision": 0.654898134432,
       "global_top50_share": 0.0
     },
     {
       "method": "Random Forest",
       "client": "Client 06",
-      "labeled_pages": 207,
-      "decline_base_rate": 0.391304347826,
-      "precision_at_50": 0.6,
-      "average_precision": 0.591718415173,
-      "global_top50_share": 0.02
+      "ranked_pages": 15016,
+      "labeled_pages": 15016,
+      "decline_base_rate": 0.634722962174,
+      "precision_at_50": 0.94,
+      "average_precision": 0.759818432776,
+      "global_top50_share": 0.16
     },
     {
       "method": "Random Forest",
       "client": "Client 07",
-      "labeled_pages": 303,
-      "decline_base_rate": 0.234323432343,
-      "precision_at_50": 0.24,
-      "average_precision": 0.251808698191,
-      "global_top50_share": 0.0
+      "ranked_pages": 7,
+      "labeled_pages": 0,
+      "decline_base_rate": null,
+      "precision_at_50": null,
+      "average_precision": null,
+      "global_top50_share": 0.02
     },
     {
       "method": "Random Forest",
       "client": "Client 08",
-      "labeled_pages": 12,
-      "decline_base_rate": 0.25,
-      "precision_at_50": null,
-      "average_precision": 0.777777777778,
+      "ranked_pages": 952,
+      "labeled_pages": 952,
+      "decline_base_rate": 0.367647058824,
+      "precision_at_50": 0.44,
+      "average_precision": 0.3666971022,
       "global_top50_share": 0.0
+    },
+    {
+      "method": "Random Forest",
+      "client": "Client 09",
+      "ranked_pages": 152,
+      "labeled_pages": 152,
+      "decline_base_rate": 0.940789473684,
+      "precision_at_50": 1.0,
+      "average_precision": 0.989597631783,
+      "global_top50_share": 0.06
     },
     {
       "method": "XGBoost",
       "client": "Client 01",
-      "labeled_pages": 2129,
-      "decline_base_rate": 0.647721935181,
-      "precision_at_50": 1.0,
-      "average_precision": 0.808888307804,
-      "global_top50_share": 0.46
+      "ranked_pages": 8626,
+      "labeled_pages": 8626,
+      "decline_base_rate": 0.819035474148,
+      "precision_at_50": 0.98,
+      "average_precision": 0.902888838994,
+      "global_top50_share": 0.18
     },
     {
       "method": "XGBoost",
       "client": "Client 02",
-      "labeled_pages": 10,
-      "decline_base_rate": 0.0,
+      "ranked_pages": 19,
+      "labeled_pages": 19,
+      "decline_base_rate": 0.105263157895,
+      "precision_at_50": null,
+      "average_precision": 0.133928571429,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "XGBoost",
+      "client": "Client 03",
+      "ranked_pages": 979,
+      "labeled_pages": 979,
+      "decline_base_rate": 0.635342185904,
+      "precision_at_50": 0.9,
+      "average_precision": 0.817817853333,
+      "global_top50_share": 0.04
+    },
+    {
+      "method": "XGBoost",
+      "client": "Client 04",
+      "ranked_pages": 13566,
+      "labeled_pages": 13566,
+      "decline_base_rate": 0.761904761905,
+      "precision_at_50": 0.94,
+      "average_precision": 0.8615955253,
+      "global_top50_share": 0.38
+    },
+    {
+      "method": "XGBoost",
+      "client": "Client 05",
+      "ranked_pages": 61,
+      "labeled_pages": 61,
+      "decline_base_rate": 0.573770491803,
+      "precision_at_50": 0.58,
+      "average_precision": 0.645961466965,
+      "global_top50_share": 0.0
+    },
+    {
+      "method": "XGBoost",
+      "client": "Client 06",
+      "ranked_pages": 15016,
+      "labeled_pages": 15016,
+      "decline_base_rate": 0.634722962174,
+      "precision_at_50": 0.92,
+      "average_precision": 0.760561644045,
+      "global_top50_share": 0.34
+    },
+    {
+      "method": "XGBoost",
+      "client": "Client 07",
+      "ranked_pages": 7,
+      "labeled_pages": 0,
+      "decline_base_rate": null,
       "precision_at_50": null,
       "average_precision": null,
       "global_top50_share": 0.0
     },
     {
       "method": "XGBoost",
-      "client": "Client 03",
-      "labeled_pages": 270,
-      "decline_base_rate": 0.414814814815,
-      "precision_at_50": 0.74,
-      "average_precision": 0.689075646408,
-      "global_top50_share": 0.02
-    },
-    {
-      "method": "XGBoost",
-      "client": "Client 04",
-      "labeled_pages": 9828,
-      "decline_base_rate": 0.742775742776,
-      "precision_at_50": 1.0,
-      "average_precision": 0.876287787663,
-      "global_top50_share": 0.5
-    },
-    {
-      "method": "XGBoost",
-      "client": "Client 05",
-      "labeled_pages": 14,
-      "decline_base_rate": 0.357142857143,
-      "precision_at_50": null,
-      "average_precision": 0.2986002886,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "XGBoost",
-      "client": "Client 06",
-      "labeled_pages": 207,
-      "decline_base_rate": 0.391304347826,
-      "precision_at_50": 0.64,
-      "average_precision": 0.587855543506,
-      "global_top50_share": 0.02
-    },
-    {
-      "method": "XGBoost",
-      "client": "Client 07",
-      "labeled_pages": 303,
-      "decline_base_rate": 0.234323432343,
-      "precision_at_50": 0.22,
-      "average_precision": 0.252561582126,
-      "global_top50_share": 0.0
-    },
-    {
-      "method": "XGBoost",
       "client": "Client 08",
-      "labeled_pages": 12,
-      "decline_base_rate": 0.25,
-      "precision_at_50": null,
-      "average_precision": 0.777777777778,
+      "ranked_pages": 952,
+      "labeled_pages": 952,
+      "decline_base_rate": 0.367647058824,
+      "precision_at_50": 0.38,
+      "average_precision": 0.361396525015,
       "global_top50_share": 0.0
+    },
+    {
+      "method": "XGBoost",
+      "client": "Client 09",
+      "ranked_pages": 152,
+      "labeled_pages": 152,
+      "decline_base_rate": 0.940789473684,
+      "precision_at_50": 1.0,
+      "average_precision": 0.99018671848,
+      "global_top50_share": 0.06
     }
   ],
   "client_summary": [
     {
       "method": "Week 4 rule",
-      "macro_client_average_precision": 0.554587821512,
-      "clients_with_average_precision": 7,
-      "largest_top50_client_share": 0.94
+      "macro_client_average_precision": 0.625418356626,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 1.0
     },
     {
       "method": "Momentum only",
-      "macro_client_average_precision": 0.600581402165,
-      "clients_with_average_precision": 7,
-      "largest_top50_client_share": 0.94
+      "macro_client_average_precision": 0.715710890519,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 1.0
     },
     {
       "method": "Logistic Regression",
-      "macro_client_average_precision": 0.602257259607,
-      "clients_with_average_precision": 7,
-      "largest_top50_client_share": 0.98
+      "macro_client_average_precision": 0.693893957661,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 0.54
     },
     {
       "method": "Random Forest",
-      "macro_client_average_precision": 0.611049311203,
-      "clients_with_average_precision": 7,
-      "largest_top50_client_share": 0.6
+      "macro_client_average_precision": 0.693680683464,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 0.34
     },
     {
       "method": "XGBoost",
-      "macro_client_average_precision": 0.613006704841,
-      "clients_with_average_precision": 7,
-      "largest_top50_client_share": 0.5
+      "macro_client_average_precision": 0.684292142945,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 0.38
+    }
+  ],
+  "top50_without_late_impressions": [
+    {
+      "method": "Week 4 rule",
+      "top50_without_late_impressions": 50
+    },
+    {
+      "method": "Momentum only",
+      "top50_without_late_impressions": 50
+    },
+    {
+      "method": "Logistic Regression",
+      "top50_without_late_impressions": 0
+    },
+    {
+      "method": "Random Forest",
+      "top50_without_late_impressions": 0
+    },
+    {
+      "method": "XGBoost",
+      "top50_without_late_impressions": 1
     }
   ],
   "source_checks": [
     {
       "period": "May",
-      "page_summaries": 389153,
-      "source_duplicate_rows": 0,
-      "conflicting_gsc_days": 0
+      "pages": 389153,
+      "page_days_with_impressions": 4237159,
+      "zero_impression_page_days": 5399021,
+      "untracked_page_days": 1687561,
+      "blank_page_days": 0,
+      "conflicting_page_days": 0,
+      "zero_filled_rows_with_values": 0,
+      "complete_pages": 308470,
+      "source_duplicate_rows": 0
     },
     {
       "period": "June",
-      "page_summaries": 409205,
-      "source_duplicate_rows": 6390,
-      "conflicting_gsc_days": 0
+      "pages": 409205,
+      "page_days_with_impressions": 3876892,
+      "zero_impression_page_days": 6086322,
+      "untracked_page_days": 1724468,
+      "blank_page_days": 0,
+      "conflicting_page_days": 0,
+      "zero_filled_rows_with_values": 0,
+      "complete_pages": 270848,
+      "source_duplicate_rows": 6390
     }
   ],
   "interpretation": "Fixed earlier training; four retrospective later-period decline-ranking tests on held-out clients"

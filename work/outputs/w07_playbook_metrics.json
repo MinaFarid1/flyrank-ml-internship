@@ -1,7 +1,7 @@
 {
-  "recommended_method": "Momentum only",
-  "recommendation_basis": "Competitive primary Precision@50 with simpler operation; prospective pilot still needed",
-  "priority_score": "Negative feature-window momentum; impressions break ties",
+  "recommended_method": "Week 4 rule",
+  "recommendation_basis": "Highest or tied-highest Precision@50 in all four test periods with no model to fit; prospective pilot still needed",
+  "priority_score": "Loss size for pages with at least 500 impressions and momentum at or below -20%; other pages score 0; impressions break ties",
   "learned_model_audited": "XGBoost",
   "feature_window": [
     "2026-05-02",
@@ -11,48 +11,56 @@
     "2026-06-01",
     "2026-06-30"
   ],
-  "example_cohort": "Complete-outcome May/June test cohort; only May signals determine ranking and review actions",
-  "historical_pages": 12773,
+  "example_cohort": "Every feature-eligible May test page; only May signals determine ranking and review actions",
+  "historical_pages": 39378,
   "review_budget": 50,
   "fixed_holdout_metrics_source": "w05_model_comparison_metrics.json#fixed_holdouts",
   "validation_source": "w06_later_period_metrics.json",
   "batch_evaluation": {
-    "method": "Momentum only",
+    "method": "Week 4 rule",
     "pages": 50,
     "observed_declines": 50,
     "observed_non_declines": 0,
+    "unknown_outcomes": 0,
     "precision_at_50": 1.0,
-    "largest_client_pages": 47
+    "largest_client_pages": 50,
+    "pages_without_late_impressions": 50
   },
   "action_summary": [
     {
       "suggested_action": "diagnose_decline",
       "reason_code": "recent_momentum_loss",
-      "candidate_pages": 2560,
+      "candidate_pages": 6242,
       "batch_pages": 50
     },
     {
       "suggested_action": "gather_context",
       "reason_code": "limited_impressions",
-      "candidate_pages": 1985,
+      "candidate_pages": 18909,
       "batch_pages": 0
     },
     {
       "suggested_action": "monitor",
       "reason_code": "no_specific_edit_signal",
-      "candidate_pages": 6290,
+      "candidate_pages": 9592,
       "batch_pages": 0
     },
     {
       "suggested_action": "review_coverage",
       "reason_code": "stable_mid_position",
-      "candidate_pages": 1535,
+      "candidate_pages": 2513,
       "batch_pages": 0
     },
     {
       "suggested_action": "review_title_and_snippet",
       "reason_code": "low_ctr_in_tier",
-      "candidate_pages": 403,
+      "candidate_pages": 2118,
+      "batch_pages": 0
+    },
+    {
+      "suggested_action": "verify_measurements",
+      "reason_code": "position_below_one",
+      "candidate_pages": 4,
       "batch_pages": 0
     }
   ],
