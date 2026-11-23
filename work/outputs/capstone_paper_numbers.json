@@ -1,0 +1,4108 @@
+{
+  "sources": [
+    "w04_signal_audit_metrics.json",
+    "w05_model_comparison_metrics.json",
+    "w06_later_period_metrics.json",
+    "w07_playbook_metrics.json",
+    "w05_queue_policies.json",
+    "september_holdout_results.json",
+    "september_missing_days_sensitivity.json"
+  ],
+  "september_rule_test": {
+    "Filtered momentum": {
+      "pool": 3526,
+      "pool_clients": 2,
+      "known": 3276,
+      "pool_declines": 1226,
+      "picks": 50,
+      "hits": 24,
+      "unknown": 21,
+      "clients": 2,
+      "largest_client": 36,
+      "overlap": 50
+    },
+    "Week 4": {
+      "pool": 4622,
+      "pool_clients": 3,
+      "known": 3877,
+      "pool_declines": 1395,
+      "picks": 50,
+      "hits": 24,
+      "unknown": 21,
+      "clients": 2,
+      "largest_client": 36,
+      "overlap": 50
+    },
+    "Plain momentum": {
+      "pool": 4622,
+      "pool_clients": 3,
+      "known": 3877,
+      "pool_declines": 1395,
+      "picks": 50,
+      "hits": 13,
+      "unknown": 33,
+      "clients": 2,
+      "largest_client": 39,
+      "overlap": 31
+    }
+  },
+  "september_posthoc_sensitivity": {
+    "Filtered momentum": {
+      "hits": 45,
+      "picks": 50,
+      "pool_hits": 1473,
+      "pool": 3526,
+      "incomplete": 21,
+      "missing_days": [
+        1,
+        13
+      ],
+      "observed_pct": [
+        10.4,
+        60.5
+      ]
+    },
+    "Week 4": {
+      "hits": 45,
+      "picks": 50,
+      "pool_hits": 2076,
+      "pool": 4622,
+      "incomplete": 21,
+      "missing_days": [
+        1,
+        13
+      ],
+      "observed_pct": [
+        10.4,
+        60.5
+      ]
+    },
+    "Plain momentum": {
+      "hits": 45,
+      "picks": 50,
+      "pool_hits": 2076,
+      "pool": 4622,
+      "incomplete": 33,
+      "missing_days": [
+        1,
+        19
+      ],
+      "observed_pct": [
+        10.4,
+        97.2
+      ]
+    }
+  },
+  "queue_policies": [
+    {
+      "period": "February to March",
+      "method": "Week 4 rule",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 48,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 29
+    },
+    {
+      "period": "February to March",
+      "method": "Week 4 rule",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 48,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 29
+    },
+    {
+      "period": "February to March",
+      "method": "Week 4 rule",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 23,
+      "hits": 42,
+      "unknown": 0,
+      "clients": 7,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "February to March",
+      "method": "Momentum only",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 30,
+      "hits": 43,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 19
+    },
+    {
+      "period": "February to March",
+      "method": "Momentum only",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 48,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 29
+    },
+    {
+      "period": "February to March",
+      "method": "Momentum only",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 21,
+      "hits": 43,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "February to March",
+      "method": "Logistic Regression",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 2,
+      "hits": 13,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 36
+    },
+    {
+      "period": "February to March",
+      "method": "Logistic Regression",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 12,
+      "hits": 30,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 23
+    },
+    {
+      "period": "February to March",
+      "method": "Logistic Regression",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 4,
+      "hits": 24,
+      "unknown": 0,
+      "clients": 6,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "February to March",
+      "method": "Random Forest",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 10,
+      "hits": 34,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 27
+    },
+    {
+      "period": "February to March",
+      "method": "Random Forest",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 23,
+      "hits": 46,
+      "unknown": 0,
+      "clients": 3,
+      "largest_client_picks": 24
+    },
+    {
+      "period": "February to March",
+      "method": "Random Forest",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 13,
+      "hits": 42,
+      "unknown": 0,
+      "clients": 6,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "February to March",
+      "method": "XGBoost",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 24,
+      "hits": 43,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 17
+    },
+    {
+      "period": "February to March",
+      "method": "XGBoost",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 30,
+      "hits": 48,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 26
+    },
+    {
+      "period": "February to March",
+      "method": "XGBoost",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 22,
+      "hits": 42,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "March to April",
+      "method": "Week 4 rule",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 47,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 36
+    },
+    {
+      "period": "March to April",
+      "method": "Week 4 rule",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 47,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 36
+    },
+    {
+      "period": "March to April",
+      "method": "Week 4 rule",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 23,
+      "hits": 42,
+      "unknown": 0,
+      "clients": 7,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "March to April",
+      "method": "Momentum only",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 14,
+      "hits": 44,
+      "unknown": 0,
+      "clients": 7,
+      "largest_client_picks": 20
+    },
+    {
+      "period": "March to April",
+      "method": "Momentum only",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 47,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 36
+    },
+    {
+      "period": "March to April",
+      "method": "Momentum only",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 11,
+      "hits": 43,
+      "unknown": 0,
+      "clients": 8,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "March to April",
+      "method": "Logistic Regression",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 1,
+      "hits": 46,
+      "unknown": 0,
+      "clients": 3,
+      "largest_client_picks": 29
+    },
+    {
+      "period": "March to April",
+      "method": "Logistic Regression",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 2,
+      "hits": 47,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 42
+    },
+    {
+      "period": "March to April",
+      "method": "Logistic Regression",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 1,
+      "hits": 46,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "March to April",
+      "method": "Random Forest",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 15,
+      "hits": 45,
+      "unknown": 0,
+      "clients": 6,
+      "largest_client_picks": 24
+    },
+    {
+      "period": "March to April",
+      "method": "Random Forest",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 23,
+      "hits": 47,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 34
+    },
+    {
+      "period": "March to April",
+      "method": "Random Forest",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 7,
+      "hits": 45,
+      "unknown": 0,
+      "clients": 8,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "March to April",
+      "method": "XGBoost",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 17,
+      "hits": 44,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 21
+    },
+    {
+      "period": "March to April",
+      "method": "XGBoost",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 28,
+      "hits": 45,
+      "unknown": 0,
+      "clients": 3,
+      "largest_client_picks": 25
+    },
+    {
+      "period": "March to April",
+      "method": "XGBoost",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 13,
+      "hits": 44,
+      "unknown": 0,
+      "clients": 8,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "April to May",
+      "method": "Week 4 rule",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 19
+    },
+    {
+      "period": "April to May",
+      "method": "Week 4 rule",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 19
+    },
+    {
+      "period": "April to May",
+      "method": "Week 4 rule",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 32,
+      "hits": 46,
+      "unknown": 0,
+      "clients": 6,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "April to May",
+      "method": "Momentum only",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 20,
+      "hits": 45,
+      "unknown": 0,
+      "clients": 6,
+      "largest_client_picks": 32
+    },
+    {
+      "period": "April to May",
+      "method": "Momentum only",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 19
+    },
+    {
+      "period": "April to May",
+      "method": "Momentum only",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 20,
+      "hits": 46,
+      "unknown": 0,
+      "clients": 7,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "April to May",
+      "method": "Logistic Regression",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 27,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 30
+    },
+    {
+      "period": "April to May",
+      "method": "Logistic Regression",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 3,
+      "hits": 31,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 16
+    },
+    {
+      "period": "April to May",
+      "method": "Logistic Regression",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 3,
+      "hits": 33,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "April to May",
+      "method": "Random Forest",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 6,
+      "hits": 43,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 26
+    },
+    {
+      "period": "April to May",
+      "method": "Random Forest",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 13,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 3,
+      "largest_client_picks": 35
+    },
+    {
+      "period": "April to May",
+      "method": "Random Forest",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 9,
+      "hits": 45,
+      "unknown": 0,
+      "clients": 7,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "April to May",
+      "method": "XGBoost",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 11,
+      "hits": 46,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 28
+    },
+    {
+      "period": "April to May",
+      "method": "XGBoost",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 21,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 4,
+      "largest_client_picks": 37
+    },
+    {
+      "period": "April to May",
+      "method": "XGBoost",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 10,
+      "hits": 46,
+      "unknown": 0,
+      "clients": 6,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "May to June",
+      "method": "Week 4 rule",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 1,
+      "largest_client_picks": 50
+    },
+    {
+      "period": "May to June",
+      "method": "Week 4 rule",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 1,
+      "largest_client_picks": 50
+    },
+    {
+      "period": "May to June",
+      "method": "Week 4 rule",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 10,
+      "hits": 47,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "May to June",
+      "method": "Momentum only",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 1,
+      "largest_client_picks": 50
+    },
+    {
+      "period": "May to June",
+      "method": "Momentum only",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 50,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 1,
+      "largest_client_picks": 50
+    },
+    {
+      "period": "May to June",
+      "method": "Momentum only",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 10,
+      "hits": 45,
+      "unknown": 4,
+      "clients": 6,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "May to June",
+      "method": "Logistic Regression",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 49,
+      "unknown": 0,
+      "clients": 3,
+      "largest_client_picks": 27
+    },
+    {
+      "period": "May to June",
+      "method": "Logistic Regression",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 49,
+      "unknown": 0,
+      "clients": 3,
+      "largest_client_picks": 36
+    },
+    {
+      "period": "May to June",
+      "method": "Logistic Regression",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 45,
+      "unknown": 2,
+      "clients": 7,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "May to June",
+      "method": "Random Forest",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 46,
+      "unknown": 1,
+      "clients": 6,
+      "largest_client_picks": 17
+    },
+    {
+      "period": "May to June",
+      "method": "Random Forest",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 49,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 18
+    },
+    {
+      "period": "May to June",
+      "method": "Random Forest",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 43,
+      "unknown": 4,
+      "clients": 6,
+      "largest_client_picks": 10
+    },
+    {
+      "period": "May to June",
+      "method": "XGBoost",
+      "policy": "Original",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 48,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 19
+    },
+    {
+      "period": "May to June",
+      "method": "XGBoost",
+      "policy": "Common 500 floor",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 50,
+      "unknown": 0,
+      "clients": 5,
+      "largest_client_picks": 19
+    },
+    {
+      "period": "May to June",
+      "method": "XGBoost",
+      "policy": "Max 10 per client",
+      "picks": 50,
+      "overlap_with_original_rule": 0,
+      "hits": 46,
+      "unknown": 3,
+      "clients": 6,
+      "largest_client_picks": 10
+    }
+  ],
+  "without_design_period": [
+    {
+      "method": "Logistic Regression",
+      "hits": 89,
+      "picks": 150
+    },
+    {
+      "method": "Momentum only",
+      "hits": 138,
+      "picks": 150
+    },
+    {
+      "method": "Random Forest",
+      "hits": 123,
+      "picks": 150
+    },
+    {
+      "method": "Week 4 rule",
+      "hits": 148,
+      "picks": 150
+    },
+    {
+      "method": "XGBoost",
+      "hits": 137,
+      "picks": 150
+    }
+  ],
+  "after_rule_development": [
+    {
+      "policy": "Common 500 floor",
+      "method": "Logistic Regression",
+      "hits": 80,
+      "picks": 100,
+      "unknown": 0
+    },
+    {
+      "policy": "Common 500 floor",
+      "method": "Momentum only",
+      "hits": 100,
+      "picks": 100,
+      "unknown": 0
+    },
+    {
+      "policy": "Common 500 floor",
+      "method": "Random Forest",
+      "hits": 99,
+      "picks": 100,
+      "unknown": 0
+    },
+    {
+      "policy": "Common 500 floor",
+      "method": "Week 4 rule",
+      "hits": 100,
+      "picks": 100,
+      "unknown": 0
+    },
+    {
+      "policy": "Common 500 floor",
+      "method": "XGBoost",
+      "hits": 100,
+      "picks": 100,
+      "unknown": 0
+    },
+    {
+      "policy": "Max 10 per client",
+      "method": "Logistic Regression",
+      "hits": 78,
+      "picks": 100,
+      "unknown": 2
+    },
+    {
+      "policy": "Max 10 per client",
+      "method": "Momentum only",
+      "hits": 91,
+      "picks": 100,
+      "unknown": 4
+    },
+    {
+      "policy": "Max 10 per client",
+      "method": "Random Forest",
+      "hits": 88,
+      "picks": 100,
+      "unknown": 4
+    },
+    {
+      "policy": "Max 10 per client",
+      "method": "Week 4 rule",
+      "hits": 93,
+      "picks": 100,
+      "unknown": 0
+    },
+    {
+      "policy": "Max 10 per client",
+      "method": "XGBoost",
+      "hits": 92,
+      "picks": 100,
+      "unknown": 3
+    },
+    {
+      "policy": "Original",
+      "method": "Logistic Regression",
+      "hits": 76,
+      "picks": 100,
+      "unknown": 0
+    },
+    {
+      "policy": "Original",
+      "method": "Momentum only",
+      "hits": 95,
+      "picks": 100,
+      "unknown": 0
+    },
+    {
+      "policy": "Original",
+      "method": "Random Forest",
+      "hits": 89,
+      "picks": 100,
+      "unknown": 1
+    },
+    {
+      "policy": "Original",
+      "method": "Week 4 rule",
+      "hits": 100,
+      "picks": 100,
+      "unknown": 0
+    },
+    {
+      "policy": "Original",
+      "method": "XGBoost",
+      "hits": 94,
+      "picks": 100,
+      "unknown": 0
+    }
+  ],
+  "filtered_momentum_overlap": [
+    {
+      "period": "February to March",
+      "picks": 50,
+      "overlap_with_original_rule": 50
+    },
+    {
+      "period": "March to April",
+      "picks": 50,
+      "overlap_with_original_rule": 50
+    },
+    {
+      "period": "April to May",
+      "picks": 50,
+      "overlap_with_original_rule": 50
+    },
+    {
+      "period": "May to June",
+      "picks": 50,
+      "overlap_with_original_rule": 50
+    }
+  ],
+  "review_budget": 50,
+  "training_rows": 68147,
+  "train_clients": 17,
+  "test_clients": 9,
+  "selected_model": "XGBoost",
+  "selection_cv": [
+    {
+      "model": "XGBoost",
+      "mean_precision_at_50": 0.7166666666666667,
+      "mean_average_precision": 0.4342608799371175,
+      "mean_decline_base_rate": 0.2384137159115248
+    },
+    {
+      "model": "Random Forest",
+      "mean_precision_at_50": 0.6816666666666666,
+      "mean_average_precision": 0.42991521032763985,
+      "mean_decline_base_rate": 0.2384137159115248
+    },
+    {
+      "model": "Logistic Regression",
+      "mean_precision_at_50": 0.595,
+      "mean_average_precision": 0.37709762867972524,
+      "mean_decline_base_rate": 0.2384137159115248
+    }
+  ],
+  "windows": [
+    {
+      "role": "Train",
+      "period": "Oct\u2192Nov",
+      "feature window": "2025-10-02 to 2025-10-31",
+      "outcome window": "2025-11-01 to 2025-11-30",
+      "clients": 10.0,
+      "pages": 9977,
+      "unknown outcome": null,
+      "decline rate": 0.1349102937
+    },
+    {
+      "role": "Train",
+      "period": "Nov\u2192Dec",
+      "feature window": "2025-11-02 to 2025-12-01",
+      "outcome window": "2025-12-02 to 2025-12-31",
+      "clients": 13.0,
+      "pages": 16248,
+      "unknown outcome": null,
+      "decline rate": 0.2208887248
+    },
+    {
+      "role": "Train",
+      "period": "Dec\u2192Jan",
+      "feature window": "2025-12-02 to 2025-12-31",
+      "outcome window": "2026-01-01 to 2026-01-30",
+      "clients": 16.0,
+      "pages": 18889,
+      "unknown outcome": null,
+      "decline rate": 0.1561755519
+    },
+    {
+      "role": "Train",
+      "period": "Jan\u2192Feb",
+      "feature window": "2025-12-31 to 2026-01-29",
+      "outcome window": "2026-01-30 to 2026-02-28",
+      "clients": 17.0,
+      "pages": 23033,
+      "unknown outcome": null,
+      "decline rate": 0.1431858638
+    },
+    {
+      "role": "Test",
+      "period": "Feb\u2192Mar",
+      "feature window": "2026-01-31 to 2026-03-01",
+      "outcome window": "2026-03-02 to 2026-03-31",
+      "clients": null,
+      "pages": 28476,
+      "unknown outcome": 3.0,
+      "decline rate": 0.2799494258
+    },
+    {
+      "role": "Test",
+      "period": "Mar\u2192Apr",
+      "feature window": "2026-03-02 to 2026-03-31",
+      "outcome window": "2026-04-01 to 2026-04-30",
+      "clients": null,
+      "pages": 37796,
+      "unknown outcome": 0.0,
+      "decline rate": 0.5760927082
+    },
+    {
+      "role": "Test",
+      "period": "Apr\u2192May",
+      "feature window": "2026-04-02 to 2026-05-01",
+      "outcome window": "2026-05-02 to 2026-05-31",
+      "clients": null,
+      "pages": 38462,
+      "unknown outcome": 0.0,
+      "decline rate": 0.5913109043
+    },
+    {
+      "role": "Test",
+      "period": "May\u2192Jun",
+      "feature window": "2026-05-02 to 2026-05-31",
+      "outcome window": "2026-06-01 to 2026-06-30",
+      "clients": null,
+      "pages": 39378,
+      "unknown outcome": 7.0,
+      "decline rate": 0.7133169084
+    }
+  ],
+  "per_period": [
+    {
+      "period": "Feb\u2192Mar",
+      "method": "Week 4 rule",
+      "decline_base_rate": 0.2799494258,
+      "random expectation": 13.9974712886,
+      "declines in top 50": 48,
+      "precision_at_50": 0.96,
+      "top-50 lift": 3.4291908167,
+      "average_precision": 0.3466462068,
+      "AP gain": 0.066696781
+    },
+    {
+      "period": "Feb\u2192Mar",
+      "method": "Momentum only",
+      "decline_base_rate": 0.2799494258,
+      "random expectation": 13.9974712886,
+      "declines in top 50": 43,
+      "precision_at_50": 0.86,
+      "top-50 lift": 3.07198344,
+      "average_precision": 0.4417931431,
+      "AP gain": 0.1618437173
+    },
+    {
+      "period": "Feb\u2192Mar",
+      "method": "Logistic Regression",
+      "decline_base_rate": 0.2799494258,
+      "random expectation": 13.9974712886,
+      "declines in top 50": 13,
+      "precision_at_50": 0.26,
+      "top-50 lift": 0.9287391795,
+      "average_precision": 0.3828520972,
+      "AP gain": 0.1029026715
+    },
+    {
+      "period": "Feb\u2192Mar",
+      "method": "Random Forest",
+      "decline_base_rate": 0.2799494258,
+      "random expectation": 13.9974712886,
+      "declines in top 50": 34,
+      "precision_at_50": 0.68,
+      "top-50 lift": 2.4290101618,
+      "average_precision": 0.4337530628,
+      "AP gain": 0.1538036371
+    },
+    {
+      "period": "Feb\u2192Mar",
+      "method": "XGBoost",
+      "decline_base_rate": 0.2799494258,
+      "random expectation": 13.9974712886,
+      "declines in top 50": 43,
+      "precision_at_50": 0.86,
+      "top-50 lift": 3.07198344,
+      "average_precision": 0.4351648333,
+      "AP gain": 0.1552154076
+    },
+    {
+      "period": "Mar\u2192Apr",
+      "method": "Week 4 rule",
+      "decline_base_rate": 0.5760927082,
+      "random expectation": 28.8046354112,
+      "declines in top 50": 47,
+      "precision_at_50": 0.94,
+      "top-50 lift": 1.6316818224,
+      "average_precision": 0.6592315807,
+      "AP gain": 0.0831388725
+    },
+    {
+      "period": "Mar\u2192Apr",
+      "method": "Momentum only",
+      "decline_base_rate": 0.5760927082,
+      "random expectation": 28.8046354112,
+      "declines in top 50": 44,
+      "precision_at_50": 0.88,
+      "top-50 lift": 1.5275319188,
+      "average_precision": 0.7653236036,
+      "AP gain": 0.1892308954
+    },
+    {
+      "period": "Mar\u2192Apr",
+      "method": "Logistic Regression",
+      "decline_base_rate": 0.5760927082,
+      "random expectation": 28.8046354112,
+      "declines in top 50": 46,
+      "precision_at_50": 0.92,
+      "top-50 lift": 1.5969651878,
+      "average_precision": 0.7255787749,
+      "AP gain": 0.1494860667
+    },
+    {
+      "period": "Mar\u2192Apr",
+      "method": "Random Forest",
+      "decline_base_rate": 0.5760927082,
+      "random expectation": 28.8046354112,
+      "declines in top 50": 45,
+      "precision_at_50": 0.9,
+      "top-50 lift": 1.5622485533,
+      "average_precision": 0.7559016285,
+      "AP gain": 0.1798089203
+    },
+    {
+      "period": "Mar\u2192Apr",
+      "method": "XGBoost",
+      "decline_base_rate": 0.5760927082,
+      "random expectation": 28.8046354112,
+      "declines in top 50": 44,
+      "precision_at_50": 0.88,
+      "top-50 lift": 1.5275319188,
+      "average_precision": 0.7500661455,
+      "AP gain": 0.1739734372
+    },
+    {
+      "period": "Apr\u2192May",
+      "method": "Week 4 rule",
+      "decline_base_rate": 0.5913109043,
+      "random expectation": 29.5655452135,
+      "declines in top 50": 50,
+      "precision_at_50": 1.0,
+      "top-50 lift": 1.6911577189,
+      "average_precision": 0.6959298404,
+      "AP gain": 0.1046189361
+    },
+    {
+      "period": "Apr\u2192May",
+      "method": "Momentum only",
+      "decline_base_rate": 0.5913109043,
+      "random expectation": 29.5655452135,
+      "declines in top 50": 45,
+      "precision_at_50": 0.9,
+      "top-50 lift": 1.522041947,
+      "average_precision": 0.7589381766,
+      "AP gain": 0.1676272723
+    },
+    {
+      "period": "Apr\u2192May",
+      "method": "Logistic Regression",
+      "decline_base_rate": 0.5913109043,
+      "random expectation": 29.5655452135,
+      "declines in top 50": 27,
+      "precision_at_50": 0.54,
+      "top-50 lift": 0.9132251682,
+      "average_precision": 0.674668643,
+      "AP gain": 0.0833577387
+    },
+    {
+      "period": "Apr\u2192May",
+      "method": "Random Forest",
+      "decline_base_rate": 0.5913109043,
+      "random expectation": 29.5655452135,
+      "declines in top 50": 43,
+      "precision_at_50": 0.86,
+      "top-50 lift": 1.4543956382,
+      "average_precision": 0.7530014254,
+      "AP gain": 0.1616905211
+    },
+    {
+      "period": "Apr\u2192May",
+      "method": "XGBoost",
+      "decline_base_rate": 0.5913109043,
+      "random expectation": 29.5655452135,
+      "declines in top 50": 46,
+      "precision_at_50": 0.92,
+      "top-50 lift": 1.5558651013,
+      "average_precision": 0.7591838641,
+      "AP gain": 0.1678729598
+    },
+    {
+      "period": "May\u2192Jun",
+      "method": "Week 4 rule",
+      "decline_base_rate": 0.7133169084,
+      "random expectation": 35.6658454192,
+      "declines in top 50": 50,
+      "precision_at_50": 1.0,
+      "top-50 lift": 1.4019014385,
+      "average_precision": 0.7564639686,
+      "AP gain": 0.0431470602
+    },
+    {
+      "period": "May\u2192Jun",
+      "method": "Momentum only",
+      "decline_base_rate": 0.7133169084,
+      "random expectation": 35.6658454192,
+      "declines in top 50": 50,
+      "precision_at_50": 1.0,
+      "top-50 lift": 1.4019014385,
+      "average_precision": 0.8349942323,
+      "AP gain": 0.1216773239
+    },
+    {
+      "period": "May\u2192Jun",
+      "method": "Logistic Regression",
+      "decline_base_rate": 0.7133169084,
+      "random expectation": 35.6658454192,
+      "declines in top 50": 49,
+      "precision_at_50": 0.98,
+      "top-50 lift": 1.3738634098,
+      "average_precision": 0.8236579472,
+      "AP gain": 0.1103410388
+    },
+    {
+      "period": "May\u2192Jun",
+      "method": "Random Forest",
+      "decline_base_rate": 0.7133169084,
+      "random expectation": 35.6658454192,
+      "declines in top 50": 46,
+      "precision_at_50": 0.92,
+      "top-50 lift": 1.2897493235,
+      "average_precision": 0.8280406635,
+      "AP gain": 0.1147237551
+    },
+    {
+      "period": "May\u2192Jun",
+      "method": "XGBoost",
+      "decline_base_rate": 0.7133169084,
+      "random expectation": 35.6658454192,
+      "declines in top 50": 48,
+      "precision_at_50": 0.96,
+      "top-50 lift": 1.345825381,
+      "average_precision": 0.8296223582,
+      "AP gain": 0.1163054498
+    }
+  ],
+  "summary": [
+    {
+      "method": "Week 4 rule",
+      "declines": 195,
+      "picks": 200,
+      "unknown": 0,
+      "mean_precision_at_50": 0.975,
+      "mean_lift": 2.0384829491,
+      "mean_average_precision": 0.6145678991,
+      "mean_ap_gain": 0.0744004124
+    },
+    {
+      "method": "Momentum only",
+      "declines": 182,
+      "picks": 200,
+      "unknown": 0,
+      "mean_precision_at_50": 0.91,
+      "mean_lift": 1.8808646861,
+      "mean_average_precision": 0.7002622889,
+      "mean_ap_gain": 0.1600948022
+    },
+    {
+      "method": "Logistic Regression",
+      "declines": 135,
+      "picks": 200,
+      "unknown": 0,
+      "mean_precision_at_50": 0.675,
+      "mean_lift": 1.2031982363,
+      "mean_average_precision": 0.6516893656,
+      "mean_ap_gain": 0.1115218789
+    },
+    {
+      "method": "Random Forest",
+      "declines": 168,
+      "picks": 200,
+      "unknown": 1,
+      "mean_precision_at_50": 0.84,
+      "mean_lift": 1.6838509192,
+      "mean_average_precision": 0.692674195,
+      "mean_ap_gain": 0.1525067084
+    },
+    {
+      "method": "XGBoost",
+      "declines": 181,
+      "picks": 200,
+      "unknown": 0,
+      "mean_precision_at_50": 0.905,
+      "mean_lift": 1.8753014603,
+      "mean_average_precision": 0.6935093003,
+      "mean_ap_gain": 0.1533418136
+    }
+  ],
+  "paired_vs_rule": [
+    {
+      "method": "Week 4 rule",
+      "Feb\u2192Mar": 0,
+      "Mar\u2192Apr": 0,
+      "Apr\u2192May": 0,
+      "May\u2192Jun": 0
+    },
+    {
+      "method": "Momentum only",
+      "Feb\u2192Mar": -5,
+      "Mar\u2192Apr": -3,
+      "Apr\u2192May": -5,
+      "May\u2192Jun": 0
+    },
+    {
+      "method": "Logistic Regression",
+      "Feb\u2192Mar": -35,
+      "Mar\u2192Apr": -1,
+      "Apr\u2192May": -23,
+      "May\u2192Jun": -1
+    },
+    {
+      "method": "Random Forest",
+      "Feb\u2192Mar": -14,
+      "Mar\u2192Apr": -2,
+      "Apr\u2192May": -7,
+      "May\u2192Jun": -4
+    },
+    {
+      "method": "XGBoost",
+      "Feb\u2192Mar": -5,
+      "Mar\u2192Apr": -3,
+      "Apr\u2192May": -4,
+      "May\u2192Jun": -2
+    }
+  ],
+  "top50_volume_check": [
+    {
+      "under_500_impressions": false,
+      "picks": 351,
+      "decline_rate": 0.9487179487179487
+    },
+    {
+      "under_500_impressions": true,
+      "picks": 449,
+      "decline_rate": 0.7416481069042317
+    }
+  ],
+  "coverage": [
+    {
+      "period": "Feb\u2192Mar",
+      "ranked_pages": 28476,
+      "labeled_pages": 28473,
+      "unknown_outcomes": 3
+    },
+    {
+      "period": "Mar\u2192Apr",
+      "ranked_pages": 37796,
+      "labeled_pages": 37796,
+      "unknown_outcomes": 0
+    },
+    {
+      "period": "Apr\u2192May",
+      "ranked_pages": 38462,
+      "labeled_pages": 38462,
+      "unknown_outcomes": 0
+    },
+    {
+      "period": "May\u2192Jun",
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "unknown_outcomes": 7
+    }
+  ],
+  "daily_export_cap_check": {
+    "windows_checked": 13,
+    "gsc_daily_row_cap": 50000,
+    "max_client_30d_pages": 32647,
+    "window_with_max_30d_pages": "2026-06-01_2026-06-30",
+    "max_client_avg_daily_active_pages": 26745.5,
+    "window_with_max_avg_daily": "2026-05-02_2026-05-31"
+  },
+  "decline_rates": [
+    {
+      "role": "Train",
+      "period": "Oct\u2192Nov",
+      "decline rate": 0.1349102937
+    },
+    {
+      "role": "Train",
+      "period": "Nov\u2192Dec",
+      "decline rate": 0.2208887248
+    },
+    {
+      "role": "Train",
+      "period": "Dec\u2192Jan",
+      "decline rate": 0.1561755519
+    },
+    {
+      "role": "Train",
+      "period": "Jan\u2192Feb",
+      "decline rate": 0.1431858638
+    },
+    {
+      "role": "Test",
+      "period": "Feb\u2192Mar",
+      "decline rate": 0.2799494258
+    },
+    {
+      "role": "Test",
+      "period": "Mar\u2192Apr",
+      "decline rate": 0.5760927082
+    },
+    {
+      "role": "Test",
+      "period": "Apr\u2192May",
+      "decline rate": 0.5913109043
+    },
+    {
+      "role": "Test",
+      "period": "May\u2192Jun",
+      "decline rate": 0.7133169084
+    }
+  ],
+  "momentum_buckets": [
+    {
+      "bucket": "<= -50%",
+      "n": 10031,
+      "declining_n": 8309,
+      "decline_rate_pct": 82.8332170272
+    },
+    {
+      "bucket": "(-50%, -20%]",
+      "n": 17708,
+      "declining_n": 11815,
+      "decline_rate_pct": 66.7212559295
+    },
+    {
+      "bucket": "(-20%, 0%]",
+      "n": 14286,
+      "declining_n": 8046,
+      "decline_rate_pct": 56.3208735825
+    },
+    {
+      "bucket": "(0%, 20%]",
+      "n": 11884,
+      "declining_n": 5796,
+      "decline_rate_pct": 48.7714574217
+    },
+    {
+      "bucket": "> 20%",
+      "n": 30383,
+      "declining_n": 11897,
+      "decline_rate_pct": 39.1567652964
+    }
+  ],
+  "signal_audit_base_rate": 0.5440967114316898,
+  "split_comparison": [
+    {
+      "split": "Page random (before)",
+      "training_rows": 68147,
+      "test_rows": 69047,
+      "clients_in_both": 24,
+      "mean_monthly_base_rate": 0.209835434382,
+      "mean_monthly_precision_at_50": 0.925,
+      "mean_monthly_average_precision": 0.532613931377
+    },
+    {
+      "split": "Client holdout (after)",
+      "training_rows": 68147,
+      "test_rows": 69047,
+      "clients_in_both": 0,
+      "mean_monthly_base_rate": 0.259283740994,
+      "mean_monthly_precision_at_50": 0.9,
+      "mean_monthly_average_precision": 0.5583591436
+    }
+  ],
+  "deliberately_leaky_score": {
+    "ranked_pages": 39371,
+    "labeled_pages": 39371,
+    "decline_base_rate": 0.7133169083843438,
+    "precision_at_50": 1.0,
+    "average_precision": 1.0
+  },
+  "ablation": [
+    {
+      "inputs": "All five features",
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "decline_base_rate": 0.713316908384,
+      "precision_at_50": 0.96,
+      "average_precision": 0.829622358177
+    },
+    {
+      "inputs": "Without momentum",
+      "ranked_pages": 39378,
+      "labeled_pages": 39371,
+      "decline_base_rate": 0.713316908384,
+      "precision_at_50": 0.7,
+      "average_precision": 0.725222225424
+    }
+  ],
+  "concentration": [
+    {
+      "method": "Week 4 rule",
+      "macro_client_average_precision": 0.6254183566,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 1.0,
+      "top50_without_late_impressions": 50
+    },
+    {
+      "method": "Momentum only",
+      "macro_client_average_precision": 0.7157108905,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 1.0,
+      "top50_without_late_impressions": 50
+    },
+    {
+      "method": "Logistic Regression",
+      "macro_client_average_precision": 0.6938939577,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 0.54,
+      "top50_without_late_impressions": 0
+    },
+    {
+      "method": "Random Forest",
+      "macro_client_average_precision": 0.6936806835,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 0.34,
+      "top50_without_late_impressions": 0
+    },
+    {
+      "method": "XGBoost",
+      "macro_client_average_precision": 0.6842921429,
+      "clients_with_average_precision": 8,
+      "largest_top50_client_share": 0.38,
+      "top50_without_late_impressions": 1
+    }
+  ],
+  "largest_client_share_of_test_pages": 0.381397475299078,
+  "within_client_precision_at_50": [
+    {
+      "client": "Client 01",
+      "labeled_pages": 8626,
+      "decline_base_rate": 0.8190354741,
+      "Week 4 rule": 1.0,
+      "Momentum only": 1.0,
+      "Logistic Regression": 1.0,
+      "Random Forest": 0.96,
+      "XGBoost": 0.98
+    },
+    {
+      "client": "Client 03",
+      "labeled_pages": 979,
+      "decline_base_rate": 0.6353421859,
+      "Week 4 rule": 0.9,
+      "Momentum only": 0.9,
+      "Logistic Regression": 0.9,
+      "Random Forest": 0.9,
+      "XGBoost": 0.9
+    },
+    {
+      "client": "Client 04",
+      "labeled_pages": 13566,
+      "decline_base_rate": 0.7619047619,
+      "Week 4 rule": 1.0,
+      "Momentum only": 0.96,
+      "Logistic Regression": 1.0,
+      "Random Forest": 0.94,
+      "XGBoost": 0.94
+    },
+    {
+      "client": "Client 05",
+      "labeled_pages": 61,
+      "decline_base_rate": 0.5737704918,
+      "Week 4 rule": 0.58,
+      "Momentum only": 0.54,
+      "Logistic Regression": 0.56,
+      "Random Forest": 0.54,
+      "XGBoost": 0.58
+    },
+    {
+      "client": "Client 06",
+      "labeled_pages": 15016,
+      "decline_base_rate": 0.6347229622,
+      "Week 4 rule": 0.92,
+      "Momentum only": 0.96,
+      "Logistic Regression": 0.88,
+      "Random Forest": 0.94,
+      "XGBoost": 0.92
+    },
+    {
+      "client": "Client 08",
+      "labeled_pages": 952,
+      "decline_base_rate": 0.3676470588,
+      "Week 4 rule": 0.26,
+      "Momentum only": 0.58,
+      "Logistic Regression": 0.58,
+      "Random Forest": 0.44,
+      "XGBoost": 0.38
+    },
+    {
+      "client": "Client 09",
+      "labeled_pages": 152,
+      "decline_base_rate": 0.9407894737,
+      "Week 4 rule": 0.98,
+      "Momentum only": 1.0,
+      "Logistic Regression": 1.0,
+      "Random Forest": 1.0,
+      "XGBoost": 1.0
+    }
+  ],
+  "feature_importance": {
+    "impressions_feature_30d": 0.05295834317803383,
+    "clicks_feature_30d": 0.03027450479567051,
+    "ctr_feature_30d_pct": 0.14979514479637146,
+    "weighted_position_feature_30d": 0.1116962730884552,
+    "momentum_pct": 0.6552757620811462
+  },
+  "playbook_batch": {
+    "method": "Filtered momentum",
+    "pages": 50,
+    "observed_declines": 50,
+    "observed_non_declines": 0,
+    "unknown_outcomes": 0,
+    "precision_at_50": 1.0,
+    "largest_client_pages": 50,
+    "pages_without_late_impressions": 50,
+    "same_pages_as_week4_rule": 50
+  },
+  "action_summary": [
+    {
+      "suggested_action": "diagnose_decline",
+      "reason_code": "recent_momentum_loss",
+      "candidate_pages": 6242,
+      "batch_pages": 50
+    },
+    {
+      "suggested_action": "gather_context",
+      "reason_code": "limited_impressions",
+      "candidate_pages": 18909,
+      "batch_pages": 0
+    },
+    {
+      "suggested_action": "monitor",
+      "reason_code": "no_specific_edit_signal",
+      "candidate_pages": 9592,
+      "batch_pages": 0
+    },
+    {
+      "suggested_action": "review_coverage",
+      "reason_code": "stable_mid_position",
+      "candidate_pages": 2513,
+      "batch_pages": 0
+    },
+    {
+      "suggested_action": "review_title_and_snippet",
+      "reason_code": "low_ctr_in_tier",
+      "candidate_pages": 2118,
+      "batch_pages": 0
+    },
+    {
+      "suggested_action": "verify_measurements",
+      "reason_code": "position_below_one",
+      "candidate_pages": 4,
+      "batch_pages": 0
+    }
+  ],
+  "label_check": {
+    "past_line_definition": "momentum below -33.3%: twice the last 15 feature days is already more than 20% below the 30-day total",
+    "further_decline_definition": "next 30 days more than 20% below twice the last 15 feature days",
+    "per_period": [
+      {
+        "period": "February to March",
+        "method": "Random 50 pages (expected)",
+        "past_line": 6.810998735777,
+        "declines": 13.997471288589,
+        "further_declines": 14.612088645383
+      },
+      {
+        "period": "February to March",
+        "method": "Week 4 rule",
+        "past_line": 50.0,
+        "declines": 48.0,
+        "further_declines": 14.0
+      },
+      {
+        "period": "February to March",
+        "method": "Momentum only",
+        "past_line": 50.0,
+        "declines": 43.0,
+        "further_declines": 10.0
+      },
+      {
+        "period": "February to March",
+        "method": "Logistic Regression",
+        "past_line": 49.0,
+        "declines": 13.0,
+        "further_declines": 6.0
+      },
+      {
+        "period": "February to March",
+        "method": "Random Forest",
+        "past_line": 50.0,
+        "declines": 34.0,
+        "further_declines": 10.0
+      },
+      {
+        "period": "February to March",
+        "method": "XGBoost",
+        "past_line": 50.0,
+        "declines": 43.0,
+        "further_declines": 13.0
+      },
+      {
+        "period": "March to April",
+        "method": "Random 50 pages (expected)",
+        "past_line": 12.236744629061,
+        "declines": 28.804635411155,
+        "further_declines": 26.688009313155
+      },
+      {
+        "period": "March to April",
+        "method": "Week 4 rule",
+        "past_line": 50.0,
+        "declines": 47.0,
+        "further_declines": 28.0
+      },
+      {
+        "period": "March to April",
+        "method": "Momentum only",
+        "past_line": 50.0,
+        "declines": 44.0,
+        "further_declines": 13.0
+      },
+      {
+        "period": "March to April",
+        "method": "Logistic Regression",
+        "past_line": 50.0,
+        "declines": 46.0,
+        "further_declines": 33.0
+      },
+      {
+        "period": "March to April",
+        "method": "Random Forest",
+        "past_line": 50.0,
+        "declines": 45.0,
+        "further_declines": 22.0
+      },
+      {
+        "period": "March to April",
+        "method": "XGBoost",
+        "past_line": 50.0,
+        "declines": 44.0,
+        "further_declines": 25.0
+      },
+      {
+        "period": "April to May",
+        "method": "Random 50 pages (expected)",
+        "past_line": 18.321980136238,
+        "declines": 29.565545213457,
+        "further_declines": 23.655816130206
+      },
+      {
+        "period": "April to May",
+        "method": "Week 4 rule",
+        "past_line": 50.0,
+        "declines": 50.0,
+        "further_declines": 13.0
+      },
+      {
+        "period": "April to May",
+        "method": "Momentum only",
+        "past_line": 50.0,
+        "declines": 45.0,
+        "further_declines": 7.0
+      },
+      {
+        "period": "April to May",
+        "method": "Logistic Regression",
+        "past_line": 50.0,
+        "declines": 27.0,
+        "further_declines": 12.0
+      },
+      {
+        "period": "April to May",
+        "method": "Random Forest",
+        "past_line": 50.0,
+        "declines": 43.0,
+        "further_declines": 10.0
+      },
+      {
+        "period": "April to May",
+        "method": "XGBoost",
+        "past_line": 50.0,
+        "declines": 46.0,
+        "further_declines": 16.0
+      },
+      {
+        "period": "May to June",
+        "method": "Random 50 pages (expected)",
+        "past_line": 11.674031184926,
+        "declines": 35.665845419217,
+        "further_declines": 35.245485255645
+      },
+      {
+        "period": "May to June",
+        "method": "Week 4 rule",
+        "past_line": 50.0,
+        "declines": 50.0,
+        "further_declines": 0.0
+      },
+      {
+        "period": "May to June",
+        "method": "Momentum only",
+        "past_line": 50.0,
+        "declines": 50.0,
+        "further_declines": 0.0
+      },
+      {
+        "period": "May to June",
+        "method": "Logistic Regression",
+        "past_line": 49.0,
+        "declines": 49.0,
+        "further_declines": 39.0
+      },
+      {
+        "period": "May to June",
+        "method": "Random Forest",
+        "past_line": 50.0,
+        "declines": 46.0,
+        "further_declines": 29.0
+      },
+      {
+        "period": "May to June",
+        "method": "XGBoost",
+        "past_line": 50.0,
+        "declines": 48.0,
+        "further_declines": 30.0
+      }
+    ],
+    "summary": [
+      {
+        "method": "Random 50 pages (expected)",
+        "past_line": 49.043754686003,
+        "declines": 108.033497332418,
+        "further_declines": 100.20139934439
+      },
+      {
+        "method": "Week 4 rule",
+        "past_line": 200.0,
+        "declines": 195.0,
+        "further_declines": 55.0
+      },
+      {
+        "method": "Momentum only",
+        "past_line": 200.0,
+        "declines": 182.0,
+        "further_declines": 30.0
+      },
+      {
+        "method": "Logistic Regression",
+        "past_line": 198.0,
+        "declines": 135.0,
+        "further_declines": 90.0
+      },
+      {
+        "method": "Random Forest",
+        "past_line": 200.0,
+        "declines": 168.0,
+        "further_declines": 71.0
+      },
+      {
+        "method": "XGBoost",
+        "past_line": 200.0,
+        "declines": 181.0,
+        "further_declines": 84.0
+      }
+    ],
+    "further_decline_rate": {
+      "other pages": 0.5237255084037515,
+      "past the line": 0.4955783807535977
+    }
+  },
+  "repeated_splits": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "main_seed": 7,
+    "totals": [
+      {
+        "seed": 0,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 139,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 179,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 166,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 179,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 181,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 131,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 162,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 159,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 137,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 162,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 137,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 165,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 179,
+        "picks": 200
+      },
+      {
+        "seed": 0,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 182,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 154,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 152,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 160,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 161,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 168,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 153,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 168,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 159,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 145,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 158,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 1,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 158,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 171,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 181,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 185,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 154,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 161,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 162,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 160,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 164,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 163,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 180,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 2,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 182,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 126,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 181,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 180,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 181,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 184,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 135,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 171,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 167,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 168,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 170,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 116,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 171,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 181,
+        "picks": 200
+      },
+      {
+        "seed": 3,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 183,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 126,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 183,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 184,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 183,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 196,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 117,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 160,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 151,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 176,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 170,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 109,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 164,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 160,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 183,
+        "picks": 200
+      },
+      {
+        "seed": 4,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 191,
+        "picks": 200
+      },
+      {
+        "seed": 5,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 143,
+        "picks": 169
+      },
+      {
+        "seed": 5,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 146,
+        "picks": 169
+      },
+      {
+        "seed": 5,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 149,
+        "picks": 169
+      },
+      {
+        "seed": 5,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 146,
+        "picks": 169
+      },
+      {
+        "seed": 5,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 149,
+        "picks": 169
+      },
+      {
+        "seed": 5,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 139,
+        "picks": 193
+      },
+      {
+        "seed": 5,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 144,
+        "picks": 193
+      },
+      {
+        "seed": 5,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 142,
+        "picks": 193
+      },
+      {
+        "seed": 5,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 109,
+        "picks": 193
+      },
+      {
+        "seed": 5,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 143,
+        "picks": 193
+      },
+      {
+        "seed": 5,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 5,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 5,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 179,
+        "picks": 200
+      },
+      {
+        "seed": 5,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 164,
+        "picks": 200
+      },
+      {
+        "seed": 5,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 183,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 109,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 174,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 132,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 147,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 143,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 139,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 99,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 162,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 141,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 6,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 160,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 157,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 195,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 192,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 195,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 193,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 148,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 175,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 135,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 182,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 168,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 195,
+        "picks": 200
+      },
+      {
+        "seed": 7,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 181,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 142,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 173,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 169,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 173,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 169,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 138,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 162,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 153,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 165,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 141,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 180,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 172,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 173,
+        "picks": 200
+      },
+      {
+        "seed": 8,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 171,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 182,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 131,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 163,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 154,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 137,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 157,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 144,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 165,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 9,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 183,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 158,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 164,
+        "picks": 191
+      },
+      {
+        "seed": 10,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 149,
+        "picks": 191
+      },
+      {
+        "seed": 10,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 147,
+        "picks": 191
+      },
+      {
+        "seed": 10,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 151,
+        "picks": 191
+      },
+      {
+        "seed": 10,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 154,
+        "picks": 191
+      },
+      {
+        "seed": 10,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 164,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 165,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 162,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 155,
+        "picks": 200
+      },
+      {
+        "seed": 10,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 167,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 150,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 176,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 191,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 176,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 188,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 139,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 176,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 179,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 168,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 177,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 151,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 180,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 185,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 176,
+        "picks": 200
+      },
+      {
+        "seed": 11,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 188,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 151,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 195,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 185,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 195,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 193,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 142,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 164,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 152,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 169,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 167,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 137,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 180,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 176,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 195,
+        "picks": 200
+      },
+      {
+        "seed": 12,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 193,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 149,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 185,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 169,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 185,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 180,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 138,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 165,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 147,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 160,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 158,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 137,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 162,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 185,
+        "picks": 200
+      },
+      {
+        "seed": 13,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 179,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 170,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 193,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 189,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 193,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 193,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 163,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 171,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 171,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 182,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 171,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 140,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 188,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 193,
+        "picks": 200
+      },
+      {
+        "seed": 14,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 192,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 150,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 179,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 170,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 179,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 178,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 159,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 163,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 160,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 170,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 164,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 140,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 176,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 179,
+        "picks": 200
+      },
+      {
+        "seed": 15,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 176,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 130,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 189,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 193,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 189,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 197,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 124,
+        "picks": 199
+      },
+      {
+        "seed": 16,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 161,
+        "picks": 199
+      },
+      {
+        "seed": 16,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 155,
+        "picks": 199
+      },
+      {
+        "seed": 16,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 173,
+        "picks": 199
+      },
+      {
+        "seed": 16,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 167,
+        "picks": 199
+      },
+      {
+        "seed": 16,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 112,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 187,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 171,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 189,
+        "picks": 200
+      },
+      {
+        "seed": 16,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 193,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 145,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 132,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 130,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 133,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 132,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 153,
+        "picks": 199
+      },
+      {
+        "seed": 17,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 147,
+        "picks": 199
+      },
+      {
+        "seed": 17,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 135,
+        "picks": 199
+      },
+      {
+        "seed": 17,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 135,
+        "picks": 199
+      },
+      {
+        "seed": 17,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 138,
+        "picks": 199
+      },
+      {
+        "seed": 17,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 167,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 148,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 144,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 133,
+        "picks": 200
+      },
+      {
+        "seed": 17,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 150,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 157,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 164,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 165,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 163,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 154,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 169,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 164,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 159,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 161,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 18,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 166,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Common 500 floor",
+        "method": "Logistic Regression",
+        "hits": 150,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Common 500 floor",
+        "method": "Momentum only",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Common 500 floor",
+        "method": "Random Forest",
+        "hits": 163,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Common 500 floor",
+        "method": "Week 4 rule",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Common 500 floor",
+        "method": "XGBoost",
+        "hits": 165,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Max 10 per client",
+        "method": "Logistic Regression",
+        "hits": 142,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Max 10 per client",
+        "method": "Momentum only",
+        "hits": 165,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Max 10 per client",
+        "method": "Random Forest",
+        "hits": 164,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Max 10 per client",
+        "method": "Week 4 rule",
+        "hits": 169,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Max 10 per client",
+        "method": "XGBoost",
+        "hits": 163,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Original",
+        "method": "Logistic Regression",
+        "hits": 135,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Original",
+        "method": "Momentum only",
+        "hits": 167,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Original",
+        "method": "Random Forest",
+        "hits": 168,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Original",
+        "method": "Week 4 rule",
+        "hits": 156,
+        "picks": 200
+      },
+      {
+        "seed": 19,
+        "policy": "Original",
+        "method": "XGBoost",
+        "hits": 168,
+        "picks": 200
+      }
+    ],
+    "gaps": [
+      {
+        "comparison": "XGBoost minus momentum only",
+        "main_split": -1,
+        "median": 6.0,
+        "lowest": -3,
+        "highest": 27,
+        "first_ahead": 16,
+        "tied": 1,
+        "second_ahead": 3
+      },
+      {
+        "comparison": "Week 4 rule minus momentum only",
+        "main_split": 13,
+        "median": 5.0,
+        "lowest": -15,
+        "highest": 23,
+        "first_ahead": 12,
+        "tied": 1,
+        "second_ahead": 7
+      },
+      {
+        "comparison": "XGBoost minus Week 4 rule",
+        "main_split": -14,
+        "median": 4.0,
+        "lowest": -18,
+        "highest": 19,
+        "first_ahead": 14,
+        "tied": 0,
+        "second_ahead": 6
+      },
+      {
+        "comparison": "XGBoost minus momentum, both with the 500 floor",
+        "main_split": -2,
+        "median": 0.5,
+        "lowest": -5,
+        "highest": 13,
+        "first_ahead": 10,
+        "tied": 3,
+        "second_ahead": 7
+      },
+      {
+        "comparison": "Random Forest minus momentum, both with the 500 floor",
+        "main_split": -3,
+        "median": -1.5,
+        "lowest": -16,
+        "highest": 15,
+        "first_ahead": 6,
+        "tied": 2,
+        "second_ahead": 12
+      },
+      {
+        "comparison": "Logistic Regression minus momentum, both with the 500 floor",
+        "main_split": -38,
+        "median": -27.5,
+        "lowest": -69,
+        "highest": 13,
+        "first_ahead": 2,
+        "tied": 2,
+        "second_ahead": 16
+      },
+      {
+        "comparison": "XGBoost minus Week 4 rule, both capped at 10 per client",
+        "main_split": 1,
+        "median": 3.0,
+        "lowest": -11,
+        "highest": 34,
+        "first_ahead": 13,
+        "tied": 0,
+        "second_ahead": 7
+      }
+    ],
+    "mean_ap_gap_xgboost_minus_momentum": {
+      "median": -0.012354435866627433,
+      "lowest": -0.053222307940466784,
+      "highest": 0.0034164930157353224,
+      "xgboost_higher": 2
+    },
+    "mean_ap_gap_xgboost_minus_momentum_500_floor": {
+      "median": -0.010211515606646793,
+      "lowest": -0.04211712678878243,
+      "highest": 0.00718763355888119,
+      "xgboost_higher": 4,
+      "main_split": {
+        "XGBoost": 0.7139570070371644,
+        "Momentum only": 0.7122906633400766
+      }
+    },
+    "floor_momentum_same_pages_as_rule": {
+      "split_periods": 80,
+      "all_50_shared": 78,
+      "fewest_shared": 19
+    },
+    "short_queues": 25
+  },
+  "figures": [
+    "docs/figures/fig1_momentum_signal.png",
+    "docs/figures/fig2_study_design.png",
+    "docs/figures/fig3_top50_declines.png",
+    "docs/figures/fig4_full_ranking_gain.png",
+    "docs/figures/fig5_split_check.png"
+  ]
+}

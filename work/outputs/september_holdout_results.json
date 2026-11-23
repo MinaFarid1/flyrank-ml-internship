@@ -1,0 +1,38 @@
+{
+  "Filtered momentum": {
+    "pool": 3526,
+    "pool_clients": 2,
+    "known": 3276,
+    "pool_declines": 1226,
+    "picks": 50,
+    "hits": 24,
+    "unknown": 21,
+    "clients": 2,
+    "largest_client": 36,
+    "overlap": 50
+  },
+  "Week 4": {
+    "pool": 4622,
+    "pool_clients": 3,
+    "known": 3877,
+    "pool_declines": 1395,
+    "picks": 50,
+    "hits": 24,
+    "unknown": 21,
+    "clients": 2,
+    "largest_client": 36,
+    "overlap": 50
+  },
+  "Plain momentum": {
+    "pool": 4622,
+    "pool_clients": 3,
+    "known": 3877,
+    "pool_declines": 1395,
+    "picks": 50,
+    "hits": 13,
+    "unknown": 33,
+    "clients": 2,
+    "largest_client": 39,
+    "overlap": 31
+  }
+}

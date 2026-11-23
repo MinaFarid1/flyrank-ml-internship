@@ -1,7 +1,7 @@
 {
-  "recommended_method": "Week 4 rule",
-  "recommendation_basis": "Highest or tied-highest Precision@50 in all four test periods with no model to fit; prospective pilot still needed",
-  "priority_score": "Loss size for pages with at least 500 impressions and momentum at or below -20%; other pages score 0; impressions break ties",
+  "recommended_method": "Filtered momentum",
+  "recommendation_basis": "Same top 50 as the Week 4 rule in all four Week 5 tests (195 declines in 200 picks); about even with XGBoost under the same floor across 20 Week 6 client splits; no model to fit; prospective pilot still needed",
+  "priority_score": "Loss size for pages with at least 500 impressions; pages under 500 impressions follow; impressions break ties",
   "learned_model_audited": "XGBoost",
   "feature_window": [
     "2026-05-02",
@@ -17,14 +17,15 @@
   "fixed_holdout_metrics_source": "w05_model_comparison_metrics.json#fixed_holdouts",
   "validation_source": "w06_later_period_metrics.json",
   "batch_evaluation": {
-    "method": "Week 4 rule",
+    "method": "Filtered momentum",
     "pages": 50,
     "observed_declines": 50,
     "observed_non_declines": 0,
     "unknown_outcomes": 0,
     "precision_at_50": 1.0,
     "largest_client_pages": 50,
-    "pages_without_late_impressions": 50
+    "pages_without_late_impressions": 50,
+    "same_pages_as_week4_rule": 50
   },
   "action_summary": [
     {

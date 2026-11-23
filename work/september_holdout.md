@@ -1,0 +1,7 @@
+# Earlier-month test: September 2025
+
+Fixed before opening the September outcomes. September is the latest full calendar month before the first training window (October 2). The recorded study windows, audit notebooks and development scripts contain no August/September performance evaluation. Do not search for another month based on the result.
+
+Use August 2-31 features and September 1-30 outcomes; keep the original nine held-out clients where eligible. Use the original coverage checks, five valid signals, at least 100 impressions and positive first-half impressions. Primary queue: require 500 impressions and rank percentage loss descending. Compare with the Week 4 score (500 impressions and at least 20% loss, otherwise score zero) and plain momentum on the original eligible pool. Break ties by impressions descending, then ascending client and page keys. No training, client cap or tuning. The trained models used later data and are outside this rule-only check.
+
+Save each ordered pool before opening September data. Select up to 50; if fewer qualify, report the shortfall and do not substitute another month. Keep unknown outcomes in place. Count a decline when September impressions are strictly below 80% of August impressions. Report confirmed hits/picks, unknowns, overlap, client concentration and each known-outcome pool's decline rate. This tests transfer to a separate historical period, not prospective deployment.

@@ -1,0 +1,47 @@
+{
+  "Filtered momentum": {
+    "hits": 45,
+    "picks": 50,
+    "pool_hits": 1473,
+    "pool": 3526,
+    "incomplete": 21,
+    "missing_days": [
+      1,
+      13
+    ],
+    "observed_pct": [
+      10.4,
+      60.5
+    ]
+  },
+  "Week 4": {
+    "hits": 45,
+    "picks": 50,
+    "pool_hits": 2076,
+    "pool": 4622,
+    "incomplete": 21,
+    "missing_days": [
+      1,
+      13
+    ],
+    "observed_pct": [
+      10.4,
+      60.5
+    ]
+  },
+  "Plain momentum": {
+    "hits": 45,
+    "picks": 50,
+    "pool_hits": 2076,
+    "pool": 4622,
+    "incomplete": 33,
+    "missing_days": [
+      1,
+      19
+    ],
+    "observed_pct": [
+      10.4,
+      97.2
+    ]
+  }
+}

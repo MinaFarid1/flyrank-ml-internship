@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do learned models choose better pages to review than a simple momentum rule? | Mina Awad</title>
+<meta name="description" content="A time-forward, client-held-out test on real search data: three learned models against two transparent rules for a 50-page monthly decline-review queue, repeated over 20 client splits.">
+<meta name="author" content="Mina Awad">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Do learned models choose better pages to review than a simple momentum rule?">
+<meta property="og:description" content="Three learned models vs two transparent rules for a 50-page decline-review queue, tested on four later periods with held-out clients.">
+<meta property="og:image" content="https://minafarid1.github.io/flyrank-ml-internship/figures/fig3_top50_declines.png">
+<meta property="og:url" content="https://minafarid1.github.io/flyrank-ml-internship/">
+<link rel="canonical" href="https://minafarid1.github.io/flyrank-ml-internship/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232a78d6'/%3E%3Cpath d='M3 12h2V7H3zm4 0h2V4H7zm4 0h2V9h-2z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
+<style>
+  :root {
+    --page: #fcfcfb;
+    --panel: #f3f2ee;
+    --ink: #1b1b1a;
+    --ink-2: #52514e;
+    --rule: #e1e0d9;
+    --link: #1c5cab;
+    --accent: #2a78d6;
+    --text-width: 44rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--page);
+    line-height: 1.6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-size: 1.0625rem; }
+  a { color: var(--link); text-underline-offset: 0.15em; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem 1rem; z-index: 10; }
+
+  header.paper-head { border-bottom: 1px solid var(--rule); padding: 3.5rem 1.25rem 2rem; }
+  .head-inner { max-width: 60rem; margin: 0 auto; }
+  .kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--ink-2); margin: 0 0 0.75rem; }
+  h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.15; margin: 0 0 0.9rem; letter-spacing: -0.01em; }
+  .subtitle { font-size: 1.2rem; color: var(--ink-2); margin: 0 0 1.5rem; max-width: 46rem; }
+  .byline { display: flex; flex-wrap: wrap; gap: 0.4rem 2.5rem; font-size: 0.95rem; }
+  .byline div span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+
+  .layout { display: grid; grid-template-columns: minmax(0, var(--text-width)); justify-content: center; gap: 3rem; padding: 0 1.25rem 4rem; }
+  @media (min-width: 1180px) {
+    .layout { grid-template-columns: 13rem minmax(0, var(--text-width)); }
+    nav.toc { position: sticky; top: 1.5rem; align-self: start; margin-top: 2.5rem; }
+  }
+  nav.toc { font-size: 0.9rem; border-left: 2px solid var(--rule); padding-left: 1rem; }
+  nav.toc h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin: 0 0 0.5rem; }
+  nav.toc ol { list-style: none; padding: 0; margin: 0; }
+  nav.toc li { margin: 0.3rem 0; }
+  nav.toc a { color: var(--ink-2); text-decoration: none; }
+  nav.toc a:hover { color: var(--link); text-decoration: underline; }
+  @media (max-width: 1179px) { nav.toc { display: none; } }
+  .toc-inline { border: 1px solid var(--rule); border-radius: 6px; background: #fff; padding: 0.6rem 1rem; margin: 1.5rem 0 0; }
+  .toc-inline ol { margin: 0.5rem 0 0.25rem; padding-left: 1.25rem; }
+  .toc-inline li { margin: 0.25rem 0; }
+  @media (min-width: 1180px) { .toc-inline { display: none; } }
+
+  main h2 { font-size: 1.55rem; line-height: 1.25; margin: 3rem 0 0.75rem; padding-top: 0.5rem; }
+  main h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+  main p, main li { max-width: var(--text-width); }
+  .abstract { background: var(--panel); border-left: 4px solid var(--accent); padding: 1.25rem 1.5rem; margin: 2.5rem 0 0; }
+  .abstract h2 { margin: 0 0 0.5rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); padding: 0; }
+  .abstract p { margin: 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.75rem; margin: 1.75rem 0 0; }
+  .stat { border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; background: #fff; }
+  .stat strong { display: block; font-size: 1.55rem; line-height: 1.2; }
+  .stat span { font-size: 0.85rem; color: var(--ink-2); line-height: 1.4; display: block; margin-top: 0.3rem; }
+
+  figure { margin: 2rem 0; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #fcfcfb; }
+  figcaption { font-size: 0.92rem; color: var(--ink-2); margin-top: 0.6rem; }
+  figcaption b { color: var(--ink); }
+
+  figure.tbl { margin: 1.5rem 0 1.75rem; }
+  figure.tbl figcaption { margin: 0 0 0.5rem; }
+  .table-wrap { overflow-x: auto; margin: 0; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+  table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  table.compact { min-width: 0; }
+  th, td { padding: 0.45rem 0.6rem; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  td.num { white-space: nowrap; }
+  th { font-weight: 600; background: var(--panel); }
+  td.num, th.num { text-align: right; }
+  tr.highlight td { background: #eef4fc; }
+
+  @media (min-width: 1320px) {
+    main figure { margin-right: -9rem; }
+  }
+  details { margin: 1rem 0; }
+  summary { cursor: pointer; color: var(--link); }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.88em; background: var(--panel); padding: 0.05em 0.3em; border-radius: 3px; }
+  pre { background: var(--panel); padding: 1rem; overflow-x: auto; border-radius: 4px; font-size: 0.85rem; line-height: 1.5; }
+  :not(pre) > code { overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; }
+  .callout { border: 1px solid var(--rule); background: #fff; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  .callout p { margin: 0.25rem 0; }
+  ol.refs { font-size: 0.92rem; padding-left: 1.5rem; }
+  ol.refs li { margin: 0.45rem 0; }
+  footer { border-top: 1px solid var(--rule); padding: 2rem 1.25rem 3rem; font-size: 0.9rem; color: var(--ink-2); }
+  footer .inner { max-width: 60rem; margin: 0 auto; }
+  @media print {
+    nav.toc, .skip { display: none; }
+    .layout { display: block; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the paper</a>
+
+<header class="paper-head">
+  <div class="head-inner">
+    <p class="kicker">Research paper · FlyRank ML Internship capstone</p>
+    <h1>Do learned models choose better pages to review than a simple momentum rule?</h1>
+    <p class="subtitle">A time-forward test with held-out clients, on real search data, for a 50-page monthly decline-review queue.</p>
+    <div class="byline">
+      <div><span>Author</span>Mina Awad</div>
+      <div><span>Program</span>FlyRank ML Internship, 2026</div>
+      <div><span>Published</span>November 2026</div>
+      <div><span>Code &amp; notebooks</span><a href="https://github.com/MinaFarid1/flyrank-ml-internship">GitHub repository</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#introduction">1. Introduction</a></li>
+      <li><a href="#data">2. Data</a></li>
+      <li><a href="#methodology">3. Methodology</a></li>
+      <li><a href="#results">4. Results</a></li>
+      <li><a href="#limitations">5. Limitations &amp; honest framing</a></li>
+      <li><a href="#recommendations">6. Ranked recommendations</a></li>
+      <li><a href="#reproducibility">7. Reproducibility</a></li>
+      <li><a href="#references">8. References</a></li>
+      <li><a href="#acknowledgments">9. Acknowledgments &amp; data credit</a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <section class="abstract" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>An editor can review about 50 falling pages a month, and I tested whether trained models choose them better than two simple momentum rules. Using 78.8 million daily Search Console rows, I trained three models on October 2025 to February 2026, froze them and ranked pages from held-out clients in four later months, repeating the client split 20 times. In the main split, which includes the rule's design month, the threshold rule found 195 declines in 200 picks and XGBoost 181; across 20 splits, XGBoost usually found a few more than the rule (median +4) and about as many as momentum when both used a 500-impression minimum. Nearly every pick had already lost enough impressions to count as a decline if it stayed flat, so these lists mainly find pages that stay down. Editors can start with momentum and a 500-impression minimum, which needs no model, and test XGBoost beside it only if the team can maintain one.</p>
+    </section>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><strong>195 / 200</strong><span>declines found by the threshold rule in the main split, including the month used to design it</span></div>
+      <div class="stat" role="listitem"><strong>14 of 20</strong><span>client splits where XGBoost found more declines than the threshold rule (median +4 per 200 picks)</span></div>
+      <div class="stat" role="listitem"><strong>+0.5</strong><span>median XGBoost gain over momentum when both use the 500-impression minimum (declines per 200 picks)</span></div>
+      <div class="stat" role="listitem"><strong>99–100%</strong><span>of each method's picks had already dropped past the decline line when ranked (random picks: 25%)</span></div>
+    </div>
+
+    <details class="toc-inline">
+      <summary>Contents</summary>
+      <ol>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#introduction">1. Introduction</a></li>
+        <li><a href="#data">2. Data</a></li>
+        <li><a href="#methodology">3. Methodology</a></li>
+        <li><a href="#results">4. Results</a></li>
+        <li><a href="#limitations">5. Limitations &amp; honest framing</a></li>
+        <li><a href="#recommendations">6. Ranked recommendations</a></li>
+        <li><a href="#reproducibility">7. Reproducibility</a></li>
+        <li><a href="#references">8. References</a></li>
+        <li><a href="#acknowledgments">9. Acknowledgments &amp; data credit</a></li>
+      </ol>
+    </details>
+
+    <section id="introduction">
+      <h2>1. Introduction</h2>
+      <p>Picture an editor at the start of June. Thousands of pages lost search impressions in May, and there is time to look closely at about 50 of them this month. Which 50 should come first?</p>
+      <p>A wrong pick has a cost. A false alarm wastes an hour of review and can prompt an edit nobody needed. A missed decline gets attention a month late. Even a correct pick only tells the editor where to look; a person still has to work out why the page declined and whether any change would help.</p>
+      <p>The obvious rule is to start with the pages that are already falling fastest. Machine learning could do better by combining that trend with volume, click-through rate and position. Or it could add complexity without adding value. This paper tests that question directly:</p>
+      <div class="callout">
+        <p><b>Research question.</b> Do learned models improve a 50-page decline-review queue compared with simple momentum rules?</p>
+      </div>
+      <p>In short, momentum with a 500-impression minimum picked the same pages as the threshold rule, and across 20 client splits XGBoost found about as many declines when it used the same minimum. Nearly every pick had already dropped when it was ranked, so the comparison is about finding pages that stay down; teams that share review time across clients also need an allocation rule (see Results).</p>
+      <p><b>Related work.</b> Choosing pages to review is a top-k ranking problem, so I score each list with precision at a fixed cut-off and average precision [5]. Holding out whole clients and testing forward in time follow standard advice for data with repeated units and time structure [6], and the leakage checks follow common practice for catching future information in features [3]. Industry reports, including FlyRank's <em>State of AI-Driven SEO</em> [1], describe observed links between page freshness and search performance; this study asks a narrower, testable question about which pages to review first.</p>
+    </section>
+
+    <section id="data">
+      <h2>2. Data</h2>
+      <p><b>Release.</b> FlyRank ML Internship warehouse release <code>v20260703</code> (build <code>flyrank_pseudonymized_warehouse_release_v20260703</code>), published on Hugging Face as a gated dataset. I used one table, <code>fact_content_daily_performance</code>: 78.8 million daily rows, one per pseudonymized client, content item and day, from 27 January 2025 to 30 June 2026.</p>
+      <p><b>Fields used.</b> Daily Search Console impressions, clicks and position sums, plus the flag that says whether Search Console data exists for that day. Client and content IDs are pseudonyms. I used them only to join rows and to keep clients apart in the split; they were never model inputs.</p>
+      <p><b>How days are counted.</b> In the main study windows (October 2025 onward), the warehouse stores zero-impression rows with the Search Console flag off. Such a day counts as <em>zero impressions</em> when at least one of the client's pages has data that day. If none does, the client's tracking was off and the day is missing.</p>
+      <p><b>Windows.</b> Every example pairs a 30-day feature window with the 30 days that follow it. Four pairs from October 2025 to February 2026 train the models. Four later pairs evaluate the frozen models. For the rule, March→April is the development period; only the May and June outcomes follow it.</p>
+
+      <figure class="tbl">
+        <figcaption>Table 1. Training and test windows. Training pages have a known outcome. Test pages are every feature-eligible page of the 9 held-out clients, ranked before outcomes; a few have an unknown outcome because outcome coverage was incomplete (three had fewer than 30 source days; seven had untracked days).</figcaption>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Period</th><th>Feature window</th><th>Outcome window</th><th class="num">Pages</th><th class="num">Unknown outcome</th><th class="num">Decline rate</th></tr></thead>
+          <tbody>
+            <tr><td>Train</td><td>Oct→Nov</td><td>Oct 2–31, 2025</td><td>Nov 1–30, 2025</td><td class="num">9,977</td><td class="num">–</td><td class="num">13.5%</td></tr>
+            <tr><td>Train</td><td>Nov→Dec</td><td>Nov 2 – Dec 1, 2025</td><td>Dec 2–31, 2025</td><td class="num">16,248</td><td class="num">–</td><td class="num">22.1%</td></tr>
+            <tr><td>Train</td><td>Dec→Jan</td><td>Dec 2–31, 2025</td><td>Jan 1–30, 2026</td><td class="num">18,889</td><td class="num">–</td><td class="num">15.6%</td></tr>
+            <tr><td>Train</td><td>Jan→Feb</td><td>Dec 31, 2025 – Jan 29, 2026</td><td>Jan 30 – Feb 28, 2026</td><td class="num">23,033</td><td class="num">–</td><td class="num">14.3%</td></tr>
+            <tr><td>Test</td><td>Feb→Mar</td><td>Jan 31 – Mar 1, 2026</td><td>Mar 2–31, 2026</td><td class="num">28,476</td><td class="num">3</td><td class="num">28.0%</td></tr>
+            <tr><td>Model test / rule development</td><td>Mar→Apr</td><td>Mar 2–31, 2026</td><td>Apr 1–30, 2026</td><td class="num">37,796</td><td class="num">0</td><td class="num">57.6%</td></tr>
+            <tr><td>Test</td><td>Apr→May</td><td>Apr 2 – May 1, 2026</td><td>May 2–31, 2026</td><td class="num">38,462</td><td class="num">0</td><td class="num">59.1%</td></tr>
+            <tr><td>Test</td><td>May→Jun</td><td>May 2–31, 2026</td><td>Jun 1–30, 2026</td><td class="num">39,378</td><td class="num">7</td><td class="num">71.3%</td></tr>
+          </tbody>
+        </table>
+      </div></figure>
+
+      <h3>What I excluded, and why</h3>
+      <ul>
+        <li><b>Clients outside the fixed split.</b> I kept the 35-client March→April split fixed rather than adding clients from earlier months. Of 87,163 otherwise eligible labeled page-windows outside the nine held-out clients, 19,016 (21.8%) came from clients outside the split: 11,065 from four clients in Dec→Jan and 7,951 from one in Jan→Feb. None were excluded for this reason in the first two periods. The models trained on the remaining 68,147 page-windows from 17 clients. A page can count in more than one period.</li>
+        <li><b>GA4 engagement fields.</b> Many clients lack them, and days without GA4 data are stored as zeros that would look like real zero engagement.</li>
+        <li><b>Thin or untracked pages.</b> Pages with fewer than 100 impressions in the feature window, or without 30 observed days (days with impressions or tracked zero days), carry too little evidence to rank or fall in a tracking gap.</li>
+        <li><b>Pages with no impressions in the first 15 feature days.</b> Momentum is undefined for them.</li>
+        <li><b>Repeated daily rows.</b> Matching repeats count once; a day with conflicting values counts as missing.</li>
+      </ul>
+      <p>No test page is removed because of its outcome. Every method ranks all feature-eligible test pages before outcomes are attached. Only 10 test pages across the four periods have an unknown outcome; they keep their place in every ranking and count as not confirmed.</p>
+      <p><b>Public safety.</b> This page reports aggregates only. It contains no client names, domains, URLs, page titles or search queries. Clients appear only as numbered aliases, and page-level scores stay in local files that are excluded from the repository.</p>
+    </section>
+
+    <section id="methodology">
+      <h2>3. Methodology</h2>
+      <h3>Assumptions</h3>
+      <ol>
+        <li>Search Console data for a date is complete when the ranking is made. The release has report dates but no arrival or backfill history, so this cannot be checked.</li>
+        <li>A day without Search Console data, while the client's tracking is active, means zero impressions. The primary analysis counts a zero only if a row is present with the flag off and zero metrics. The September sensitivity check also counts absent rows on active client-days as zeros. Tracking outages are not recorded, so they are inferred from the client's other pages.</li>
+        <li>The team can review about 50 pages a month.</li>
+        <li>A future impression decline is a reason to review a page. It says nothing about whether an edit would help.</li>
+      </ol>
+
+      <h3>Label and features</h3>
+      <p><b>Label.</b> A page is <em>declining</em> (label 1) when its impressions in the 30-day outcome window are more than 20% below its impressions in the 30-day feature window; otherwise 0. A page whose impressions fall to zero keeps its label.</p>
+      <p><b>What the label rewards.</b> The label compares two 30-day totals, so it also counts a drop that started inside the feature window. If a page stays at the level of its last 15 feature days, its next 30 days equal twice that late total. That is already more than 20% below the 30-day total whenever momentum is below about −33%, so the page counts as a decline without falling any further. I call such a page <em>past the line</em> when it is ranked; Results counts how many picks were.</p>
+      <figure class="tbl">
+        <figcaption>Table 2. The five features. All of them use only the feature window, so they are known on the day the ranking is made.</figcaption>
+        <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>Feature</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td>Impressions</td><td>Total Search Console impressions in the 30-day feature window; zero days add 0</td></tr>
+            <tr><td>Clicks</td><td>Total clicks in the same window</td></tr>
+            <tr><td>CTR</td><td>Clicks ÷ impressions</td></tr>
+            <tr><td>Average position</td><td>Impression-weighted average position</td></tr>
+            <tr><td>Momentum</td><td>% change in impressions from the first 15 feature days to the last 15</td></tr>
+          </tbody>
+        </table>
+      </div></figure>
+
+      <h3>Baselines and models</h3>
+      <ul>
+        <li><b>Threshold rule</b> (no training; the “Week 4 rule” in the notebooks): pages with at least 500 impressions and momentum of −20% or lower, ranked by the size of the loss; other pages score zero.</li>
+        <li><b>Plain momentum</b> (no training; “momentum only” in the notebooks): every eligible page ranked by momentum, biggest loss first; impressions break ties.</li>
+        <li><b>Filtered momentum</b> (no training): plain momentum among pages with at least 500 impressions. It appears in the queue comparison and is the recommended queue.</li>
+        <li><b>Logistic Regression and Random Forest</b> from scikit-learn [7] <b>and XGBoost</b> [4], with fixed settings, seed 7 and no hyperparameter search. Counts use <code>log1p</code>, and momentum gains are capped at 200%.</li>
+      </ul>
+      <p>Momentum earned its place as the baseline to beat. In an earlier exploratory audit of March→April 2026, the decline rate fell steadily from the pages losing the most impressions to the pages gaining the most (Figure 1).</p>
+      <figure>
+        <a href="figures/fig1_momentum_signal.png"><img src="figures/fig1_momentum_signal.png" alt="Bar chart: the next-month decline rate is 83% for pages that lost at least half their impressions within March, 67% for losses of 20 to 50%, 56% for small losses, 49% for gains up to 20% and 39% for gains above 20%. The overall rate is 54%." width="1495" height="936" loading="lazy"></a>
+        <figcaption><b>Figure 1. Pages already losing impressions declined more often the next month.</b> April decline rate by impression change inside the March feature window, all 84,292 eligible pages (exploratory, March→April 2026, before the final test design). Losses of 50% or more were followed by decline 83% of the time, against 39% for gains above 20% (about 2.1×). An association, not a cause.</figcaption>
+      </figure>
+
+      <h3>Validation design</h3>
+      <ul>
+        <li><b>Clients kept apart.</b> A grouped split of the 35 clients in the March→April table (25% of clients, seed 7) holds out 9 clients. The learned models use none of those clients’ pages for fitting, preprocessing or model selection. Cohort membership depends on later data availability, so the comparison describes clients represented in March→April.</li>
+        <li><b>Time forward.</b> Each model trains once on the four October–February pairs (68,147 labeled page windows from 17 clients) and stays frozen for four later test periods (Figure 2). Training outcomes end on 28 February; the first test outcome window starts on 2 March.</li>
+        <li><b>Model selection on training data only.</b> Three-fold cross-validation, grouped by client, picks the model with the best mean Precision@50 over 12 fold-period scores [6]. XGBoost (0.717) edged out Random Forest (0.682); Logistic Regression scored 0.595. All three models appear in every result.</li>
+        <li><b>Frozen rankings.</b> In each test period, every method ranks all feature-eligible test pages before any outcome is attached. Nothing is removed or replaced afterwards.</li>
+        <li><b>Other client splits.</b> The whole comparison was repeated with 20 client splits (seeds 0–19, which include the main seed 7). Each split retrains the three models with the same settings on its own training clients and ranks its own nine held-out clients in the same four months.</li>
+        <li><b>Metrics.</b> <em>Precision@50</em> (primary) is the share of confirmed declines among all 50 picks; an unknown outcome stays in the denominator. <em>Average precision</em> (secondary) scores the whole ranking [5]. Both are reported next to the period's decline rate, because a random ranking scores about that rate.</li>
+      </ul>
+      <figure>
+        <a href="figures/fig2_study_design.png"><img src="figures/fig2_study_design.png" alt="Timeline: four training pairs from October 2025 to February 2026, each a 30-day feature window followed by a 30-day outcome window. A vertical line at 1 March marks where the models are frozen. Four evaluation pairs follow. The April outcomes informed rule development; May and June are the later retrospective checks." width="1858" height="949" loading="lazy"></a>
+        <figcaption><b>Figure 2. Study design.</b> Blue windows provide model inputs; orange windows only provide the label. The models were fitted before these four evaluations. March→April informed the rule; the two rows below it show the later retrospective checks.</figcaption>
+      </figure>
+
+      <h3>Leakage checks</h3>
+      <ul>
+        <li>Feature and outcome windows never overlap, and IDs and period tags are not inputs [3].</li>
+        <li><b>A deliberate leak, to see what one looks like.</b> A score built from the future outcome reaches perfect scores (Precision@50 1.000, average precision 1.000). In <code>w03_data_contract</code>, adding a single future-change column to a small tree lifted Precision@50 from 0.88 to 1.00; the column was then removed.</li>
+        <li><b>Random split vs client holdout.</b> A random page split puts 24 clients in both training and test; the client holdout shares none. The scores also moved (Precision@50 0.925 vs 0.900), but the held-out clients have a different decline rate (26% vs 21%), so the gap cannot be read as leakage alone.</li>
+        <li><b>Ablation.</b> Removing momentum lowers XGBoost's May→June Precision@50 from 0.96 to 0.70 and its average precision from 0.830 to 0.725, so the model leans heavily on momentum.</li>
+      </ul>
+    </section>
+
+    <section id="results">
+      <h2>4. Results</h2>
+      <p>Every method ranks the same feature-eligible test pages in each period. <em>Lift</em> is Precision@50 divided by the decline rate. <em>AP gain</em> is average precision minus the decline rate, which is the score a random ranking gets.</p>
+
+      <h3>Main split: 195 confirmed declines in 200 reviews</h3>
+      <figure>
+        <a href="figures/fig3_top50_declines.png"><img src="figures/fig3_top50_declines.png" alt="Grouped bar chart of declines found among each method's top 50 pages in four test periods, with a black line for the number a random 50 pages would contain. Random picks would hold about 14, 29, 30 and 36 declines. The threshold rule found 48, 47, 50 and 50; plain momentum 43, 44, 45 and 50; XGBoost 43, 44, 46 and 48; Random Forest 34, 45, 43 and 46; Logistic Regression 13, 46, 27 and 49." width="1529" height="1079" loading="lazy"></a>
+        <figcaption><b>Figure 3. In the main split, the threshold rule led or tied each month.</b> Declines found among each method's top 50 pages, against the number expected from 50 random pages (black line). Other client splits favour XGBoost slightly (Figure 5). Values are in Table 5.</figcaption>
+      </figure>
+
+      <figure class="tbl">
+        <figcaption>Table 3. Main split, four test periods combined (equal weight per period). One Random Forest pick has an unknown outcome and counts as not confirmed.</figcaption>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th class="num">Declines in 200 picks</th><th class="num">Mean Precision@50</th><th class="num">Mean lift</th><th class="num">Mean average precision</th><th class="num">Mean AP gain</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td>Threshold rule</td><td class="num">195</td><td class="num">0.975</td><td class="num">2.04×</td><td class="num">0.615</td><td class="num">+0.074</td></tr>
+            <tr><td>Plain momentum</td><td class="num">182</td><td class="num">0.910</td><td class="num">1.88×</td><td class="num">0.700</td><td class="num">+0.160</td></tr>
+            <tr><td>Logistic Regression</td><td class="num">135</td><td class="num">0.675</td><td class="num">1.20×</td><td class="num">0.652</td><td class="num">+0.112</td></tr>
+            <tr><td>Random Forest</td><td class="num">168</td><td class="num">0.840</td><td class="num">1.68×</td><td class="num">0.693</td><td class="num">+0.153</td></tr>
+            <tr><td>XGBoost (selected on training data)</td><td class="num">181</td><td class="num">0.905</td><td class="num">1.88×</td><td class="num">0.694</td><td class="num">+0.153</td></tr>
+          </tbody>
+        </table>
+      </div></figure>
+
+      <figure class="tbl">
+        <figcaption>Table 4. Declines in each top 50 minus the threshold rule's, using the same candidate pool and review budget in each period.</figcaption>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th class="num">Feb→Mar</th><th class="num">Mar→Apr</th><th class="num">Apr→May</th><th class="num">May→Jun</th></tr></thead>
+          <tbody>
+            <tr><td>Plain momentum</td><td class="num">−5</td><td class="num">−3</td><td class="num">−5</td><td class="num">0</td></tr>
+            <tr><td>Logistic Regression</td><td class="num">−35</td><td class="num">−1</td><td class="num">−23</td><td class="num">−1</td></tr>
+            <tr><td>Random Forest</td><td class="num">−14</td><td class="num">−2</td><td class="num">−7</td><td class="num">−4</td></tr>
+            <tr><td>XGBoost</td><td class="num">−5</td><td class="num">−3</td><td class="num">−4</td><td class="num">−2</td></tr>
+          </tbody>
+        </table>
+      </div></figure>
+      <ul>
+        <li><b>The threshold rule leads in the main split.</b> It found 195 of 200: 48, 47, 50 and 50 per period. Plain momentum found 182, XGBoost 181, Random Forest 168 and Logistic Regression 135. Period by period from the same candidate pool, no method found more declines than the rule; plain momentum tied it once (Table 4). No significance test was run; the split check below shows how far the margin moves with other clients.</li>
+        <li><b>Low-volume picks declined less often.</b> In the top 50s of plain momentum and the three models, picks under 500 impressions declined 74% of the time, against 95% for picks with 500 or more. Low-volume pages often recover the next month.</li>
+        <li><b>In the main split, no learned model improves the pooled top 50.</b> XGBoost found one decline fewer than plain momentum, and across the full list its average precision (0.694) is no better than momentum's (0.700). Other splits favour XGBoost slightly in the top 50 (below).</li>
+        <li><b>Headroom shrinks as declines become common.</b> The test decline rate climbs from 28% to 71%. The rule's top-50 lift falls from 3.4× to 1.4×, so the near-perfect later scores say less than they seem to.</li>
+        <li><b>Logistic Regression is unstable.</b> In two periods its top 50 did no better than random picks (13 and 27 declines against about 14 and 30 expected).</li>
+        <li><b>Unknown outcomes barely matter.</b> One top-50 page (Random Forest, May→June) has an unknown outcome; even as a decline it would only move that score from 0.92 to 0.94.</li>
+      </ul>
+
+      <h3>The rest of the list: momentum ranks as well as the models</h3>
+      <figure>
+        <a href="figures/fig4_full_ranking_gain.png"><img src="figures/fig4_full_ranking_gain.png" alt="Grouped bar chart of average precision minus the decline rate for each method in four test periods. Plain momentum is highest in February to March, March to April and May to June, and level with XGBoost in April to May. The threshold rule is lowest or near lowest in every period." width="1674" height="1079" loading="lazy"></a>
+        <figcaption><b>Figure 4. Across the full list, momentum matches the best learned model in every period.</b> Average precision minus the decline rate, so zero means no better than random. The threshold rule scores low here because every page outside its flag gets the same score. Values are in Table 5.</figcaption>
+      </figure>
+      <p>In the main split, mean average precision is 0.700 for plain momentum and 0.694 for XGBoost, and plain momentum was higher in 18 of the 20 client splits described below. Full-list quality matters for a team that reviews far more than 50 pages; for the fixed 50-page budget studied here, the top-50 result is the one that counts.</p>
+
+      <details>
+        <summary>Table 5. Every method in every test period</summary>
+        <figure class="tbl">
+        <figcaption>Precision@50, lift, average precision and AP gain for every method, ranked on the same pages within each period.</figcaption>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Period</th><th>Method</th><th class="num">Decline rate</th><th class="num">Random expectation</th><th class="num">Declines in top 50</th><th class="num">Lift</th><th class="num">Average precision</th><th class="num">AP gain</th></tr></thead>
+            <tbody>
+              <tr><td>Feb→Mar</td><td>Threshold rule</td><td class="num">28.0%</td><td class="num">14.0</td><td class="num">48</td><td class="num">3.43×</td><td class="num">0.347</td><td class="num">+0.067</td></tr>
+              <tr><td>Feb→Mar</td><td>Plain momentum</td><td class="num">28.0%</td><td class="num">14.0</td><td class="num">43</td><td class="num">3.07×</td><td class="num">0.442</td><td class="num">+0.162</td></tr>
+              <tr><td>Feb→Mar</td><td>Logistic Regression</td><td class="num">28.0%</td><td class="num">14.0</td><td class="num">13</td><td class="num">0.93×</td><td class="num">0.383</td><td class="num">+0.103</td></tr>
+              <tr><td>Feb→Mar</td><td>Random Forest</td><td class="num">28.0%</td><td class="num">14.0</td><td class="num">34</td><td class="num">2.43×</td><td class="num">0.434</td><td class="num">+0.154</td></tr>
+              <tr><td>Feb→Mar</td><td>XGBoost</td><td class="num">28.0%</td><td class="num">14.0</td><td class="num">43</td><td class="num">3.07×</td><td class="num">0.435</td><td class="num">+0.155</td></tr>
+              <tr><td>Mar→Apr</td><td>Threshold rule</td><td class="num">57.6%</td><td class="num">28.8</td><td class="num">47</td><td class="num">1.63×</td><td class="num">0.659</td><td class="num">+0.083</td></tr>
+              <tr><td>Mar→Apr</td><td>Plain momentum</td><td class="num">57.6%</td><td class="num">28.8</td><td class="num">44</td><td class="num">1.53×</td><td class="num">0.765</td><td class="num">+0.189</td></tr>
+              <tr><td>Mar→Apr</td><td>Logistic Regression</td><td class="num">57.6%</td><td class="num">28.8</td><td class="num">46</td><td class="num">1.60×</td><td class="num">0.726</td><td class="num">+0.149</td></tr>
+              <tr><td>Mar→Apr</td><td>Random Forest</td><td class="num">57.6%</td><td class="num">28.8</td><td class="num">45</td><td class="num">1.56×</td><td class="num">0.756</td><td class="num">+0.180</td></tr>
+              <tr><td>Mar→Apr</td><td>XGBoost</td><td class="num">57.6%</td><td class="num">28.8</td><td class="num">44</td><td class="num">1.53×</td><td class="num">0.750</td><td class="num">+0.174</td></tr>
+              <tr><td>Apr→May</td><td>Threshold rule</td><td class="num">59.1%</td><td class="num">29.6</td><td class="num">50</td><td class="num">1.69×</td><td class="num">0.696</td><td class="num">+0.105</td></tr>
+              <tr><td>Apr→May</td><td>Plain momentum</td><td class="num">59.1%</td><td class="num">29.6</td><td class="num">45</td><td class="num">1.52×</td><td class="num">0.759</td><td class="num">+0.168</td></tr>
+              <tr><td>Apr→May</td><td>Logistic Regression</td><td class="num">59.1%</td><td class="num">29.6</td><td class="num">27</td><td class="num">0.91×</td><td class="num">0.675</td><td class="num">+0.083</td></tr>
+              <tr><td>Apr→May</td><td>Random Forest</td><td class="num">59.1%</td><td class="num">29.6</td><td class="num">43</td><td class="num">1.45×</td><td class="num">0.753</td><td class="num">+0.162</td></tr>
+              <tr><td>Apr→May</td><td>XGBoost</td><td class="num">59.1%</td><td class="num">29.6</td><td class="num">46</td><td class="num">1.56×</td><td class="num">0.759</td><td class="num">+0.168</td></tr>
+              <tr><td>May→Jun</td><td>Threshold rule</td><td class="num">71.3%</td><td class="num">35.7</td><td class="num">50</td><td class="num">1.40×</td><td class="num">0.756</td><td class="num">+0.043</td></tr>
+              <tr><td>May→Jun</td><td>Plain momentum</td><td class="num">71.3%</td><td class="num">35.7</td><td class="num">50</td><td class="num">1.40×</td><td class="num">0.835</td><td class="num">+0.122</td></tr>
+              <tr><td>May→Jun</td><td>Logistic Regression</td><td class="num">71.3%</td><td class="num">35.7</td><td class="num">49</td><td class="num">1.37×</td><td class="num">0.824</td><td class="num">+0.110</td></tr>
+              <tr><td>May→Jun</td><td>Random Forest</td><td class="num">71.3%</td><td class="num">35.7</td><td class="num">46</td><td class="num">1.29×</td><td class="num">0.828</td><td class="num">+0.115</td></tr>
+              <tr><td>May→Jun</td><td>XGBoost</td><td class="num">71.3%</td><td class="num">35.7</td><td class="num">48</td><td class="num">1.35×</td><td class="num">0.830</td><td class="num">+0.116</td></tr>
+            </tbody>
+          </table>
+        </div></figure>
+      </details>
+
+      <h3>The 500-impression minimum explains most of the rule's lead</h3>
+      <figure class="tbl" id="policy-comparison"><figcaption>Table 6. Queue policy comparison. Confirmed declines / pages picked across four monthly queues. Each alternative changes one feature-time decision. The cap uses the original scores without adding the shared floor.</figcaption>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Original pooled queue</th><th>500 impressions for all</th><th>Max. 10 per client</th></tr></thead><tbody><tr><th scope="row">Threshold rule</th><td class="num">195/200</td><td class="num">195/200</td><td class="num">177/200</td></tr><tr><th scope="row">Plain momentum</th><td class="num">182/200</td><td class="num">195/200</td><td class="num">177/200</td></tr><tr><th scope="row">Logistic Regression</th><td class="num">135/200</td><td class="num">157/200</td><td class="num">148/200</td></tr><tr><th scope="row">Random Forest</th><td class="num">168/200</td><td class="num">192/200</td><td class="num">175/200</td></tr><tr><th scope="row">XGBoost</th><td class="num">181/200</td><td class="num">193/200</td><td class="num">178/200</td></tr></tbody></table></div></figure>
+      <p><b>For a pooled service:</b> the common floor closes the entire 13-pick gap between the two momentum rules. A page-by-page comparison found 50 of 50 picks in common each month. Removing the extra 20% loss cutoff did not change which pages an editor would review at this budget. The gap between the threshold rule and XGBoost shrinks from 14 confirmed declines to two.</p>
+      <details>
+        <summary>After rule development: the two later months</summary>
+        <p>In Apr→May and May→Jun, filtered momentum and the threshold rule each found 50/50 in both months. XGBoost with the same floor also found 50/50 in each. Without that floor, momentum found 45 then 50; XGBoost found 46 then 48. The two months were already inspected, their clients overlap, and the last rule queue came from one client. These results describe later performance; they are not an independent test.</p>
+      </details>
+      <p><b>For a shared service:</b> in the final period the cap spread the threshold rule’s 50 reviews across 5 clients instead of one, with 47 confirmed declines instead of 50. Across all four periods the capped rule found 177 declines and capped XGBoost found 178. A one-page difference across four related periods is too little evidence to prefer a model; across the 20 splits below, capped XGBoost found more in 13 (median +3 per 200 picks). Ten places is an example allocation, not an optimized limit.</p>
+
+      <h3 id="split-check">Other client splits: XGBoost usually finds a few more declines</h3>
+      <p>The nine test clients came from one random split. I repeated the whole comparison with 20 splits (seeds 0–19, including the main seed 7). Each split retrained the three models on its own training clients and ranked its own nine held-out clients in the same four months. The splits share clients and months, so they show how much the choice of split can move the result.</p>
+      <figure>
+        <a href="figures/fig5_split_check.png"><img src="figures/fig5_split_check.png" alt="Dot plot of 20 client splits in three rows. XGBoost minus the threshold rule ranges from 18 fewer to 19 more declines per 200 picks, with a median of 4 more, and XGBoost is ahead in 14 splits; the main split is 14 fewer. XGBoost minus plain momentum ranges from 3 fewer to 27 more, median 6 more, ahead in 16; the main split is 1 fewer. With both using the 500-impression minimum, XGBoost minus momentum ranges from 5 fewer to 13 more, median 0.5 more, ahead in 10; the main split is 2 fewer." width="1753" height="843" loading="lazy"></a>
+        <figcaption><b>Figure 5. Across 20 client splits, XGBoost usually found a few more declines.</b> Each dot is one split: XGBoost's confirmed declines minus the other method's over four monthly lists of 50. The blue diamond marks the main split behind Tables 3–5, and the orange line the median. With the same 500-impression minimum (bottom row), XGBoost and momentum were about even. Values are in Table 7.</figcaption>
+      </figure>
+      <figure class="tbl" id="split-table"><figcaption>Table 7. Split check. Declines found over four monthly lists (200 picks), first method minus second; positive values favour the first method. Seed 7 reproduces the main-split numbers exactly. In Feb→Mar, the 10-per-client cap left fewer than 50 picks in four splits and the minimum did in one; every method got the same shorter list there.</figcaption>
+      <div class="table-wrap"><table><thead><tr><th>Comparison</th><th class="num">Main split</th><th class="num">Median of 20</th><th class="num">Range</th><th class="num">First ahead / tied / behind</th></tr></thead><tbody>
+        <tr><td>XGBoost − plain momentum</td><td class="num">−1</td><td class="num">+6</td><td class="num">−3 to +27</td><td class="num">16 / 1 / 3</td></tr>
+        <tr><td>Threshold rule − plain momentum</td><td class="num">+13</td><td class="num">+5</td><td class="num">−15 to +23</td><td class="num">12 / 1 / 7</td></tr>
+        <tr><td>XGBoost − threshold rule</td><td class="num">−14</td><td class="num">+4</td><td class="num">−18 to +19</td><td class="num">14 / 0 / 6</td></tr>
+        <tr class="highlight"><td>XGBoost − momentum, both with the 500 minimum</td><td class="num">−2</td><td class="num">+0.5</td><td class="num">−5 to +13</td><td class="num">10 / 3 / 7</td></tr>
+        <tr><td>Random Forest − momentum, both with the 500 minimum</td><td class="num">−3</td><td class="num">−1.5</td><td class="num">−16 to +15</td><td class="num">6 / 2 / 12</td></tr>
+        <tr><td>Logistic Regression − momentum, both with the 500 minimum</td><td class="num">−38</td><td class="num">−27.5</td><td class="num">−69 to +13</td><td class="num">2 / 2 / 16</td></tr>
+        <tr><td>XGBoost − threshold rule, both capped at 10 per client</td><td class="num">+1</td><td class="num">+3</td><td class="num">−11 to +34</td><td class="num">13 / 0 / 7</td></tr>
+      </tbody></table></div></figure>
+      <p>The main split was one of the most favourable to the rule (Figure 5). Across the 20 splits, XGBoost found more declines than plain momentum in 16 and more than the threshold rule in 14, by a median of 6 and 4 per 200 picks. Once both use the 500-impression minimum, XGBoost and momentum are about even, and Random Forest and Logistic Regression trail momentum.</p>
+      <p>Filtered momentum picked the same 50 pages as the threshold rule in 78 of the 80 split-period lists. Across the full list, plain momentum had the higher mean average precision in 18 of 20 splits (median gap 0.012). Ranking only the pages that meet the minimum, momentum was higher in 16 of 20, and XGBoost was narrowly ahead in the main split (0.714 against 0.712).</p>
+
+      <h3 id="label-check">Most picks had already dropped before they were ranked</h3>
+      <p>Every method filled its lists almost entirely with pages that were already past the decline line when they were ranked (see Methodology): 198 to 200 of 200 picks, against about 49 for random picks. Those pages count as declines if they simply stay flat, so the top-50 scores above mostly measure which pages stayed down.</p>
+      <p>To see whether any method also anticipates further falls, I re-scored the same frozen lists with a stricter label: the next 30 days fall more than 20% below twice the last 15 feature days. Random picks would contain about 100 such declines in 200. The rules found 55 and 30, and the three models 71 to 90. Pages past the line fell further about as often as other pages (50% against 52%), but the very largest losses fell further much less often, and all 50 May→June rule picks were already at zero, so they could not fall further. This label has its own bias, since pages after a short spike tend to fall back, and no model was trained for it.</p>
+      <figure class="tbl" id="label-table"><figcaption>Table 8. Label check. Main split, four test periods combined (200 picks per method).</figcaption>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th class="num">Picks already past the line</th><th class="num">Declines (paper label)</th><th class="num">Further declines (stricter label)</th></tr></thead><tbody>
+        <tr><td>Random 50 pages (expected)</td><td class="num">49</td><td class="num">108</td><td class="num">100</td></tr>
+        <tr><td>Threshold rule</td><td class="num">200</td><td class="num">195</td><td class="num">55</td></tr>
+        <tr><td>Plain momentum</td><td class="num">200</td><td class="num">182</td><td class="num">30</td></tr>
+        <tr><td>Logistic Regression</td><td class="num">198</td><td class="num">135</td><td class="num">90</td></tr>
+        <tr><td>Random Forest</td><td class="num">200</td><td class="num">168</td><td class="num">71</td></tr>
+        <tr><td>XGBoost</td><td class="num">200</td><td class="num">181</td><td class="num">84</td></tr>
+      </tbody></table></div></figure>
+
+      <h3>XGBoost relies mostly on momentum</h3>
+      <p>Momentum carries about two thirds of XGBoost's tree importance (0.66), followed by CTR (0.15), position (0.11), impressions (0.05) and clicks (0.03). With the ablation above, this suggests the model mostly learned the same trend the rules use. Importance shows what the fitted model uses; it does not explain why pages decline.</p>
+
+      <h3>Results vary widely between clients</h3>
+      <p>The overall numbers hide large differences between clients (Table 9).</p>
+      <details>
+        <summary>Table 9. Within-client Precision@50, May→June</summary>
+      <figure class="tbl">
+        <figcaption>Held-out clients with at least 50 labeled pages (aliases). Client 08: only 16 pages met the threshold rule's flag and 4 declined. The remaining 34 slots went to unflagged pages in descending impression order; 9 declined. The table’s 0.26 is 13/50 across the full queue, not the hit rate among flagged pages.</figcaption>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Client</th><th class="num">Labeled pages</th><th class="num">Decline rate</th><th class="num">Threshold rule</th><th class="num">Plain momentum</th><th class="num">Logistic Reg.</th><th class="num">Random Forest</th><th class="num">XGBoost</th></tr></thead>
+          <tbody>
+            <tr><td>Client 06</td><td class="num">15,016</td><td class="num">63.5%</td><td class="num">0.92</td><td class="num">0.96</td><td class="num">0.88</td><td class="num">0.94</td><td class="num">0.92</td></tr>
+            <tr><td>Client 04</td><td class="num">13,566</td><td class="num">76.2%</td><td class="num">1.00</td><td class="num">0.96</td><td class="num">1.00</td><td class="num">0.94</td><td class="num">0.94</td></tr>
+            <tr><td>Client 01</td><td class="num">8,626</td><td class="num">81.9%</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">0.96</td><td class="num">0.98</td></tr>
+            <tr><td>Client 03</td><td class="num">979</td><td class="num">63.5%</td><td class="num">0.90</td><td class="num">0.90</td><td class="num">0.90</td><td class="num">0.90</td><td class="num">0.90</td></tr>
+            <tr><td>Client 08</td><td class="num">952</td><td class="num">36.8%</td><td class="num">0.26</td><td class="num">0.58</td><td class="num">0.58</td><td class="num">0.44</td><td class="num">0.38</td></tr>
+            <tr><td>Client 09</td><td class="num">152</td><td class="num">94.1%</td><td class="num">0.98</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">1.00</td></tr>
+            <tr><td>Client 05</td><td class="num">61</td><td class="num">57.4%</td><td class="num">0.58</td><td class="num">0.54</td><td class="num">0.56</td><td class="num">0.54</td><td class="num">0.58</td></tr>
+          </tbody>
+        </table>
+      </div></figure>
+      </details>
+      <p>Within Client 08, plain momentum and Logistic Regression each found 29 declines in 50 picks, compared with 13 for the threshold-rule queue. In contrast, when all clients competed for one May→June list, all 50 of each rule's picks came from one client, and none of those pages had impressions in the second half of May. That points to one shared event, such as a site change or a tracking problem, rather than 50 separate page problems. XGBoost's top 50 is more spread out (at most 38% from one client).</p>
+
+      <h3 id="september-test">Separate September 2025 test: 24 of 29 checkable picks declined</h3>
+      <p>A separate test ranked August 2025 pages with the two rules and locked the lists before opening September outcomes, the last full month before the study windows. Only 3 of the 9 held-out clients had August data, and 21 of the 50 filtered-momentum picks had incomplete September records. Among the 29 picks with complete records, 24 declined (82.8%), against 37.4% in the eligible pool.</p>
+      <details>
+        <summary>Table 10 and the details of the September test</summary>
+      <p>I chose September because it was the last full month before the original study windows. I used August 2–31 to rank pages and saved the lists before opening September 1–30 outcomes. The rules, 50 review slots and definition of decline stayed the same. The trained models used later data, so this test compares only the rules.</p>
+      <p>Only 3 of the 9 held-out clients had August data; 2 had pages meeting the 500-impression minimum. August and September contain no stored zero-impression days. To qualify under the original 30-day coverage rule, a page therefore needed impressions on every August feature day.</p>
+      <figure class="tbl"><figcaption>Table 10. September outcomes for the same 50 picks per ranking under two treatments of missing records. The locked test leaves incomplete records unknown. The follow-up counts absent page-days as zero impressions when the client reported that day.</figcaption><div class="table-wrap"><table><thead><tr><th rowspan="2" scope="col">Ranking</th><th colspan="3" scope="colgroup">Locked test (primary)</th><th scope="col">Follow-up: absent days as zero</th><th rowspan="2" scope="col">Eligible pool decline rate (complete records)</th></tr><tr><th>Declined</th><th>Did not decline</th><th>Unknown</th><th>Declined</th></tr></thead><tbody><tr><th scope='row'>Filtered momentum</th><td>24</td><td>5</td><td>21</td><td>45/50</td><td>1,226/3,276 (37.4%)</td></tr><tr><th scope='row'>Threshold rule</th><td>24</td><td>5</td><td>21</td><td>45/50</td><td>1,395/3,877 (36.0%)</td></tr><tr><th scope='row'>Plain momentum</th><td>13</td><td>4</td><td>33</td><td>45/50</td><td>1,395/3,877 (36.0%)</td></tr></tbody></table></div></figure>
+      <p><b>Locked result.</b> Filtered momentum and the threshold rule selected the same 50 pages, 36 from one client. Among the 29 picks with complete records, 24 declined (82.8%), versus 37.4% in the filtered pool with complete records. Plain momentum shared 31 of the 50 picks and had more incomplete records (33 versus 21), so its lower confirmed count alone does not establish a lower yield.</p>
+      <p><b>Post-hoc missing-day check.</b> Each of the 21 incomplete filtered picks lacked 1–13 page-days despite its client reporting on all 30 days. Recorded impressions totaled 10.4–60.5% of each page’s August total. All 21 therefore fell below the 80% threshold <em>if the missing days contributed zero</em>. Applying that assumption after seeing the outcomes gave each ranking 45 declines in 50 picks (90%), against 41.8% in the filtered pool and 44.9% in the broader pool. In a pilot, record whether each alert can be verified as well as whether the page declined.</p>
+      </details>
+
+    </section>
+
+    <section id="limitations">
+      <h2>5. Limitations &amp; honest framing</h2>
+      <ol>
+        <li><b>Retrospective, not live.</b> March→April data, which is also one of the test periods, was explored while the method was developed: the momentum signal and the threshold rule's cut-offs were chosen from it. The four test periods also share clients and pages. Leaving March→April out gives 148/150 for the threshold rule, 138/150 for plain momentum and 137/150 for XGBoost. One of those three periods precedes March→April. The first two truly later outcome windows are reported separately in Results.</li>
+        <li><b>The decline rate shifts a lot.</b> Training periods decline 13.5–22.1% of the time; test periods 28.0–71.3%. In the same training periods, the held-out clients decline more often than the random page-split comparison group (26% vs 21%), and declines rise through spring 2026 for reasons this data cannot show. High decline rates make the top-50 metric easy to max out.</li>
+        <li><b>The label counts drops that have already started.</b> Nearly every pick by every method was past the decline line when it was ranked, so the top-50 scores mostly measure which pages stay down. Predicting further falls would need its own label, training and test; the stricter check in Results only re-scores lists built for this label.</li>
+        <li><b>Inferred tracking and zero days.</b> The release does not record when a client's tracking was off, so a zero day relies on the client's other pages having data that day. Google notes that page-level Search Console exports can drop some rows and expose at most 50,000 rows a day [2]; across all 13 study windows, the largest client has at most 32,647 distinct pages in any 30-day window (a peak 30-day average of 26,746 active pages a day), well below that cap. Impressions also count toward a page's canonical URL, so a zero day can mean impressions moved to another URL.</li>
+        <li><b>Outcome coverage.</b> The four main test periods used later data with stored zero days. Only 3 of 28,476, 0 of 37,796, 0 of 38,462 and 7 of 39,378 eligible pages had unknown outcomes, respectively. Even assigning every unknown a decline or a non-decline changes no period’s overall decline rate by as much as 0.02 percentage points.</li>
+        <li><b>Concentrated picks.</b> In May→June, both rules took all 50 picks from one client. The ten-place cap illustrates one way to share reviews; it does not establish the best allocation for a particular team.</li>
+        <li><b>A narrow view of each page.</b> Five Search Console signals only: no page content, edit history, queries or reporting-delay data. The main split has 17 training clients and 9 test clients; the 20 repeated splits reuse the same 35 clients and four months.</li>
+        <li><b>Decline is not edit benefit.</b> The label measures future impression decline. Nothing here shows that editing a selected page helps, and nothing here describes how Google ranks pages.</li>
+      </ol>
+      <p>Read the results as <em>measured, retrospective decision support</em>: for a pooled queue of pages that are already down, simple momentum with a 500-impression minimum found about as many declines as the best trained model with the same minimum, with no model to train or monitor. Ranking only the pages that meet that minimum, it also had higher average precision than XGBoost in 16 of 20 splits, although XGBoost was narrowly ahead in the main split. The best use of editorial time also depends on how many clients the team needs to serve.</p>
+    </section>
+
+    <section id="recommendations">
+      <h2>6. Ranked recommendations</h2>
+      <p>The action playbook, in priority order:</p>
+      <p><b>Worked example: one incident or 50 edits?</b> All 50 May picks came from one client, and all had zero impressions in the second half of the feature window. An editor could first compare the timing with unaffected pages and check tracking, indexing and canonical changes. A shared outage would warrant one site investigation and a pause on page edits; if tracking is sound and only a few pages lost visibility, inspect those pages and log each decision and its review time. This illustrates a workflow; no editor decisions or time savings were measured.</p>
+      <ol>
+        <li><b>Pilot filtered momentum for one pooled queue.</b> Among eligible pages with at least 500 impressions in the last 30 days, rank the percentage loss from the first 15 days to the last 15, largest first. Review up to 50. There is no 20% cutoff. Across the 20 client splits it found about as many declines as XGBoost with the same minimum, with no model to train or monitor. If the team needs a spread of clients, choose its allocation separately.</li>
+        <li><b>Choose pooled or shared coverage, then check the batch.</b> For broad coverage, set a client limit before scoring the month. For a pooled service, check whether many picks reflect a single incident. In the May→June example, all 50 picks came from one client and had stopped receiving impressions, so one site-wide check comes before 50 page reviews.</li>
+        <li><b>Inspect each page using its review route</b> (Table 11). The first matching route sets the focus; the editor decides the action.</li>
+        <li><b>Record every decision and its time cost.</b> Approve a specific edit, defer for more context, or reject. This shows whether 50 reviews a month is realistic and useful.</li>
+        <li><b>Score the queue when outcomes arrive.</b> Track Precision@50, average precision, the decline rate and unknown outcomes on the same ranked pages, and count how many picks fell further after they were ranked. Check the data first, then act on sustained drops.</li>
+        <li><b>Treat a model as an optional challenger.</b> If the team can maintain one, rank the same months with XGBoost as well and switch only if it finds clearly more useful reviews. Across the 20 splits it found a median of 4 more declines per 200 picks than the threshold rule, a small and uneven edge (from 18 fewer to 19 more).</li>
+        <li><b>Never automate edits.</b> No automatic publishing, rewrites, pruning or redirects, and no promises of traffic recovery. Measuring the effect of edits needs a controlled or matched study.</li>
+      </ol>
+      <figure class="tbl">
+        <figcaption>Table 11. Review routes. Each page gets the first matching route. Counts come from the May→June historical example (39,378 ranked pages); all 50 pages in the filtered-momentum batch, the same pages as the threshold rule's, took the recent-loss route.</figcaption>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Archetype</th><th>Evidence in the feature window</th><th>Review focus</th><th class="num">Pages</th></tr></thead>
+          <tbody>
+            <tr><td>Measurement check</td><td>Position below 1</td><td>Verify the source definition</td><td class="num">4</td></tr>
+            <tr><td>Limited evidence</td><td>Under 500 impressions</td><td>Gather context before acting</td><td class="num">18,909</td></tr>
+            <tr><td>Recent loss</td><td>Momentum at or below −20%</td><td>Check the page is live and indexed, then tracking, demand and freshness</td><td class="num">6,242</td></tr>
+            <tr><td>Low CTR</td><td>Position 1–10 and CTR below its tier's training median</td><td>Inspect title, snippet and intent</td><td class="num">2,118</td></tr>
+            <tr><td>Stable mid-position</td><td>Position above 10 through 20, momentum not negative</td><td>Look for useful coverage gaps</td><td class="num">2,513</td></tr>
+            <tr><td>Other pages</td><td>No specific signal</td><td>Monitor and keep useful content</td><td class="num">9,592</td></tr>
+          </tbody>
+        </table>
+      </div></figure>
+    </section>
+
+    <section id="reproducibility">
+      <h2>7. Reproducibility</h2>
+      <p>The notebooks and saved metrics are in <code>work/</code>. Run the capstone notebook to rebuild the figures and aggregate tables. Table 12 links to the notebooks in the repository. The reporting follows the ML Reproducibility Checklist [8].</p>
+      <figure class="tbl">
+        <figcaption>Table 12. Notebooks, in run order.</figcaption>
+        <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>Notebook</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a data-local="../work/notebooks/w01_research_question.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/w01_research_question.ipynb">w01_research_question</a></td><td>Question, decision and cost of a wrong call</td></tr>
+            <tr><td><a data-local="../work/notebooks/w02_ml_task_framing.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/w02_ml_task_framing.ipynb">w02_ml_task_framing</a></td><td>Ranking task, label and Precision@50</td></tr>
+            <tr><td><a data-local="../work/notebooks/w03_data_contract.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/w03_data_contract.ipynb">w03_data_contract</a></td><td>Data contract, verification queries and the leakage demonstration</td></tr>
+            <tr><td><a data-local="../work/notebooks/w03_feature_leakage_check.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/w03_feature_leakage_check.ipynb">w03_feature_leakage_check</a> (optional)</td><td>Full-depth leakage check of the five features</td></tr>
+            <tr><td><a data-local="../work/notebooks/w04_signal_audit.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/w04_signal_audit.ipynb">w04_signal_audit</a></td><td>Signal audit (Figure 1 data)</td></tr>
+            <tr><td><a data-local="../work/notebooks/w04_baseline_score.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/w04_baseline_score.ipynb">w04_baseline_score</a></td><td>The threshold rule (Week 4 rule) and its reviewed queue</td></tr>
+            <tr><td><a data-local="../work/notebooks/w05_model.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/w05_model.ipynb">w05_model</a></td><td>Training, model selection and four historical evaluations</td></tr>
+            <tr><td><a data-local="../work/notebooks/w06_validation_audit.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/w06_validation_audit.ipynb">w06_validation_audit</a></td><td>Split check, leakage audit, ablation, label check, 20 client splits and client-level results</td></tr>
+            <tr><td><a data-local="../work/notebooks/w07_action_playbook.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/w07_action_playbook.ipynb">w07_action_playbook</a></td><td>Filtered-momentum review queue, review routes, human review rules and monitoring</td></tr>
+            <tr><td><a data-local="../work/notebooks/capstone.ipynb" href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb">capstone</a></td><td>This paper's tables, figures and numbers, from the saved metrics</td></tr>
+          </tbody>
+        </table>
+      </div></figure>
+      <h3>Rerun it</h3>
+<pre><code># From the repository root:
+python -m venv .venv
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+pip install -r work/requirements.txt</code></pre>
+      <ul>
+        <li><b>Paper only, no data access:</b> run <code>work/notebooks/capstone.ipynb</code>. It reads the saved aggregate metrics in <code>work/outputs/</code> to regenerate the reported numbers and five figures; the HTML tables are stored in this page.</li>
+        <li><b>Full experiment:</b> request access to the gated <a href="https://huggingface.co/datasets/FlyRank/internship-warehouse">FlyRank/internship-warehouse</a> dataset, sign in (<code>hf auth login</code>), then run the notebooks in Table 12 order on this environment's Python (select <code>.venv</code> as the notebook kernel; a system Python may lack XGBoost). The first run reads each needed month once and caches page summaries locally; those caches are excluded from git.</li>
+        <li><b>September rule test:</b> needs warehouse access, the client split saved by <code>work/notebooks/w05_model.ipynb</code> and two downloaded daily partitions; the script checks the locked rankings' hashes before scoring.
+          <details><summary>Show the September commands</summary>
+          <p>After warehouse access and sign-in, run <code>work/notebooks/w05_model.ipynb</code> to generate <code>work/outputs/cache/fixed_four_pair_models.joblib</code>. This gitignored file supplies the nine held-out client IDs; no trained model scores September. From the repository root, download the two full daily partitions from the pinned release, then run the three commands in order:</p>
+<pre><code>hf download FlyRank/internship-warehouse fact_content_daily_performance/month=2025-08/data_0.parquet fact_content_daily_performance/month=2025-09/data_0.parquet --repo-type dataset --revision 50cbf7c3909d07be4d1b5906b4d09e882e5acbf2 --local-dir work/outputs/private/warehouse
+python work/scripts/september_holdout.py freeze work/outputs/private/warehouse/fact_content_daily_performance/month=2025-08/data_0.parquet
+python work/scripts/september_holdout.py score work/outputs/private/warehouse/fact_content_daily_performance/month=2025-09/data_0.parquet
+python work/scripts/september_holdout.py sensitivity work/outputs/private/warehouse/fact_content_daily_performance/month=2025-09/data_0.parquet</code></pre>
+          <p>The first step recreates the August rankings. The second verifies the hashes for those rankings and <code>work/september_holdout.md</code> before scoring the locked test. The third runs the separate missing-day check on the same picks. The capstone notebook reads only aggregate results.</p>
+          </details></li>
+        <li><b>Seeds and settings:</b> seed 7 for the main client split and every model; seeds 0–19 for the repeated splits, which retrain the models with the same settings; no hyperparameter search. Random Forest: 200 trees, depth 8, at least 50 rows per leaf. XGBoost: 150 trees, depth 4, learning rate 0.05, min child weight 20.</li>
+        <li><b>Environment:</b> Python 3.12 with pandas 3.0.1, NumPy 2.4.3, scikit-learn 1.8.0, XGBoost 3.4.1, DuckDB 1.5.4 and PyArrow 25.0.0.</li>
+      </ul>
+    </section>
+
+    <section id="references">
+      <h2>8. References</h2>
+      <ol class="refs">
+        <li>FlyRank (2026). <em>The State of AI-Driven SEO</em>, March 2026. <a href="https://github.com/MinaFarid1/flyrank-ml-internship/blob/main/docs/flyrank-seo-research-march-2026.pdf">PDF in the repository</a>.</li>
+        <li>Google Search Central. <em>Getting your performance data</em> (Search Console API: data limits and dropped rows). <a href="https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data">developers.google.com</a>.</li>
+        <li>Kaufman, S., Rosset, S., Perlich, C. &amp; Stitelman, O. (2012). Leakage in data mining: formulation, detection, and avoidance. <em>ACM Transactions on Knowledge Discovery from Data</em>, 6(4). <a href="https://doi.org/10.1145/2382577.2382579">doi:10.1145/2382577.2382579</a>.</li>
+        <li>Chen, T. &amp; Guestrin, C. (2016). XGBoost: a scalable tree boosting system. <em>Proceedings of KDD '16</em>, 785–794. <a href="https://doi.org/10.1145/2939672.2939785">doi:10.1145/2939672.2939785</a>.</li>
+        <li>Manning, C. D., Raghavan, P. &amp; Schütze, H. (2008). <em>Introduction to Information Retrieval</em>, chapter 8: Evaluation in information retrieval. Cambridge University Press. <a href="https://nlp.stanford.edu/IR-book/">nlp.stanford.edu/IR-book</a>.</li>
+        <li>Roberts, D. R. et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography</em>, 40(8), 913–929. <a href="https://doi.org/10.1111/ecog.02881">doi:10.1111/ecog.02881</a>.</li>
+        <li>Pedregosa, F. et al. (2011). Scikit-learn: machine learning in Python. <em>Journal of Machine Learning Research</em>, 12, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html">jmlr.org</a>.</li>
+        <li>Pineau, J. et al. (2021). Improving reproducibility in machine learning research. <em>Journal of Machine Learning Research</em>, 22(164), 1–20. <a href="https://jmlr.org/papers/v22/20-303.html">jmlr.org</a>.</li>
+      </ol>
+    </section>
+
+    <section id="acknowledgments">
+      <h2>9. Acknowledgments &amp; data credit</h2>
+      <p><b><a href="https://flyrank.ai">Built on the FlyRank ML Internship dataset</a>.</b> The pseudonymized warehouse release, the starter data and the program behind this work come from <a href="https://flyrank.ai">FlyRank</a>. Thanks to the FlyRank ML Internship team for the data and the course material.</p>
+      <p>This page shows only aggregate results. The data was pseudonymized before release, and no client names, domains, URLs or search queries appear here or in the repository.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="inner">
+    <p>Mina Awad · FlyRank ML Internship capstone, November 2026 · <a href="https://github.com/MinaFarid1/flyrank-ml-internship">Code and notebooks</a> · <a href="https://flyrank.ai">Built on the FlyRank ML Internship dataset</a></p>
+  </div>
+</footer>
+<script>
+  // On disk, open the exact notebook that shipped beside this paper.
+  if (location.protocol === "file:") {
+    for (const link of document.querySelectorAll("a[data-local]")) link.href = link.dataset.local;
+  }
+</script>
+</body>
+</html>

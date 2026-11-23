@@ -1,7 +1,7 @@
 """Load cached 30-day page summaries and build the five review signals.
 
 Search Console reports a page only on days when it has impressions. The
-warehouse keeps every other page-day with gsc_data_available = FALSE and zero
+main study partitions include tracked zero days with gsc_data_available = FALSE and zero
 metrics. So a day without Search Console data counts as zero impressions when
 its row stores zeros and the client's tracking is active, meaning at least one
 of the client's pages has data that day. Otherwise the day stays missing.
